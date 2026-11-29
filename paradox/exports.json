@@ -860,7 +860,7 @@
     "modulePath": "src/features/execution/createApiTransportHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/createApiTransportHandler.ts",
-      "line": 8,
+      "line": 4,
       "column": 1
     },
     "exportPaths": [
@@ -953,7 +953,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 165,
+      "line": 162,
       "column": 1
     },
     "exportPaths": [
@@ -985,7 +985,7 @@
       {
         "name": "resolveCredentialsAsync",
         "kind": "property",
-        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
+        "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
         "required": true,
         "description": null
       },
@@ -1053,7 +1053,7 @@
     "modulePath": "src/features/execution/resolveApiOperationBindings.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/resolveApiOperationBindings.ts",
-      "line": 11,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -1091,7 +1091,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 158,
+      "line": 155,
       "column": 1
     },
     "exportPaths": [
@@ -1125,7 +1125,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 122,
+      "line": 119,
       "column": 1
     },
     "exportPaths": [
@@ -1162,7 +1162,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 132,
+      "line": 129,
       "column": 1
     },
     "exportPaths": [
@@ -1213,7 +1213,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 148,
+      "line": 145,
       "column": 1
     },
     "exportPaths": [
@@ -1243,7 +1243,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 153,
+      "line": 150,
       "column": 1
     },
     "exportPaths": [
@@ -1280,7 +1280,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 140,
+      "line": 137,
       "column": 1
     },
     "exportPaths": [

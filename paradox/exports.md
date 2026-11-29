@@ -255,7 +255,7 @@ Create the canonical executable API runtime for one portable internal REST defin
 
 Kind: `function`
 Module: `src/features/execution/createApiTransportHandler.ts`
-Source: `src/features/execution/createApiTransportHandler.ts:8:1`
+Source: `src/features/execution/createApiTransportHandler.ts:4:1`
 
 Compose one framework adapter with the canonical runtime for a single operation binding.
 
@@ -290,7 +290,7 @@ Security tests: `createTrustedExternalApiBroker.test.ts#denies before resolving 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:165:1`
+Source: `src/types/api.ts:162:1`
 
 ### Members
 
@@ -298,7 +298,7 @@ Source: `src/types/api.ts:165:1`
 | --- | --- | --- | --- | --- |
 | authorizeAsync | property | `(input: { readonly context: TrustedExternalApiBrokerContext; readonly request: TrustedExternalApiBrokerRequest; }) => boolean \| Promise<boolean>` | yes |  |
 | executeOperationAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult \| Promise<TrustedExternalApiExecutionResult>` | yes |  |
-| resolveCredentialsAsync | property | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TrustedExternalApiOperation; }) => TrustedExternalApiCredentials \| undefined \| Promise<TrustedExternalApiCredentials \| undefined>` | yes |  |
+| resolveCredentialsAsync | property | `(input: { readonly caller: TrustedExternalApiBrokerContext["caller"]; readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TrustedExternalApiOperation; }) => TrustedExternalApiCredentials \| undefined \| Promise<TrustedExternalApiCredentials \| undefined>` | yes |  |
 | resolveOperationAsync | property | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiOperation \| undefined \| Promise<TrustedExternalApiOperation \| undefined>` | yes |  |
 | validateInputAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown` | yes |  |
 
@@ -320,7 +320,7 @@ Project one internal REST API definition into canonical invocable API capabiliti
 
 Kind: `function`
 Module: `src/features/execution/resolveApiOperationBindings.ts`
-Source: `src/features/execution/resolveApiOperationBindings.ts:11:1`
+Source: `src/features/execution/resolveApiOperationBindings.ts:8:1`
 
 Resolve one portable internal REST definition into deterministic executable operation bindings.
 
@@ -334,7 +334,7 @@ Resolve one portable internal REST definition into deterministic executable oper
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:158:1`
+Source: `src/types/api.ts:155:1`
 
 ### Members
 
@@ -346,7 +346,7 @@ Source: `src/types/api.ts:158:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:122:1`
+Source: `src/types/api.ts:119:1`
 
 Describe the authenticated host context that scopes one generated-app broker request.
 
@@ -361,7 +361,7 @@ Describe the authenticated host context that scopes one generated-app broker req
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:132:1`
+Source: `src/types/api.ts:129:1`
 
 Describe the only client-controlled values accepted by the trusted external API broker.
 
@@ -378,7 +378,7 @@ Describe the only client-controlled values accepted by the trusted external API 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:148:1`
+Source: `src/types/api.ts:145:1`
 
 Describe server-only credentials resolved for a trusted external API operation.
 
@@ -392,7 +392,7 @@ Describe server-only credentials resolved for a trusted external API operation.
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:153:1`
+Source: `src/types/api.ts:150:1`
 
 Describe the caller-safe result returned after trusted operation execution.
 
@@ -407,7 +407,7 @@ Describe the caller-safe result returned after trusted operation execution.
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:140:1`
+Source: `src/types/api.ts:137:1`
 
 Describe an operation resolved exclusively from trusted server-side application state.
 

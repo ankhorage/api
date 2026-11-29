@@ -1,5 +1,11 @@
 # @ankhorage/api
 
+## 0.6.1
+
+### Patch Changes
+
+- ccce29a: Pass the verified broker caller to credential resolution so host compositions can use caller-bound credentials.
+
 ## 0.6.0
 
 ### Minor Changes

@@ -210,21 +210,21 @@ handlers to Fastify, Next.js, or another HTTP framework. Framework packages adap
 responses at the transport edge while this runtime owns operation lookup and dispatch.</p>
     
     <pre>const definition = {
-  id: &quot;health-api&quot;,
-  origin: &quot;internal&quot;,
-  protocol: &quot;rest&quot;,
-  basePath: &quot;/api&quot;,
+  id: &#39;health-api&#39;,
+  origin: &#39;internal&#39;,
+  protocol: &#39;rest&#39;,
+  basePath: &#39;/api&#39;,
   endpoints: {
     health: {
-      id: &quot;health&quot;,
-      kind: &quot;http&quot;,
+      id: &#39;health&#39;,
+      kind: &#39;http&#39;,
       operations: {
-        &quot;health.read&quot;: {
-          id: &quot;health.read&quot;,
-          protocol: &quot;http&quot;,
-          intent: &quot;read&quot;,
-          method: &quot;GET&quot;,
-          path: &quot;/health&quot;,
+        &#39;health.read&#39;: {
+          id: &#39;health.read&#39;,
+          protocol: &#39;http&#39;,
+          intent: &#39;read&#39;,
+          method: &#39;GET&#39;,
+          path: &#39;/health&#39;,
         },
       },
     },
@@ -392,7 +392,7 @@ responses at the transport edge while this runtime owns operation lookup and dis
               <article class="item" id="symbol-createapitransporthandler" data-search="createApiTransportHandler  function src/features/execution/createApiTransportHandler.ts Compose one framework adapter with the canonical runtime for a single operation binding. ApiOperationBinding ApiRuntime ApiTransportAdapter (runtime: ApiRuntime, adapter: ApiTransportAdapter&lt;TRequest, TResponse&gt;, binding: ApiOperationBinding) =&gt; (request: TRequest) =&gt; Promise&lt;TResponse&gt;">
     <h4>createApiTransportHandler</h4>
     
-    <p class="muted">function • <code>src/features/execution/createApiTransportHandler.ts:8:1</code></p>
+    <p class="muted">function • <code>src/features/execution/createApiTransportHandler.ts:4:1</code></p>
     <p>Compose one framework adapter with the canonical runtime for a single operation binding.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -492,7 +492,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
               <article class="item" id="symbol-resolveapioperationbindings" data-search="resolveApiOperationBindings  function src/features/execution/resolveApiOperationBindings.ts Resolve one portable internal REST definition into deterministic executable operation bindings. ApiOperationBinding (definition: InternalRestApiDefinition) =&gt; readonly ApiOperationBinding[]">
     <h4>resolveApiOperationBindings</h4>
     
-    <p class="muted">function • <code>src/features/execution/resolveApiOperationBindings.ts:11:1</code></p>
+    <p class="muted">function • <code>src/features/execution/resolveApiOperationBindings.ts:8:1</code></p>
     <p>Resolve one portable internal REST definition into deterministic executable operation bindings.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1044,7 +1044,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-createtrustedexternalapibrokeroptions" data-search="CreateTrustedExternalApiBrokerOptions  type src/types/api.ts  TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult TrustedExternalApiOperation">
     <h4>CreateTrustedExternalApiBrokerOptions</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:165:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:162:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1068,7 +1068,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr><tr>
             <td><code>resolveCredentialsAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly operation: TrustedExternalApiOperation; }) =&gt; TrustedExternalApiCredentials | undefined | Promise&lt;TrustedExternalApiCredentials | undefined&gt;</code></td>
+            <td><code>(input: { readonly caller: TrustedExternalApiBrokerContext[&quot;caller&quot;]; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly operation: TrustedExternalApiOperation; }) =&gt; TrustedExternalApiCredentials | undefined | Promise&lt;TrustedExternalApiCredentials | undefined&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -1089,7 +1089,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapibroker" data-search="TrustedExternalApiBroker  type src/types/api.ts  ApiResponse TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest">
     <h4>TrustedExternalApiBroker</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:158:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:155:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1110,7 +1110,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapibrokercontext" data-search="TrustedExternalApiBrokerContext  type src/types/api.ts Describe the authenticated host context that scopes one generated-app broker request.">
     <h4>TrustedExternalApiBrokerContext</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:122:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:119:1</code></p>
     <p>Describe the authenticated host context that scopes one generated-app broker request.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1137,7 +1137,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapibrokerrequest" data-search="TrustedExternalApiBrokerRequest  type src/types/api.ts Describe the only client-controlled values accepted by the trusted external API broker.">
     <h4>TrustedExternalApiBrokerRequest</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:132:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:129:1</code></p>
     <p>Describe the only client-controlled values accepted by the trusted external API broker.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1176,7 +1176,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapicredentials" data-search="TrustedExternalApiCredentials  type src/types/api.ts Describe server-only credentials resolved for a trusted external API operation.">
     <h4>TrustedExternalApiCredentials</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:148:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:145:1</code></p>
     <p>Describe server-only credentials resolved for a trusted external API operation.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1197,7 +1197,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapiexecutionresult" data-search="TrustedExternalApiExecutionResult  type src/types/api.ts Describe the caller-safe result returned after trusted operation execution.">
     <h4>TrustedExternalApiExecutionResult</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:153:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:150:1</code></p>
     <p>Describe the caller-safe result returned after trusted operation execution.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1224,7 +1224,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapioperation" data-search="TrustedExternalApiOperation  type src/types/api.ts Describe an operation resolved exclusively from trusted server-side application state.">
     <h4>TrustedExternalApiOperation</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:140:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:137:1</code></p>
     <p>Describe an operation resolved exclusively from trusted server-side application state.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1799,17 +1799,17 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/composeAuthorizedApiRuntime.test.ts</h2>
       <article class="item" data-search="composeWith src/features/execution/composeAuthorizedApiRuntime.test.ts Compose the catalog-backed definition with one deliberately invalid read-operation approval.">
     <h3>composeWith</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:83:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:79:1</code></p>
     <p>Compose the catalog-backed definition with one deliberately invalid read-operation approval.</p>
     
   </article><article class="item" data-search="expectPublishedOperationAsync src/features/execution/composeAuthorizedApiRuntime.test.ts Assert that one real owner descriptor executes only its matching HTTP intent.">
     <h3>expectPublishedOperationAsync</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:110:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:105:1</code></p>
     <p>Assert that one real owner descriptor executes only its matching HTTP intent.</p>
     
   </article><article class="item" data-search="approvedHandler src/features/execution/composeAuthorizedApiRuntime.test.ts Build the host-approved executable owner handler for the declared capability.">
     <h3>approvedHandler</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:131:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:126:1</code></p>
     <p>Build the host-approved executable owner handler for the declared capability.</p>
     
   </article>
@@ -1829,37 +1829,37 @@ credentials, authorization, validation, and caller-safe result projection.</p>
     
   </article><article class="item" data-search="resolveHandlerDeclarations src/features/execution/composeAuthorizedApiRuntime.ts Resolve one exact declared capability target for every executable API operation.">
     <h3>resolveHandlerDeclarations</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:61:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:51:1</code></p>
     <p>Resolve one exact declared capability target for every executable API operation.</p>
     
   </article><article class="item" data-search="assertApprovedHandler src/features/execution/composeAuthorizedApiRuntime.ts Reject a handler unless the host-approved owner capability exactly matches the declaration.">
     <h3>assertApprovedHandler</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:115:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:94:1</code></p>
     <p>Reject a handler unless the host-approved owner capability exactly matches the declaration.</p>
     
   </article><article class="item" data-search="accessForIntent src/features/execution/composeAuthorizedApiRuntime.ts Resolve the one capability access verb that may execute a declared API intent.">
     <h3>accessForIntent</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:158:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:131:1</code></p>
     <p>Resolve the one capability access verb that may execute a declared API intent.</p>
     
   </article><article class="item" data-search="createAuthorizedHandler src/features/execution/composeAuthorizedApiRuntime.ts Deny a request unless the host authorization policy explicitly approves it.">
     <h3>createAuthorizedHandler</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:174:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:147:1</code></p>
     <p>Deny a request unless the host authorization policy explicitly approves it.</p>
     
   </article><article class="item" data-search="isAuthorizedAsync src/features/execution/composeAuthorizedApiRuntime.ts Treat a failing authorization policy exactly like an explicit denial.">
     <h3>isAuthorizedAsync</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:192:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:165:1</code></p>
     <p>Treat a failing authorization policy exactly like an explicit denial.</p>
     
   </article><article class="item" data-search="assertCompositionContext src/features/execution/composeAuthorizedApiRuntime.ts Reject incomplete composition scope before any HTTP route can be registered.">
     <h3>assertCompositionContext</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:209:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:182:1</code></p>
     <p>Reject incomplete composition scope before any HTTP route can be registered.</p>
     
   </article><article class="item" data-search="forbiddenResponse src/features/execution/composeAuthorizedApiRuntime.ts Return a normalized authorization failure without invoking the selected handler.">
     <h3>forbiddenResponse</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:220:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:189:1</code></p>
     <p>Return a normalized authorization failure without invoking the selected handler.</p>
     
   </article>
@@ -1869,27 +1869,27 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createApiRuntime.test.ts</h2>
       <article class="item" data-search="handler src/features/execution/createApiRuntime.test.ts ">
     <h3>handler</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:128:9</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:124:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="handler src/features/execution/createApiRuntime.test.ts ">
     <h3>handler</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:148:9</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:144:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="request src/features/execution/createApiRuntime.test.ts Build a normalized request for the fixture operation.">
     <h3>request</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:249:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:245:1</code></p>
     <p>Build a normalized request for the fixture operation.</p>
     
   </article><article class="item" data-search="approvedHandler src/features/execution/createApiRuntime.test.ts Build a host-approved executable handler owned by the declared capability provider.">
     <h3>approvedHandler</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:260:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:256:1</code></p>
     <p>Build a host-approved executable handler owned by the declared capability provider.</p>
     
   </article><article class="item" data-search="capabilityById src/features/execution/createApiRuntime.test.ts Resolve a published owner descriptor by its stable capability identity.">
     <h3>capabilityById</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:280:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:276:1</code></p>
     <p>Resolve a published owner descriptor by its stable capability identity.</p>
     
   </article>
@@ -1904,17 +1904,17 @@ credentials, authorization, validation, and caller-safe result projection.</p>
     
   </article><article class="item" data-search="dispatchApiRequestAsync src/features/execution/createApiRuntime.ts Dispatch one normalized request to its registered operation handler.">
     <h3>dispatchApiRequestAsync</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.ts:32:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.ts:30:1</code></p>
     <p>Dispatch one normalized request to its registered operation handler.</p>
     
   </article><article class="item" data-search="normalizeResponse src/features/execution/createApiRuntime.ts Normalize handler responses to the stable runtime response contract.">
     <h3>normalizeResponse</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.ts:61:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.ts:56:1</code></p>
     <p>Normalize handler responses to the stable runtime response contract.</p>
     
   </article><article class="item" data-search="errorResponse src/features/execution/createApiRuntime.ts Create one deterministic runtime error response.">
     <h3>errorResponse</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.ts:70:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.ts:65:1</code></p>
     <p>Create one deterministic runtime error response.</p>
     
   </article>
@@ -1924,7 +1924,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createApiTransportHandler.ts</h2>
       <article class="item" data-search="createApiTransportHandler src/features/execution/createApiTransportHandler.ts Compose one framework adapter with the canonical runtime for a single operation binding.">
     <h3>createApiTransportHandler</h3>
-    <p class="muted"><code>src/features/execution/createApiTransportHandler.ts:8:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiTransportHandler.ts:4:1</code></p>
     <p>Compose one framework adapter with the canonical runtime for a single operation binding.</p>
     
   </article>
@@ -1934,22 +1934,22 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createTrustedExternalApiBroker.test.ts</h2>
       <article class="item" data-search="createOptions src/features/execution/createTrustedExternalApiBroker.test.ts Create the smallest secure broker port set and allow each test to override one boundary.">
     <h3>createOptions</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:173:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:209:1</code></p>
     <p>Create the smallest secure broker port set and allow each test to override one boundary.</p>
     
   </article><article class="item" data-search="operation src/features/execution/createTrustedExternalApiBroker.test.ts Return the exact server-owned operation identity expected by the request fixture.">
     <h3>operation</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:189:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:225:1</code></p>
     <p>Return the exact server-owned operation identity expected by the request fixture.</p>
     
   </article><article class="item" data-search="errorResponse src/features/execution/createTrustedExternalApiBroker.test.ts Create a deterministic caller-safe broker error assertion.">
     <h3>errorResponse</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:199:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:235:1</code></p>
     <p>Create a deterministic caller-safe broker error assertion.</p>
     
   </article><article class="item" data-search="requestWithUpstreamUrl src/features/execution/createTrustedExternalApiBroker.test.ts Return a runtime-shaped hostile request that cannot be represented by the public contract.">
     <h3>requestWithUpstreamUrl</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:208:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:244:1</code></p>
     <p>Return a runtime-shaped hostile request that cannot be represented by the public contract.</p>
     
   </article>
@@ -1972,7 +1972,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
     
   </article><article class="item" data-search="resolveCredentialsAsync src/features/execution/createTrustedExternalApiBroker.ts Resolve a secret only for an operation whose trusted definition explicitly requires one.">
     <h3>resolveCredentialsAsync</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:67:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:63:1</code></p>
     <p>Resolve a secret only for an operation whose trusted definition explicitly requires one.</p>
     
   </article><article class="item" data-search="isTrustedBrokerContext src/features/execution/createTrustedExternalApiBroker.ts Treat absent caller identity or incomplete project scope as a denial.">
@@ -1982,37 +1982,37 @@ credentials, authorization, validation, and caller-safe result projection.</p>
     
   </article><article class="item" data-search="hasCallerSuppliedTarget src/features/execution/createTrustedExternalApiBroker.ts Reject target-selection fields that are never part of the broker&#39;s public request contract.">
     <h3>hasCallerSuppliedTarget</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:90:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:88:1</code></p>
     <p>Reject target-selection fields that are never part of the broker&#39;s public request contract.</p>
     
   </article><article class="item" data-search="isAuthorizedAsync src/features/execution/createTrustedExternalApiBroker.ts Treat a missing, throwing, or false authorization decision as a denial.">
     <h3>isAuthorizedAsync</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:99:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:95:1</code></p>
     <p>Treat a missing, throwing, or false authorization decision as a denial.</p>
     
   </article><article class="item" data-search="resolveOperationAsync src/features/execution/createTrustedExternalApiBroker.ts Resolve only the exact operation whose server-side identity matches the caller request.">
     <h3>resolveOperationAsync</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:112:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:108:1</code></p>
     <p>Resolve only the exact operation whose server-side identity matches the caller request.</p>
     
   </article><article class="item" data-search="operationMatchesRequest src/features/execution/createTrustedExternalApiBroker.ts Prevent a resolver from substituting another declared API, endpoint, or operation.">
     <h3>operationMatchesRequest</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:132:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:127:1</code></p>
     <p>Prevent a resolver from substituting another declared API, endpoint, or operation.</p>
     
   </article><article class="item" data-search="publicResponse src/features/execution/createTrustedExternalApiBroker.ts Return a result contract that never exposes credential headers or provider diagnostics.">
     <h3>publicResponse</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:144:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:139:1</code></p>
     <p>Return a result contract that never exposes credential headers or provider diagnostics.</p>
     
   </article><article class="item" data-search="brokerErrorResponse src/features/execution/createTrustedExternalApiBroker.ts Produce a stable caller-visible error without leaking upstream configuration or exception text.">
     <h3>brokerErrorResponse</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:154:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:148:1</code></p>
     <p>Produce a stable caller-visible error without leaking upstream configuration or exception text.</p>
     
   </article><article class="item" data-search="isNonEmpty src/features/execution/createTrustedExternalApiBroker.ts Identify one non-blank trusted scope segment.">
     <h3>isNonEmpty</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:163:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.ts:157:1</code></p>
     <p>Identify one non-blank trusted scope segment.</p>
     
   </article>
@@ -2022,27 +2022,27 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/projectApiCapabilities.test.ts</h2>
       <article class="item" data-search="testProjection src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testProjection</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:78:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:72:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testBodyOnlySchemaRef src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testBodyOnlySchemaRef</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:115:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:109:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testParameterOnlyInput src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testParameterOnlyInput</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:136:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:130:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testInvalidProjectedId src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testInvalidProjectedId</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:168:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:161:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testDuplicateProjectedId src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testDuplicateProjectedId</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:179:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:172:1</code></p>
     <p class="empty">No description available.</p>
     
   </article>
@@ -2057,37 +2057,37 @@ credentials, authorization, validation, and caller-safe result projection.</p>
     
   </article><article class="item" data-search="projectApiOperationCapability src/features/execution/projectApiCapabilities.ts Project one authored API operation into its stable semantic capability descriptor.">
     <h3>projectApiOperationCapability</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:29:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:27:1</code></p>
     <p>Project one authored API operation into its stable semantic capability descriptor.</p>
     
   </article><article class="item" data-search="projectOperationInput src/features/execution/projectApiCapabilities.ts Project request parameters and request body into the flat operation input value space.">
     <h3>projectOperationInput</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:58:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:54:1</code></p>
     <p>Project request parameters and request body into the flat operation input value space.</p>
     
   </article><article class="item" data-search="projectOperationParameters src/features/execution/projectApiCapabilities.ts Project transport parameters into the flat object consumed by Runtime operation bindings.">
     <h3>projectOperationParameters</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:81:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:75:1</code></p>
     <p>Project transport parameters into the flat object consumed by Runtime operation bindings.</p>
     
   </article><article class="item" data-search="projectOperationParameterSchema src/features/execution/projectApiCapabilities.ts Preserve one parameter&#39;s schema reference plus parameter-specific description/default metadata.">
     <h3>projectOperationParameterSchema</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:106:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:98:1</code></p>
     <p>Preserve one parameter&#39;s schema reference plus parameter-specific description/default metadata.</p>
     
   </article><article class="item" data-search="projectSchemaSlot src/features/execution/projectApiCapabilities.ts Preserve exactly one portable schema slot when the operation already owns one.">
     <h3>projectSchemaSlot</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:120:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:108:1</code></p>
     <p>Preserve exactly one portable schema slot when the operation already owns one.</p>
     
   </article><article class="item" data-search="projectSchemaSlotAsSchema src/features/execution/projectApiCapabilities.ts Convert a schema slot to an embeddable schema while preserving authored schema references.">
     <h3>projectSchemaSlotAsSchema</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:129:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:115:1</code></p>
     <p>Convert a schema slot to an embeddable schema while preserving authored schema references.</p>
     
   </article><article class="item" data-search="assertUniqueCapabilityIds src/features/execution/projectApiCapabilities.ts Reject API definitions whose endpoint operations collide in the projected capability namespace.">
     <h3>assertUniqueCapabilityIds</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:138:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.ts:122:1</code></p>
     <p>Reject API definitions whose endpoint operations collide in the projected capability namespace.</p>
     
   </article>
@@ -2097,17 +2097,17 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/resolveApiOperationBindings.ts</h2>
       <article class="item" data-search="resolveApiOperationBindings src/features/execution/resolveApiOperationBindings.ts Resolve one portable internal REST definition into deterministic executable operation bindings.">
     <h3>resolveApiOperationBindings</h3>
-    <p class="muted"><code>src/features/execution/resolveApiOperationBindings.ts:11:1</code></p>
+    <p class="muted"><code>src/features/execution/resolveApiOperationBindings.ts:8:1</code></p>
     <p>Resolve one portable internal REST definition into deterministic executable operation bindings.</p>
     
   </article><article class="item" data-search="inferMethod src/features/execution/resolveApiOperationBindings.ts Infer the conventional HTTP method for an operation intent when the contract omits one.">
     <h3>inferMethod</h3>
-    <p class="muted"><code>src/features/execution/resolveApiOperationBindings.ts:36:1</code></p>
+    <p class="muted"><code>src/features/execution/resolveApiOperationBindings.ts:29:1</code></p>
     <p>Infer the conventional HTTP method for an operation intent when the contract omits one.</p>
     
   </article><article class="item" data-search="joinRoutePath src/features/execution/resolveApiOperationBindings.ts Join API, endpoint, and operation paths into one normalized absolute route path.">
     <h3>joinRoutePath</h3>
-    <p class="muted"><code>src/features/execution/resolveApiOperationBindings.ts:52:1</code></p>
+    <p class="muted"><code>src/features/execution/resolveApiOperationBindings.ts:45:1</code></p>
     <p>Join API, endpoint, and operation paths into one normalized absolute route path.</p>
     
   </article>
