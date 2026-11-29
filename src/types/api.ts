@@ -159,7 +159,9 @@ export interface TrustedExternalApiBroker {
   }): Promise<ApiResponse>;
 }
 
-export interface CreateTrustedExternalApiBrokerOptions {
+export interface CreateTrustedExternalApiBrokerOptions<
+  TResolvedOperation extends TrustedExternalApiOperation = TrustedExternalApiOperation,
+> {
   readonly authorizeAsync: (input: {
     readonly context: TrustedExternalApiBrokerContext;
     readonly request: TrustedExternalApiBrokerRequest;
@@ -167,19 +169,19 @@ export interface CreateTrustedExternalApiBrokerOptions {
   readonly resolveOperationAsync: (input: {
     readonly scope: TrustedExternalApiBrokerContext['scope'];
     readonly request: TrustedExternalApiBrokerRequest;
-  }) => TrustedExternalApiOperation | undefined | Promise<TrustedExternalApiOperation | undefined>;
+  }) => TResolvedOperation | undefined | Promise<TResolvedOperation | undefined>;
   readonly validateInputAsync: (input: {
-    readonly operation: TrustedExternalApiOperation;
+    readonly operation: TResolvedOperation;
     readonly input: unknown;
   }) => unknown;
   readonly resolveCredentialsAsync: (input: {
     readonly caller: TrustedExternalApiBrokerContext['caller'];
     readonly scope: TrustedExternalApiBrokerContext['scope'];
-    readonly operation: TrustedExternalApiOperation;
+    readonly operation: TResolvedOperation;
   }) =>
     TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>;
   readonly executeOperationAsync: (input: {
-    readonly operation: TrustedExternalApiOperation;
+    readonly operation: TResolvedOperation;
     readonly input: unknown;
     readonly credentials?: TrustedExternalApiCredentials;
   }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>;
