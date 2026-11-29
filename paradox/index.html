@@ -428,7 +428,7 @@ responses at the transport edge while this runtime owns operation lookup and dis
             </section>
             <section>
               <h3>src/features/execution/createTrustedExternalApiBroker.ts</h3>
-              <article class="item" id="symbol-createtrustedexternalapibroker" data-search="createTrustedExternalApiBroker  function src/features/execution/createTrustedExternalApiBroker.ts Create a framework-neutral, fail-closed boundary for generated-app external API operations.&#10;&#10;The caller supplies operation identity and input only; trusted host ports own target,&#10;credentials, authorization, validation, and caller-safe result projection. createTrustedExternalApiBroker.test.ts#denies before resolving secrets or executing network work CreateTrustedExternalApiBrokerOptions TrustedExternalApiBroker (options: CreateTrustedExternalApiBrokerOptions) =&gt; TrustedExternalApiBroker">
+              <article class="item" id="symbol-createtrustedexternalapibroker" data-search="createTrustedExternalApiBroker  function src/features/execution/createTrustedExternalApiBroker.ts Create a framework-neutral, fail-closed boundary for generated-app external API operations.&#10;&#10;The caller supplies operation identity and input only; trusted host ports own target,&#10;credentials, authorization, validation, and caller-safe result projection. createTrustedExternalApiBroker.test.ts#denies before resolving secrets or executing network work CreateTrustedExternalApiBrokerOptions TrustedExternalApiBroker (options: CreateTrustedExternalApiBrokerOptions&lt;TResolvedOperation&gt;) =&gt; TrustedExternalApiBroker">
     <h4>createTrustedExternalApiBroker</h4>
     
     <p class="muted">function • <code>src/features/execution/createTrustedExternalApiBroker.ts:17:1</code></p>
@@ -441,13 +441,13 @@ credentials, authorization, validation, and caller-safe result projection.</p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">CreateTrustedExternalApiBrokerOptions</li><li class="chip">TrustedExternalApiBroker</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(options: CreateTrustedExternalApiBrokerOptions) =&gt; TrustedExternalApiBroker</pre>
+        <pre>(options: CreateTrustedExternalApiBrokerOptions&lt;TResolvedOperation&gt;) =&gt; TrustedExternalApiBroker</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>options</code></td>
-                        <td><code>CreateTrustedExternalApiBrokerOptions</code></td>
+                        <td><code>CreateTrustedExternalApiBrokerOptions&lt;TResolvedOperation&gt;</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -1041,14 +1041,14 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-createtrustedexternalapibrokeroptions" data-search="CreateTrustedExternalApiBrokerOptions  type src/types/api.ts  TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult TrustedExternalApiOperation">
+  </article><article class="item" id="symbol-createtrustedexternalapibrokeroptions" data-search="CreateTrustedExternalApiBrokerOptions  type src/types/api.ts  TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult">
     <h4>CreateTrustedExternalApiBrokerOptions</h4>
     
     <p class="muted">type • <code>src/types/api.ts:162:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">TrustedExternalApiBrokerContext</li><li class="chip">TrustedExternalApiBrokerRequest</li><li class="chip">TrustedExternalApiCredentials</li><li class="chip">TrustedExternalApiExecutionResult</li><li class="chip">TrustedExternalApiOperation</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">TrustedExternalApiBrokerContext</li><li class="chip">TrustedExternalApiBrokerRequest</li><li class="chip">TrustedExternalApiCredentials</li><li class="chip">TrustedExternalApiExecutionResult</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -1062,25 +1062,25 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr><tr>
             <td><code>executeOperationAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) =&gt; TrustedExternalApiExecutionResult | Promise&lt;TrustedExternalApiExecutionResult&gt;</code></td>
+            <td><code>(input: { readonly operation: TResolvedOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) =&gt; TrustedExternalApiExecutionResult | Promise&lt;TrustedExternalApiExecutionResult&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
             <td><code>resolveCredentialsAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly caller: TrustedExternalApiBrokerContext[&quot;caller&quot;]; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly operation: TrustedExternalApiOperation; }) =&gt; TrustedExternalApiCredentials | undefined | Promise&lt;TrustedExternalApiCredentials | undefined&gt;</code></td>
+            <td><code>(input: { readonly caller: TrustedExternalApiBrokerContext[&quot;caller&quot;]; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly operation: TResolvedOperation; }) =&gt; TrustedExternalApiCredentials | undefined | Promise&lt;TrustedExternalApiCredentials | undefined&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
             <td><code>resolveOperationAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly request: TrustedExternalApiBrokerRequest; }) =&gt; TrustedExternalApiOperation | undefined | Promise&lt;TrustedExternalApiOperation | undefined&gt;</code></td>
+            <td><code>(input: { readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly request: TrustedExternalApiBrokerRequest; }) =&gt; TResolvedOperation | undefined | Promise&lt;TResolvedOperation | undefined&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
             <td><code>validateInputAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) =&gt; unknown</code></td>
+            <td><code>(input: { readonly operation: TResolvedOperation; readonly input: unknown; }) =&gt; unknown</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -1564,7 +1564,6 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiBrokerRequest
   export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiCredentials
   export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiExecutionResult
-  export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiOperation
   export_projectApiCapabilities[&quot;projectApiCapabilities&quot;]
   module_src_features_execution_projectApiCapabilities_ts --&gt; export_projectApiCapabilities
   export_resolveApiOperationBindings[&quot;resolveApiOperationBindings&quot;]
@@ -1682,7 +1681,6 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiBrokerRequest
   export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiCredentials
   export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiExecutionResult
-  export_CreateTrustedExternalApiBrokerOptions -.-&gt; export_TrustedExternalApiOperation
   export_projectApiCapabilities[&quot;projectApiCapabilities&quot;]
   module_src_features_execution_projectApiCapabilities_ts --&gt; export_projectApiCapabilities
   export_resolveApiOperationBindings[&quot;resolveApiOperationBindings&quot;]
@@ -1934,22 +1932,22 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createTrustedExternalApiBroker.test.ts</h2>
       <article class="item" data-search="createOptions src/features/execution/createTrustedExternalApiBroker.test.ts Create the smallest secure broker port set and allow each test to override one boundary.">
     <h3>createOptions</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:209:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:238:1</code></p>
     <p>Create the smallest secure broker port set and allow each test to override one boundary.</p>
     
   </article><article class="item" data-search="operation src/features/execution/createTrustedExternalApiBroker.test.ts Return the exact server-owned operation identity expected by the request fixture.">
     <h3>operation</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:225:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:254:1</code></p>
     <p>Return the exact server-owned operation identity expected by the request fixture.</p>
     
   </article><article class="item" data-search="errorResponse src/features/execution/createTrustedExternalApiBroker.test.ts Create a deterministic caller-safe broker error assertion.">
     <h3>errorResponse</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:235:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:271:1</code></p>
     <p>Create a deterministic caller-safe broker error assertion.</p>
     
   </article><article class="item" data-search="requestWithUpstreamUrl src/features/execution/createTrustedExternalApiBroker.test.ts Return a runtime-shaped hostile request that cannot be represented by the public contract.">
     <h3>requestWithUpstreamUrl</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:244:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:280:1</code></p>
     <p>Return a runtime-shaped hostile request that cannot be represented by the public contract.</p>
     
   </article>

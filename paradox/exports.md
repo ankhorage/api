@@ -282,8 +282,8 @@ Security tests: `createTrustedExternalApiBroker.test.ts#denies before resolving 
 
 ### Signatures
 
-- `(options: CreateTrustedExternalApiBrokerOptions) => TrustedExternalApiBroker`
-  - options: `CreateTrustedExternalApiBrokerOptions`
+- `(options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>) => TrustedExternalApiBroker`
+  - options: `CreateTrustedExternalApiBrokerOptions<TResolvedOperation>`
   - returns: `TrustedExternalApiBroker`
 
 ## CreateTrustedExternalApiBrokerOptions
@@ -297,10 +297,10 @@ Source: `src/types/api.ts:162:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | authorizeAsync | property | `(input: { readonly context: TrustedExternalApiBrokerContext; readonly request: TrustedExternalApiBrokerRequest; }) => boolean \| Promise<boolean>` | yes |  |
-| executeOperationAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult \| Promise<TrustedExternalApiExecutionResult>` | yes |  |
-| resolveCredentialsAsync | property | `(input: { readonly caller: TrustedExternalApiBrokerContext["caller"]; readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TrustedExternalApiOperation; }) => TrustedExternalApiCredentials \| undefined \| Promise<TrustedExternalApiCredentials \| undefined>` | yes |  |
-| resolveOperationAsync | property | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiOperation \| undefined \| Promise<TrustedExternalApiOperation \| undefined>` | yes |  |
-| validateInputAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown` | yes |  |
+| executeOperationAsync | property | `(input: { readonly operation: TResolvedOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult \| Promise<TrustedExternalApiExecutionResult>` | yes |  |
+| resolveCredentialsAsync | property | `(input: { readonly caller: TrustedExternalApiBrokerContext["caller"]; readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TResolvedOperation; }) => TrustedExternalApiCredentials \| undefined \| Promise<TrustedExternalApiCredentials \| undefined>` | yes |  |
+| resolveOperationAsync | property | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly request: TrustedExternalApiBrokerRequest; }) => TResolvedOperation \| undefined \| Promise<TResolvedOperation \| undefined>` | yes |  |
+| validateInputAsync | property | `(input: { readonly operation: TResolvedOperation; readonly input: unknown; }) => unknown` | yes |  |
 
 ## projectApiCapabilities
 

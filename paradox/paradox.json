@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.1",
+      "value": "v0.7.0",
       "color": "cb3837"
     },
     {
@@ -1206,11 +1206,11 @@
       ],
       "signatures": [
         {
-          "label": "(options: CreateTrustedExternalApiBrokerOptions) => TrustedExternalApiBroker",
+          "label": "(options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>) => TrustedExternalApiBroker",
           "parameters": [
             {
               "name": "options",
-              "type": "CreateTrustedExternalApiBrokerOptions",
+              "type": "CreateTrustedExternalApiBrokerOptions<TResolvedOperation>",
               "required": true,
               "description": null
             }
@@ -1243,8 +1243,7 @@
         "TrustedExternalApiBrokerContext",
         "TrustedExternalApiBrokerRequest",
         "TrustedExternalApiCredentials",
-        "TrustedExternalApiExecutionResult",
-        "TrustedExternalApiOperation"
+        "TrustedExternalApiExecutionResult"
       ],
       "signatures": [],
       "members": [
@@ -1258,28 +1257,28 @@
         {
           "name": "executeOperationAsync",
           "kind": "property",
-          "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
+          "type": "(input: { readonly operation: TResolvedOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
           "required": true,
           "description": null
         },
         {
           "name": "resolveCredentialsAsync",
           "kind": "property",
-          "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
+          "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TResolvedOperation; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
           "required": true,
           "description": null
         },
         {
           "name": "resolveOperationAsync",
           "kind": "property",
-          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiOperation | undefined | Promise<TrustedExternalApiOperation | undefined>",
+          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: TrustedExternalApiBrokerRequest; }) => TResolvedOperation | undefined | Promise<TResolvedOperation | undefined>",
           "required": true,
           "description": null
         },
         {
           "name": "validateInputAsync",
           "kind": "property",
-          "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown",
+          "type": "(input: { readonly operation: TResolvedOperation; readonly input: unknown; }) => unknown",
           "required": true,
           "description": null
         }
@@ -1852,7 +1851,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 209,
+        "line": 238,
         "column": 1
       }
     },
@@ -1863,7 +1862,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 225,
+        "line": 254,
         "column": 1
       }
     },
@@ -1874,7 +1873,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 235,
+        "line": 271,
         "column": 1
       }
     },
@@ -1885,7 +1884,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 244,
+        "line": 280,
         "column": 1
       }
     },
@@ -2726,6 +2725,30 @@
       },
       {
         "fromSymbol": "src/features/execution/createTrustedExternalApiBroker.test.ts",
+        "toSymbol": "operation",
+        "callExpression": "operation",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.test.ts"
+      },
+      {
+        "fromSymbol": "validateInputAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.test.ts"
+      },
+      {
+        "fromSymbol": "resolveCredentialsAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.test.ts"
+      },
+      {
+        "fromSymbol": "executeOperationAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createTrustedExternalApiBroker.test.ts",
         "toSymbol": "errorResponse",
         "callExpression": "errorResponse",
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.test.ts"
@@ -3029,6 +3052,11 @@
       },
       {
         "fromSymbol": "createTrustedExternalApiBroker",
+        "toType": "TResolvedOperation",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
+      },
+      {
+        "fromSymbol": "createTrustedExternalApiBroker",
         "toType": "TrustedExternalApiBroker",
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
       },
@@ -3234,6 +3262,11 @@
       },
       {
         "fromSymbol": "CreateTrustedExternalApiBrokerOptions",
+        "toType": "TResolvedOperation",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedExternalApiBrokerOptions",
         "toType": "TrustedExternalApiBrokerContext",
         "sourcePath": "src/types/api.ts"
       },
@@ -3250,11 +3283,6 @@
       {
         "fromSymbol": "CreateTrustedExternalApiBrokerOptions",
         "toType": "TrustedExternalApiExecutionResult",
-        "sourcePath": "src/types/api.ts"
-      },
-      {
-        "fromSymbol": "CreateTrustedExternalApiBrokerOptions",
-        "toType": "TrustedExternalApiOperation",
         "sourcePath": "src/types/api.ts"
       },
       {

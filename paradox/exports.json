@@ -926,11 +926,11 @@
     ],
     "signatures": [
       {
-        "label": "(options: CreateTrustedExternalApiBrokerOptions) => TrustedExternalApiBroker",
+        "label": "(options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>) => TrustedExternalApiBroker",
         "parameters": [
           {
             "name": "options",
-            "type": "CreateTrustedExternalApiBrokerOptions",
+            "type": "CreateTrustedExternalApiBrokerOptions<TResolvedOperation>",
             "required": true,
             "description": null
           }
@@ -963,8 +963,7 @@
       "TrustedExternalApiBrokerContext",
       "TrustedExternalApiBrokerRequest",
       "TrustedExternalApiCredentials",
-      "TrustedExternalApiExecutionResult",
-      "TrustedExternalApiOperation"
+      "TrustedExternalApiExecutionResult"
     ],
     "signatures": [],
     "members": [
@@ -978,28 +977,28 @@
       {
         "name": "executeOperationAsync",
         "kind": "property",
-        "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
+        "type": "(input: { readonly operation: TResolvedOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
         "required": true,
         "description": null
       },
       {
         "name": "resolveCredentialsAsync",
         "kind": "property",
-        "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
+        "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TResolvedOperation; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
         "required": true,
         "description": null
       },
       {
         "name": "resolveOperationAsync",
         "kind": "property",
-        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiOperation | undefined | Promise<TrustedExternalApiOperation | undefined>",
+        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: TrustedExternalApiBrokerRequest; }) => TResolvedOperation | undefined | Promise<TResolvedOperation | undefined>",
         "required": true,
         "description": null
       },
       {
         "name": "validateInputAsync",
         "kind": "property",
-        "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown",
+        "type": "(input: { readonly operation: TResolvedOperation; readonly input: unknown; }) => unknown",
         "required": true,
         "description": null
       }

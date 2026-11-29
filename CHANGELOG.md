@@ -1,5 +1,11 @@
 # @ankhorage/api
 
+## 0.7.0
+
+### Minor Changes
+
+- 4e6596d: Preserve server-resolved trusted external API operation context through broker validation, credential resolution, and execution.
+
 ## 0.6.1
 
 ### Patch Changes
