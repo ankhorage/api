@@ -98,6 +98,35 @@ test('keeps concurrent caller credentials isolated from each other and public re
   expect(JSON.stringify(responses)).not.toContain('secret');
 });
 
+test('preserves the opaque server-resolved operation binding through execution', async () => {
+  const resolvedOperation: TrustedOperationWithBinding = {
+    ...operation(),
+    binding: { credentialReference: 'vault://project-a/zefix', projectId: 'project-a' },
+  };
+  const broker = createTrustedExternalApiBroker<TrustedOperationWithBinding>({
+    authorizeAsync: () => true,
+    resolveOperationAsync: () => resolvedOperation,
+    validateInputAsync: ({ input, operation: resolved }) => {
+      expect(resolved).toBe(resolvedOperation);
+      return input;
+    },
+    resolveCredentialsAsync: ({ operation: resolved }) => {
+      expect(resolved.binding).toEqual(resolvedOperation.binding);
+      return { values: { authorization: 'server-only-secret' } };
+    },
+    executeOperationAsync: ({ operation: resolved, credentials }) => {
+      expect(resolved).toBe(resolvedOperation);
+      expect(credentials?.values.authorization).toBe('server-only-secret');
+      return { status: 204 };
+    },
+  });
+
+  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual({
+    status: 204,
+    headers: {},
+  });
+});
+
 test('denies before resolving secrets or executing network work', async () => {
   const calls: string[] = [];
   const broker = createTrustedExternalApiBroker(
@@ -230,6 +259,13 @@ function operation(): TrustedExternalApiOperation {
     credentialsRequired: true,
   };
 }
+
+type TrustedOperationWithBinding = TrustedExternalApiOperation & {
+  readonly binding: {
+    readonly credentialReference: string;
+    readonly projectId: string;
+  };
+};
 
 /*** Create a deterministic caller-safe broker error assertion. */
 function errorResponse(status: number, code: string) {

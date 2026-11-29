@@ -14,9 +14,9 @@ import type {
  * credentials, authorization, validation, and caller-safe result projection.
  * @security createTrustedExternalApiBroker.test.ts#denies before resolving secrets or executing network work
  */
-export function createTrustedExternalApiBroker(
-  options: CreateTrustedExternalApiBrokerOptions,
-): TrustedExternalApiBroker {
+export function createTrustedExternalApiBroker<
+  TResolvedOperation extends TrustedExternalApiOperation,
+>(options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>): TrustedExternalApiBroker {
   return {
     executeAsync: async ({ context, request }) =>
       executeTrustedOperationAsync(options, context, request),
@@ -24,8 +24,8 @@ export function createTrustedExternalApiBroker(
 }
 
 /*** Authorize before resolving any operation, credential, or outbound execution resource. */
-async function executeTrustedOperationAsync(
-  options: CreateTrustedExternalApiBrokerOptions,
+async function executeTrustedOperationAsync<TResolvedOperation extends TrustedExternalApiOperation>(
+  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
   context: TrustedExternalApiBrokerContext,
   request: TrustedExternalApiBrokerRequest,
 ): Promise<ApiResponse> {
@@ -60,10 +60,10 @@ async function executeTrustedOperationAsync(
 }
 
 /*** Resolve a secret only for an operation whose trusted definition explicitly requires one. */
-async function resolveCredentialsAsync(
-  options: CreateTrustedExternalApiBrokerOptions,
+async function resolveCredentialsAsync<TResolvedOperation extends TrustedExternalApiOperation>(
+  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
   context: TrustedExternalApiBrokerContext,
-  operation: TrustedExternalApiOperation,
+  operation: TResolvedOperation,
 ) {
   if (operation.credentialsRequired !== true) return undefined;
   return options.resolveCredentialsAsync({
@@ -92,8 +92,8 @@ function hasCallerSuppliedTarget(request: TrustedExternalApiBrokerRequest): bool
 }
 
 /*** Treat a missing, throwing, or false authorization decision as a denial. */
-async function isAuthorizedAsync(
-  options: CreateTrustedExternalApiBrokerOptions,
+async function isAuthorizedAsync<TResolvedOperation extends TrustedExternalApiOperation>(
+  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
   context: TrustedExternalApiBrokerContext,
   request: TrustedExternalApiBrokerRequest,
 ): Promise<boolean> {
@@ -105,11 +105,11 @@ async function isAuthorizedAsync(
 }
 
 /*** Resolve only the exact operation whose server-side identity matches the caller request. */
-async function resolveOperationAsync(
-  options: CreateTrustedExternalApiBrokerOptions,
+async function resolveOperationAsync<TResolvedOperation extends TrustedExternalApiOperation>(
+  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
   context: TrustedExternalApiBrokerContext,
   request: TrustedExternalApiBrokerRequest,
-): Promise<TrustedExternalApiOperation | undefined> {
+): Promise<TResolvedOperation | undefined> {
   try {
     const operation = await options.resolveOperationAsync({
       scope: context.scope,
