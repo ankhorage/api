@@ -6,9 +6,9 @@ import type {
   ApiResponse,
   ApiRuntime,
   ComposeAuthorizedApiRuntimeOptions,
-} from "../../types/api.js";
-import { createApiRuntime } from "./createApiRuntime.js";
-import { resolveApiOperationBindings } from "./resolveApiOperationBindings.js";
+} from '../../types/api.js';
+import { createApiRuntime } from './createApiRuntime.js';
+import { resolveApiOperationBindings } from './resolveApiOperationBindings.js';
 
 /***
  * Compose declared API operations with host-approved handlers and deny-by-default authorization.
@@ -32,9 +32,7 @@ function resolveAuthorizedHandlers(
     resolveApiOperationBindings(options.definition).map((binding) => {
       const declaration = declarations.get(binding.operationId);
       if (!declaration) {
-        throw new Error(
-          `No declared handler targets API operation ${binding.operationId}.`,
-        );
+        throw new Error(`No declared handler targets API operation ${binding.operationId}.`);
       }
 
       const approvedHandler = options.resolveHandler({
@@ -42,31 +40,21 @@ function resolveAuthorizedHandlers(
         declaration,
         context: options.context,
       });
-      assertApprovedHandler(
-        binding,
-        declaration.capability,
-        options.context,
-        approvedHandler,
-      );
+      assertApprovedHandler(binding, declaration.capability, options.context, approvedHandler);
 
-      return [
-        binding.operationId,
-        createAuthorizedHandler(binding, approvedHandler, options),
-      ];
+      return [binding.operationId, createAuthorizedHandler(binding, approvedHandler, options)];
     }),
   );
 }
 
 /*** Resolve one exact declared capability target for every executable API operation. */
 function resolveHandlerDeclarations(
-  definition: ComposeAuthorizedApiRuntimeOptions["definition"],
+  definition: ComposeAuthorizedApiRuntimeOptions['definition'],
 ): ReadonlyMap<string, NonNullable<typeof definition.handlers>[string]> {
   const bindings = resolveApiOperationBindings(definition);
   const bindingIds = new Set(bindings.map((binding) => binding.operationId));
   if (bindingIds.size !== bindings.length) {
-    throw new Error(
-      "API definition declares duplicate endpoint operation ids.",
-    );
+    throw new Error('API definition declares duplicate endpoint operation ids.');
   }
 
   const declarations = Object.entries(definition.handlers ?? {});
@@ -89,39 +77,28 @@ function resolveHandlerDeclarations(
       );
     }
     if (declaredCapabilityIds.has(declaration.capability)) {
-      throw new Error(
-        `Duplicate handler declaration for capability ${declaration.capability}.`,
-      );
+      throw new Error(`Duplicate handler declaration for capability ${declaration.capability}.`);
     }
     declaredOperationIds.add(declaration.operationId);
     declaredCapabilityIds.add(declaration.capability);
   }
 
   if (declaredOperationIds.size !== bindingIds.size) {
-    throw new Error(
-      "Every API operation requires exactly one handler declaration.",
-    );
+    throw new Error('Every API operation requires exactly one handler declaration.');
   }
 
-  return new Map(
-    declarations.map(([, declaration]) => [
-      declaration.operationId,
-      declaration,
-    ]),
-  );
+  return new Map(declarations.map(([, declaration]) => [declaration.operationId, declaration]));
 }
 
 /*** Reject a handler unless the host-approved owner capability exactly matches the declaration. */
 function assertApprovedHandler(
   binding: ApiOperationBinding,
   capabilityId: string,
-  context: ComposeAuthorizedApiRuntimeOptions["context"],
+  context: ComposeAuthorizedApiRuntimeOptions['context'],
   approvedHandler: ApiApprovedHandler | undefined,
 ): asserts approvedHandler is ApiApprovedHandler {
-  if (!approvedHandler || typeof approvedHandler.handler !== "function") {
-    throw new Error(
-      `No approved handler is registered for API operation ${binding.operationId}.`,
-    );
+  if (!approvedHandler || typeof approvedHandler.handler !== 'function') {
+    throw new Error(`No approved handler is registered for API operation ${binding.operationId}.`);
   }
   if (approvedHandler.capability.id !== capabilityId) {
     throw new Error(
@@ -129,9 +106,7 @@ function assertApprovedHandler(
     );
   }
   if (!approvedHandler.capability.owner.trim()) {
-    throw new Error(
-      `Approved handler has no owner for API operation ${binding.operationId}.`,
-    );
+    throw new Error(`Approved handler has no owner for API operation ${binding.operationId}.`);
   }
   if (
     approvedHandler.approval.operationId !== binding.operationId ||
@@ -142,9 +117,7 @@ function assertApprovedHandler(
     approvedHandler.approval.scope.appId !== context.appId ||
     approvedHandler.approval.scope.projectId !== context.projectId
   ) {
-    throw new Error(
-      `Approved handler does not authorize API operation ${binding.operationId}.`,
-    );
+    throw new Error(`Approved handler does not authorize API operation ${binding.operationId}.`);
   }
   const requiredAccess = accessForIntent(binding.operation.intent);
   if (!approvedHandler.capability.access.includes(requiredAccess)) {
@@ -156,17 +129,17 @@ function assertApprovedHandler(
 
 /*** Resolve the one capability access verb that may execute a declared API intent. */
 function accessForIntent(
-  intent: ApiOperationBinding["operation"]["intent"],
-): "invoke" | "read" | "write" {
+  intent: ApiOperationBinding['operation']['intent'],
+): 'invoke' | 'read' | 'write' {
   switch (intent) {
-    case "action":
-      return "invoke";
-    case "read":
-      return "read";
-    case "create":
-    case "delete":
-    case "update":
-      return "write";
+    case 'action':
+      return 'invoke';
+    case 'read':
+      return 'read';
+    case 'create':
+    case 'delete':
+    case 'update':
+      return 'write';
   }
 }
 
@@ -206,13 +179,9 @@ async function isAuthorizedAsync(
 }
 
 /*** Reject incomplete composition scope before any HTTP route can be registered. */
-function assertCompositionContext(
-  context: ComposeAuthorizedApiRuntimeOptions["context"],
-): void {
+function assertCompositionContext(context: ComposeAuthorizedApiRuntimeOptions['context']): void {
   if (!context.appId.trim() || !context.projectId.trim()) {
-    throw new Error(
-      "Authorized API composition requires non-empty app and project ids.",
-    );
+    throw new Error('Authorized API composition requires non-empty app and project ids.');
   }
 }
 
@@ -220,7 +189,7 @@ function assertCompositionContext(
 function forbiddenResponse(operationId: string): ApiResponse {
   return {
     status: 403,
-    headers: { "content-type": "application/json" },
-    body: { error: { code: "forbidden", operationId } },
+    headers: { 'content-type': 'application/json' },
+    body: { error: { code: 'forbidden', operationId } },
   };
 }

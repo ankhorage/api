@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from 'bun:test';
 
 import {
   CAPABILITIES,
@@ -7,10 +7,10 @@ import {
   createApiTransportHandler,
   projectApiCapabilities,
   resolveApiOperationBindings,
-} from "./api.js";
+} from './api.js';
 
-describe("@ankhorage/api public entrypoint", () => {
-  test("exports the canonical runtime operations and capability projection", () => {
+describe('@ankhorage/api public entrypoint', () => {
+  test('exports the canonical runtime operations and capability projection', () => {
     expect(CAPABILITIES).toEqual([]);
     expect(composeAuthorizedApiRuntime).toBeFunction();
     expect(createApiRuntime).toBeFunction();

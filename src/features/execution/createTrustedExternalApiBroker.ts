@@ -5,7 +5,7 @@ import type {
   TrustedExternalApiBrokerContext,
   TrustedExternalApiBrokerRequest,
   TrustedExternalApiOperation,
-} from "../../types/api.js";
+} from '../../types/api.js';
 
 /***
  * Create a framework-neutral, fail-closed boundary for generated-app external API operations.
@@ -30,27 +30,23 @@ async function executeTrustedOperationAsync(
   request: TrustedExternalApiBrokerRequest,
 ): Promise<ApiResponse> {
   if (!isTrustedBrokerContext(context) || hasCallerSuppliedTarget(request)) {
-    return brokerErrorResponse(403, "forbidden");
+    return brokerErrorResponse(403, 'forbidden');
   }
   if (!(await isAuthorizedAsync(options, context, request))) {
-    return brokerErrorResponse(403, "forbidden");
+    return brokerErrorResponse(403, 'forbidden');
   }
 
   const operation = await resolveOperationAsync(options, context, request);
-  if (!operation) return brokerErrorResponse(404, "operation_not_found");
+  if (!operation) return brokerErrorResponse(404, 'operation_not_found');
 
   try {
     const input = await options.validateInputAsync({
       operation,
       input: request.input,
     });
-    const credentials = await resolveCredentialsAsync(
-      options,
-      context,
-      operation,
-    );
+    const credentials = await resolveCredentialsAsync(options, context, operation);
     if (operation.credentialsRequired === true && credentials === undefined) {
-      return brokerErrorResponse(424, "credential_unavailable");
+      return brokerErrorResponse(424, 'credential_unavailable');
     }
     const result = await options.executeOperationAsync({
       operation,
@@ -59,7 +55,7 @@ async function executeTrustedOperationAsync(
     });
     return publicResponse(result.status, result.publicBody);
   } catch {
-    return brokerErrorResponse(502, "external_operation_failed");
+    return brokerErrorResponse(502, 'external_operation_failed');
   }
 }
 
@@ -78,9 +74,7 @@ async function resolveCredentialsAsync(
 }
 
 /*** Treat absent caller identity or incomplete project scope as a denial. */
-function isTrustedBrokerContext(
-  context: TrustedExternalApiBrokerContext,
-): boolean {
+function isTrustedBrokerContext(context: TrustedExternalApiBrokerContext): boolean {
   return (
     context.caller !== undefined &&
     context.caller !== null &&
@@ -91,10 +85,8 @@ function isTrustedBrokerContext(
 }
 
 /*** Reject target-selection fields that are never part of the broker's public request contract. */
-function hasCallerSuppliedTarget(
-  request: TrustedExternalApiBrokerRequest,
-): boolean {
-  return ["url", "host", "baseUrl", "upstreamUrl", "target"].some((key) =>
+function hasCallerSuppliedTarget(request: TrustedExternalApiBrokerRequest): boolean {
+  return ['url', 'host', 'baseUrl', 'upstreamUrl', 'target'].some((key) =>
     Object.hasOwn(request, key),
   );
 }
@@ -123,8 +115,7 @@ async function resolveOperationAsync(
       scope: context.scope,
       request,
     });
-    return operation !== undefined &&
-      operationMatchesRequest(operation, request)
+    return operation !== undefined && operationMatchesRequest(operation, request)
       ? operation
       : undefined;
   } catch {
@@ -147,8 +138,7 @@ function operationMatchesRequest(
 /*** Return a result contract that never exposes credential headers or provider diagnostics. */
 function publicResponse(status: number, publicBody: unknown): ApiResponse {
   return {
-    status:
-      Number.isInteger(status) && status >= 100 && status <= 599 ? status : 502,
+    status: Number.isInteger(status) && status >= 100 && status <= 599 ? status : 502,
     headers: {},
     ...(publicBody === undefined ? {} : { body: publicBody }),
   };
@@ -158,7 +148,7 @@ function publicResponse(status: number, publicBody: unknown): ApiResponse {
 function brokerErrorResponse(status: number, code: string): ApiResponse {
   return {
     status,
-    headers: { "content-type": "application/json" },
+    headers: { 'content-type': 'application/json' },
     body: { error: { code } },
   };
 }

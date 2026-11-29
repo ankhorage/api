@@ -1,4 +1,4 @@
-import type { Capability } from "@ankhorage/contracts/capability";
+import type { Capability } from '@ankhorage/contracts/capability';
 
 /**
  * Static API package capabilities.
