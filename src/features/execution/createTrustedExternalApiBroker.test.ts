@@ -1,44 +1,44 @@
-import { expect, test } from "bun:test";
+import { expect, test } from 'bun:test';
 
 import type {
   CreateTrustedExternalApiBrokerOptions,
   TrustedExternalApiBrokerContext,
   TrustedExternalApiBrokerRequest,
   TrustedExternalApiOperation,
-} from "../../types/api.js";
-import { createTrustedExternalApiBroker } from "./createTrustedExternalApiBroker.js";
+} from '../../types/api.js';
+import { createTrustedExternalApiBroker } from './createTrustedExternalApiBroker.js';
 
 const CONTEXT: TrustedExternalApiBrokerContext = {
-  caller: { subject: "caller-a" },
-  scope: { appId: "app-a", projectId: "project-a", environment: "production" },
+  caller: { subject: 'caller-a' },
+  scope: { appId: 'app-a', projectId: 'project-a', environment: 'production' },
 };
 
 const REQUEST: TrustedExternalApiBrokerRequest = {
-  apiId: "zefix",
-  endpointId: "companies",
-  operationId: "search",
-  input: { query: "Ankhorage" },
+  apiId: 'zefix',
+  endpointId: 'companies',
+  operationId: 'search',
+  input: { query: 'Ankhorage' },
 };
 
-test("executes a server-resolved authorized operation without exposing credentials", async () => {
+test('executes a server-resolved authorized operation without exposing credentials', async () => {
   const calls: string[] = [];
   const broker = createTrustedExternalApiBroker(
     createOptions({
       authorizeAsync: () => {
-        calls.push("authorize");
+        calls.push('authorize');
         return true;
       },
       resolveOperationAsync: () => {
-        calls.push("operation");
+        calls.push('operation');
         return operation();
       },
       validateInputAsync: ({ input }) => {
-        calls.push("validate");
+        calls.push('validate');
         return input;
       },
       resolveCredentialsAsync: () => {
-        calls.push("credentials");
-        return { values: { authorization: "Basic secret" } };
+        calls.push('credentials');
+        return { values: { authorization: 'Basic secret' } };
       },
       executeOperationAsync: ({ credentials }) => {
         calls.push(`execute:${credentials?.values.authorization}`);
@@ -47,39 +47,35 @@ test("executes a server-resolved authorized operation without exposing credentia
     }),
   );
 
-  expect(
-    await broker.executeAsync({ context: CONTEXT, request: REQUEST }),
-  ).toEqual({
+  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual({
     status: 200,
     headers: {},
     body: { companies: [] },
   });
   expect(calls).toEqual([
-    "authorize",
-    "operation",
-    "validate",
-    "credentials",
-    "execute:Basic secret",
+    'authorize',
+    'operation',
+    'validate',
+    'credentials',
+    'execute:Basic secret',
   ]);
 });
 
-test("keeps concurrent caller credentials isolated from each other and public responses", async () => {
+test('keeps concurrent caller credentials isolated from each other and public responses', async () => {
   const credentialValues: string[] = [];
-  const secondCaller = { subject: "caller-b" };
+  const secondCaller = { subject: 'caller-b' };
   const broker = createTrustedExternalApiBroker(
     createOptions({
       resolveCredentialsAsync: ({ caller }) => {
         return {
           values: {
-            authorization:
-              caller === CONTEXT.caller ? "caller-a-secret" : "caller-b-secret",
+            authorization: caller === CONTEXT.caller ? 'caller-a-secret' : 'caller-b-secret',
           },
         };
       },
       executeOperationAsync: ({ credentials }) => {
         const authorization = credentials?.values.authorization;
-        if (authorization === undefined)
-          throw new Error("Missing caller credential.");
+        if (authorization === undefined) throw new Error('Missing caller credential.');
         credentialValues.push(authorization);
         return { status: 200, publicBody: { authorized: true } };
       },
@@ -94,52 +90,49 @@ test("keeps concurrent caller credentials isolated from each other and public re
     }),
   ]);
 
-  expect(credentialValues.sort()).toEqual([
-    "caller-a-secret",
-    "caller-b-secret",
-  ]);
+  expect(credentialValues.sort()).toEqual(['caller-a-secret', 'caller-b-secret']);
   expect(responses).toEqual([
     { status: 200, headers: {}, body: { authorized: true } },
     { status: 200, headers: {}, body: { authorized: true } },
   ]);
-  expect(JSON.stringify(responses)).not.toContain("secret");
+  expect(JSON.stringify(responses)).not.toContain('secret');
 });
 
-test("denies before resolving secrets or executing network work", async () => {
+test('denies before resolving secrets or executing network work', async () => {
   const calls: string[] = [];
   const broker = createTrustedExternalApiBroker(
     createOptions({
       authorizeAsync: () => {
-        calls.push("authorize");
+        calls.push('authorize');
         return false;
       },
       resolveOperationAsync: () => {
-        calls.push("operation");
+        calls.push('operation');
         return operation();
       },
       resolveCredentialsAsync: () => {
-        calls.push("credentials");
+        calls.push('credentials');
         return { values: {} };
       },
       executeOperationAsync: () => {
-        calls.push("execute");
+        calls.push('execute');
         return { status: 200 };
       },
     }),
   );
 
-  expect(
-    await broker.executeAsync({ context: CONTEXT, request: REQUEST }),
-  ).toEqual(errorResponse(403, "forbidden"));
-  expect(calls).toEqual(["authorize"]);
+  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual(
+    errorResponse(403, 'forbidden'),
+  );
+  expect(calls).toEqual(['authorize']);
 });
 
-test("fails closed for an invalid scope, unknown operation, or caller-supplied target", async () => {
+test('fails closed for an invalid scope, unknown operation, or caller-supplied target', async () => {
   const calls: string[] = [];
   const broker = createTrustedExternalApiBroker(
     createOptions({
       authorizeAsync: () => {
-        calls.push("authorize");
+        calls.push('authorize');
         return true;
       },
       resolveOperationAsync: () => undefined,
@@ -148,23 +141,23 @@ test("fails closed for an invalid scope, unknown operation, or caller-supplied t
 
   expect(
     await broker.executeAsync({
-      context: { ...CONTEXT, scope: { ...CONTEXT.scope, projectId: "" } },
+      context: { ...CONTEXT, scope: { ...CONTEXT.scope, projectId: '' } },
       request: REQUEST,
     }),
-  ).toEqual(errorResponse(403, "forbidden"));
+  ).toEqual(errorResponse(403, 'forbidden'));
   expect(calls).toEqual([]);
-  expect(
-    await broker.executeAsync({ context: CONTEXT, request: REQUEST }),
-  ).toEqual(errorResponse(404, "operation_not_found"));
+  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual(
+    errorResponse(404, 'operation_not_found'),
+  );
   expect(
     await broker.executeAsync({
       context: CONTEXT,
       request: requestWithUpstreamUrl(),
     }),
-  ).toEqual(errorResponse(403, "forbidden"));
+  ).toEqual(errorResponse(403, 'forbidden'));
 });
 
-test("does not execute when required credentials are unavailable", async () => {
+test('does not execute when required credentials are unavailable', async () => {
   let executed = false;
   const broker = createTrustedExternalApiBroker(
     createOptions({
@@ -176,24 +169,24 @@ test("does not execute when required credentials are unavailable", async () => {
     }),
   );
 
-  expect(
-    await broker.executeAsync({ context: CONTEXT, request: REQUEST }),
-  ).toEqual(errorResponse(424, "credential_unavailable"));
+  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual(
+    errorResponse(424, 'credential_unavailable'),
+  );
   expect(executed).toBeFalse();
 });
 
-test("redacts thrown provider diagnostics and supports public operations", async () => {
+test('redacts thrown provider diagnostics and supports public operations', async () => {
   const broker = createTrustedExternalApiBroker(
     createOptions({
       executeOperationAsync: () => {
-        throw new Error("https://service.invalid?token=secret");
+        throw new Error('https://service.invalid?token=secret');
       },
     }),
   );
 
-  expect(
-    await broker.executeAsync({ context: CONTEXT, request: REQUEST }),
-  ).toEqual(errorResponse(502, "external_operation_failed"));
+  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual(
+    errorResponse(502, 'external_operation_failed'),
+  );
   const publicBroker = createTrustedExternalApiBroker(
     createOptions({
       resolveOperationAsync: () => ({
@@ -206,9 +199,10 @@ test("redacts thrown provider diagnostics and supports public operations", async
       }),
     }),
   );
-  expect(
-    await publicBroker.executeAsync({ context: CONTEXT, request: REQUEST }),
-  ).toEqual({ status: 204, headers: {} });
+  expect(await publicBroker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual({
+    status: 204,
+    headers: {},
+  });
 });
 
 /*** Create the smallest secure broker port set and allow each test to override one boundary. */
@@ -220,7 +214,7 @@ function createOptions(
     resolveOperationAsync: () => operation(),
     validateInputAsync: ({ input }) => input,
     resolveCredentialsAsync: () => ({
-      values: { authorization: "Basic secret" },
+      values: { authorization: 'Basic secret' },
     }),
     executeOperationAsync: () => ({ status: 200, publicBody: { ok: true } }),
     ...overrides,
@@ -241,7 +235,7 @@ function operation(): TrustedExternalApiOperation {
 function errorResponse(status: number, code: string) {
   return {
     status,
-    headers: { "content-type": "application/json" },
+    headers: { 'content-type': 'application/json' },
     body: { error: { code } },
   };
 }
@@ -250,5 +244,5 @@ function errorResponse(status: number, code: string) {
 function requestWithUpstreamUrl(): TrustedExternalApiBrokerRequest & {
   readonly upstreamUrl: string;
 } {
-  return { ...REQUEST, upstreamUrl: "https://attacker.invalid" };
+  return { ...REQUEST, upstreamUrl: 'https://attacker.invalid' };
 }

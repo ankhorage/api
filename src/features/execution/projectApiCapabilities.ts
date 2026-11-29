@@ -1,5 +1,5 @@
-import { isCapabilityId } from "@ankhorage/capability";
-import type { Capability } from "@ankhorage/contracts/capability";
+import { isCapabilityId } from '@ankhorage/capability';
+import type { Capability } from '@ankhorage/contracts/capability';
 import type {
   DataOperationConfig,
   DataOperationParameter,
@@ -7,7 +7,7 @@ import type {
   DataSchema,
   DataSchemaSlot,
   InternalRestApiDefinition,
-} from "@ankhorage/contracts/data";
+} from '@ankhorage/contracts/data';
 
 /*** Project one internal REST API definition into canonical invocable API capabilities. */
 export function projectApiCapabilities(
@@ -20,9 +20,7 @@ export function projectApiCapabilities(
   );
 
   assertUniqueCapabilityIds(capabilities);
-  return [...capabilities].sort((left, right) =>
-    left.id.localeCompare(right.id),
-  );
+  return [...capabilities].sort((left, right) => left.id.localeCompare(right.id));
 }
 
 /*** Project one authored API operation into its stable semantic capability descriptor. */
@@ -42,13 +40,11 @@ function projectApiOperationCapability(
 
   return {
     id,
-    owner: "@ankhorage/api",
-    access: ["invoke"],
-    binding: { kind: "api", bindableAs: ["target"] },
+    owner: '@ankhorage/api',
+    access: ['invoke'],
+    binding: { kind: 'api', bindableAs: ['target'] },
     label: operation.name ?? operation.id,
-    ...(operation.description === undefined
-      ? {}
-      : { description: operation.description }),
+    ...(operation.description === undefined ? {} : { description: operation.description }),
     ...(input === undefined ? {} : { input }),
     ...(output === undefined ? {} : { output }),
   };
@@ -64,9 +60,7 @@ function projectOperationInput(
   const parameterSchema = projectOperationParameters(request.parameters);
 
   if (bodySchema === undefined) {
-    return parameterSchema === undefined
-      ? undefined
-      : { schema: parameterSchema };
+    return parameterSchema === undefined ? undefined : { schema: parameterSchema };
   }
   if (parameterSchema === undefined) return projectSchemaSlot(request);
 
@@ -87,48 +81,38 @@ function projectOperationParameters(
   const required: string[] = [];
   for (const parameter of parameters) {
     if (Object.hasOwn(properties, parameter.name)) {
-      throw new Error(
-        `Duplicate API operation input parameter: ${parameter.name}`,
-      );
+      throw new Error(`Duplicate API operation input parameter: ${parameter.name}`);
     }
     properties[parameter.name] = projectOperationParameterSchema(parameter);
     if (parameter.required === true) required.push(parameter.name);
   }
 
   return {
-    type: "object",
+    type: 'object',
     properties,
     ...(required.length === 0 ? {} : { required: [...required].sort() }),
   };
 }
 
 /*** Preserve one parameter's schema reference plus parameter-specific description/default metadata. */
-function projectOperationParameterSchema(
-  parameter: DataOperationParameter,
-): DataSchema {
+function projectOperationParameterSchema(parameter: DataOperationParameter): DataSchema {
   const schema = projectSchemaSlotAsSchema(parameter) ?? {};
   return {
     ...schema,
-    ...(parameter.description === undefined
-      ? {}
-      : { description: parameter.description }),
+    ...(parameter.description === undefined ? {} : { description: parameter.description }),
     ...(parameter.default === undefined ? {} : { default: parameter.default }),
   };
 }
 
 /*** Preserve exactly one portable schema slot when the operation already owns one. */
-function projectSchemaSlot(
-  slot: DataSchemaSlot | undefined,
-): DataSchemaSlot | undefined {
+function projectSchemaSlot(slot: DataSchemaSlot | undefined): DataSchemaSlot | undefined {
   if (slot?.schema !== undefined) return { schema: slot.schema };
   if (slot?.schemaRef !== undefined) return { schemaRef: slot.schemaRef };
   return undefined;
 }
 
 /*** Convert a schema slot to an embeddable schema while preserving authored schema references. */
-function projectSchemaSlotAsSchema(
-  slot: DataSchemaSlot | undefined,
-): DataSchema | undefined {
+function projectSchemaSlotAsSchema(slot: DataSchemaSlot | undefined): DataSchema | undefined {
   if (slot?.schema !== undefined) return slot.schema;
   if (slot?.schemaRef !== undefined) return { ref: slot.schemaRef };
   return undefined;
@@ -136,12 +120,10 @@ function projectSchemaSlotAsSchema(
 
 /*** Reject API definitions whose endpoint operations collide in the projected capability namespace. */
 function assertUniqueCapabilityIds(capabilities: readonly Capability[]): void {
-  const seen = new Set<Capability["id"]>();
+  const seen = new Set<Capability['id']>();
   for (const capability of capabilities) {
     if (seen.has(capability.id)) {
-      throw new Error(
-        `Duplicate projected API capability id: ${capability.id}`,
-      );
+      throw new Error(`Duplicate projected API capability id: ${capability.id}`);
     }
     seen.add(capability.id);
   }

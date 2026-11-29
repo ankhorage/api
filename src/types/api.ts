@@ -1,4 +1,4 @@
-import type { Capability } from "@ankhorage/contracts/capability";
+import type { Capability } from '@ankhorage/contracts/capability';
 import type {
   DataEndpointConfig,
   DataOperationConfig,
@@ -6,7 +6,7 @@ import type {
   DataOperationMethod,
   InternalApiOperationHandlerDeclaration,
   InternalRestApiDefinition,
-} from "@ankhorage/contracts/data";
+} from '@ankhorage/contracts/data';
 
 export interface ApiOperationBinding {
   readonly definition: InternalRestApiDefinition;
@@ -73,7 +73,7 @@ export interface ApiHandlerApproval {
   readonly operationId: string;
   readonly intent: DataOperationIntent;
   readonly method: DataOperationMethod;
-  readonly capabilityId: Capability["id"];
+  readonly capabilityId: Capability['id'];
   readonly owner: string;
   readonly scope: ApiCompositionContext;
 }
@@ -107,10 +107,7 @@ export interface ApiRuntime {
 }
 
 export interface ApiTransportAdapter<TRequest, TResponse> {
-  toApiRequestAsync(
-    request: TRequest,
-    binding: ApiOperationBinding,
-  ): Promise<ApiRequest>;
+  toApiRequestAsync(request: TRequest, binding: ApiOperationBinding): Promise<ApiRequest>;
   fromApiResponseAsync(
     response: ApiResponse,
     request: TRequest,
@@ -168,29 +165,22 @@ export interface CreateTrustedExternalApiBrokerOptions {
     readonly request: TrustedExternalApiBrokerRequest;
   }) => boolean | Promise<boolean>;
   readonly resolveOperationAsync: (input: {
-    readonly scope: TrustedExternalApiBrokerContext["scope"];
+    readonly scope: TrustedExternalApiBrokerContext['scope'];
     readonly request: TrustedExternalApiBrokerRequest;
-  }) =>
-    | TrustedExternalApiOperation
-    | undefined
-    | Promise<TrustedExternalApiOperation | undefined>;
+  }) => TrustedExternalApiOperation | undefined | Promise<TrustedExternalApiOperation | undefined>;
   readonly validateInputAsync: (input: {
     readonly operation: TrustedExternalApiOperation;
     readonly input: unknown;
   }) => unknown;
   readonly resolveCredentialsAsync: (input: {
-    readonly caller: TrustedExternalApiBrokerContext["caller"];
-    readonly scope: TrustedExternalApiBrokerContext["scope"];
+    readonly caller: TrustedExternalApiBrokerContext['caller'];
+    readonly scope: TrustedExternalApiBrokerContext['scope'];
     readonly operation: TrustedExternalApiOperation;
   }) =>
-    | TrustedExternalApiCredentials
-    | undefined
-    | Promise<TrustedExternalApiCredentials | undefined>;
+    TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>;
   readonly executeOperationAsync: (input: {
     readonly operation: TrustedExternalApiOperation;
     readonly input: unknown;
     readonly credentials?: TrustedExternalApiCredentials;
-  }) =>
-    | TrustedExternalApiExecutionResult
-    | Promise<TrustedExternalApiExecutionResult>;
+  }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>;
 }
