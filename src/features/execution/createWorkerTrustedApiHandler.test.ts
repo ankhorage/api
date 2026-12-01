@@ -17,7 +17,7 @@ test('rejects exhausted budget before credentials or execution', async () => {
     ...options(),
     broker: {
       ...options().broker,
-      requestBudget: { reserveAsync: async () => undefined },
+      requestBudget: { reserveAsync: () => Promise.resolve(undefined) },
       resolveCredentialsAsync: () => {
         throw new Error('must not resolve');
       },
@@ -31,21 +31,22 @@ test('rejects exhausted budget before credentials or execution', async () => {
 
 test('holds the reservation through execution and passes its abort signal', async () => {
   const calls: string[] = [];
-  const signal = new AbortController().signal;
+  const { signal } = new AbortController();
   const handler = createWorkerTrustedApiHandler({
     ...options(),
     broker: {
       ...options().broker,
       requestBudget: {
-        reserveAsync: async (input) => {
+        reserveAsync: (input) => {
           expect(input.scope).toEqual(scope);
           calls.push('reserve');
-          return {
+          return Promise.resolve({
             signal,
-            releaseAsync: async () => {
+            releaseAsync: () => {
               calls.push('release');
+              return Promise.resolve();
             },
-          };
+          });
         },
       },
       resolveCredentialsAsync: () => {
@@ -70,7 +71,7 @@ test('rejects caller-supplied target and unauthenticated requests', async () => 
   );
   const unauthenticated = createWorkerTrustedApiHandler({
     ...options(),
-    authenticateCallerAsync: async () => undefined,
+    authenticateCallerAsync: () => Promise.resolve(undefined),
   });
   expect((await unauthenticated(request())).status).toBe(401);
 });
@@ -84,7 +85,7 @@ function request(body: unknown = { input: {} }): Request {
 function options(): CreateWorkerTrustedApiHandlerOptions {
   return {
     scope,
-    authenticateCallerAsync: async () => ({ subject: 'verified' }),
+    authenticateCallerAsync: () => Promise.resolve({ subject: 'verified' }),
     broker: {
       authorizeAsync: () => true,
       resolveOperationAsync: () => ({
@@ -97,10 +98,11 @@ function options(): CreateWorkerTrustedApiHandlerOptions {
       resolveCredentialsAsync: () => ({ values: {} }),
       executeOperationAsync: () => ({ status: 204 }),
       requestBudget: {
-        reserveAsync: async () => ({
-          signal: new AbortController().signal,
-          releaseAsync: async () => {},
-        }),
+        reserveAsync: () =>
+          Promise.resolve({
+            signal: new AbortController().signal,
+            releaseAsync: () => Promise.resolve(),
+          }),
       },
     },
   };

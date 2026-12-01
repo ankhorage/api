@@ -41,7 +41,11 @@ function toResponse(result: ApiResponse): Response {
     bodyForbidden || result.body === undefined ? null : JSON.stringify(result.body),
     {
       status: result.status,
-      headers: { ...result.headers, 'content-type': 'application/json', 'cache-control': 'no-store' },
+      headers: {
+        ...result.headers,
+        'content-type': 'application/json',
+        'cache-control': 'no-store',
+      },
     },
   );
 }
