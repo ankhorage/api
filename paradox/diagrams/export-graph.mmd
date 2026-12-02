@@ -10,10 +10,14 @@ graph LR
   module_src_features_execution_createApiTransportHandler_ts["src/features/execution/createApiTransportHandler.ts"]
   module_src_features_execution_createTrustedExternalApiBroker_test_ts["src/features/execution/createTrustedExternalApiBroker.test.ts"]
   module_src_features_execution_createTrustedExternalApiBroker_ts["src/features/execution/createTrustedExternalApiBroker.ts"]
+  module_src_features_execution_createWorkerTrustedApiHandler_test_ts["src/features/execution/createWorkerTrustedApiHandler.test.ts"]
+  module_src_features_execution_createWorkerTrustedApiHandler_ts["src/features/execution/createWorkerTrustedApiHandler.ts"]
   module_src_features_execution_projectApiCapabilities_test_ts["src/features/execution/projectApiCapabilities.test.ts"]
   module_src_features_execution_projectApiCapabilities_ts["src/features/execution/projectApiCapabilities.ts"]
+  module_src_features_execution_readWorkerBrokerRequestAsync_ts["src/features/execution/readWorkerBrokerRequestAsync.ts"]
   module_src_features_execution_resolveApiOperationBindings_ts["src/features/execution/resolveApiOperationBindings.ts"]
   module_src_types_api_ts["src/types/api.ts"]
+  module_src_types_worker_ts["src/types/worker.ts"]
   export_ApiApprovedHandler["ApiApprovedHandler"]
   module_src_types_api_ts --> export_ApiApprovedHandler
   export_ApiApprovedHandler -.-> export_ApiHandler
@@ -88,10 +92,24 @@ graph LR
   export_createTrustedExternalApiBroker -.-> export_TrustedExternalApiBroker
   export_CreateTrustedExternalApiBrokerOptions["CreateTrustedExternalApiBrokerOptions"]
   module_src_types_api_ts --> export_CreateTrustedExternalApiBrokerOptions
+  export_CreateTrustedExternalApiBrokerOptions -.-> export_PersistentExternalRequestBudgetPort
   export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiBrokerContext
   export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiBrokerRequest
   export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiCredentials
   export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiExecutionResult
+  export_createWorkerTrustedApiHandler["createWorkerTrustedApiHandler"]
+  module_src_features_execution_createWorkerTrustedApiHandler_ts --> export_createWorkerTrustedApiHandler
+  export_createWorkerTrustedApiHandler -.-> export_CreateWorkerTrustedApiHandlerOptions
+  export_CreateWorkerTrustedApiHandlerOptions["CreateWorkerTrustedApiHandlerOptions"]
+  module_src_types_worker_ts --> export_CreateWorkerTrustedApiHandlerOptions
+  export_CreateWorkerTrustedApiHandlerOptions -.-> export_CreateTrustedExternalApiBrokerOptions
+  export_PersistentExternalRequestBudgetPort["PersistentExternalRequestBudgetPort"]
+  module_src_types_api_ts --> export_PersistentExternalRequestBudgetPort
+  export_PersistentExternalRequestBudgetPort -.-> export_PersistentExternalRequestReservation
+  export_PersistentExternalRequestBudgetPort -.-> export_TrustedExternalApiBrokerContext
+  export_PersistentExternalRequestBudgetPort -.-> export_TrustedExternalApiOperation
+  export_PersistentExternalRequestReservation["PersistentExternalRequestReservation"]
+  module_src_types_api_ts --> export_PersistentExternalRequestReservation
   export_projectApiCapabilities["projectApiCapabilities"]
   module_src_features_execution_projectApiCapabilities_ts --> export_projectApiCapabilities
   export_resolveApiOperationBindings["resolveApiOperationBindings"]

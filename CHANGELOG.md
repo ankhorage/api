@@ -1,5 +1,11 @@
 # @ankhorage/api
 
+## 0.8.0
+
+### Minor Changes
+
+- 4eee41f: Add a Fetch-standard trusted external API handler and injectable persistent request-budget reservation port for serverless hosts.
+
 ## 0.7.0
 
 ### Minor Changes

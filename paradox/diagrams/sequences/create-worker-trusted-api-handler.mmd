@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createTrustedExternalApiBroker as createTrustedExternalApiBroker
+  participant participant_createWorkerTrustedApiHandler as createWorkerTrustedApiHandler
+  participant_createWorkerTrustedApiHandler->>participant_createTrustedExternalApiBroker: createTrustedExternalApiBroker()
+  participant_createTrustedExternalApiBroker-->>participant_createWorkerTrustedApiHandler: return

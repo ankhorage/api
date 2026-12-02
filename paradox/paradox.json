@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.7.0",
+      "value": "v0.8.0",
       "color": "cb3837"
     },
     {
@@ -120,6 +120,10 @@
         "createApiTransportHandler",
         "createTrustedExternalApiBroker",
         "CreateTrustedExternalApiBrokerOptions",
+        "createWorkerTrustedApiHandler",
+        "CreateWorkerTrustedApiHandlerOptions",
+        "PersistentExternalRequestBudgetPort",
+        "PersistentExternalRequestReservation",
         "projectApiCapabilities",
         "resolveApiOperationBindings",
         "TrustedExternalApiBroker",
@@ -221,6 +225,28 @@
       ]
     },
     {
+      "path": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/api.ts",
+        "src/types/worker.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/execution/createWorkerTrustedApiHandler.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/execution/createTrustedExternalApiBroker.ts",
+        "src/features/execution/readWorkerBrokerRequestAsync.ts",
+        "src/types/api.ts",
+        "src/types/worker.ts"
+      ],
+      "exports": [
+        "createWorkerTrustedApiHandler"
+      ]
+    },
+    {
       "path": "src/features/execution/projectApiCapabilities.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -234,6 +260,16 @@
       "dependencies": [],
       "exports": [
         "projectApiCapabilities"
+      ]
+    },
+    {
+      "path": "src/features/execution/readWorkerBrokerRequestAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/api.ts"
+      ],
+      "exports": [
+        "readWorkerBrokerRequestAsync"
       ]
     },
     {
@@ -269,12 +305,24 @@
         "ApiTransportAdapter",
         "ComposeAuthorizedApiRuntimeOptions",
         "CreateTrustedExternalApiBrokerOptions",
+        "PersistentExternalRequestBudgetPort",
+        "PersistentExternalRequestReservation",
         "TrustedExternalApiBroker",
         "TrustedExternalApiBrokerContext",
         "TrustedExternalApiBrokerRequest",
         "TrustedExternalApiCredentials",
         "TrustedExternalApiExecutionResult",
         "TrustedExternalApiOperation"
+      ]
+    },
+    {
+      "path": "src/types/worker.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/api.ts"
+      ],
+      "exports": [
+        "CreateWorkerTrustedApiHandlerOptions"
       ]
     }
   ],
@@ -1194,7 +1242,7 @@
       "modulePath": "src/features/execution/createTrustedExternalApiBroker.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -1233,13 +1281,14 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 162,
+        "line": 176,
         "column": 1
       },
       "exportPaths": [
         "src/api.ts"
       ],
       "relatedSymbols": [
+        "PersistentExternalRequestBudgetPort",
         "TrustedExternalApiBrokerContext",
         "TrustedExternalApiBrokerRequest",
         "TrustedExternalApiCredentials",
@@ -1257,8 +1306,15 @@
         {
           "name": "executeOperationAsync",
           "kind": "property",
-          "type": "(input: { readonly operation: TResolvedOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
+          "type": "(input: { readonly operation: TResolvedOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "requestBudget",
+          "kind": "property",
+          "type": "PersistentExternalRequestBudgetPort",
+          "required": false,
           "description": null
         },
         {
@@ -1279,6 +1335,161 @@
           "name": "validateInputAsync",
           "kind": "property",
           "type": "(input: { readonly operation: TResolvedOperation; readonly input: unknown; }) => unknown",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "createWorkerTrustedApiHandler",
+      "title": null,
+      "description": "Create a Fetch-standard trusted API handler with mandatory durable request admission.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+      "sourceLocation": {
+        "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [
+        "CreateWorkerTrustedApiHandlerOptions"
+      ],
+      "signatures": [
+        {
+          "label": "(options: CreateWorkerTrustedApiHandlerOptions<TResolvedOperation>) => (request: Request) => Promise<Response>",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "CreateWorkerTrustedApiHandlerOptions<TResolvedOperation>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "(request: Request) => Promise<Response>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateWorkerTrustedApiHandlerOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/worker.ts",
+      "sourceLocation": {
+        "filePath": "src/types/worker.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [
+        "CreateTrustedExternalApiBrokerOptions"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authenticateCallerAsync",
+          "kind": "property",
+          "type": "(request: Request) => Promise<unknown>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "broker",
+          "kind": "property",
+          "type": "CreateTrustedExternalApiBrokerOptions<TResolvedOperation>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scope",
+          "kind": "property",
+          "type": "{ readonly appId: string; readonly projectId: string; readonly environment: string; }",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PersistentExternalRequestBudgetPort",
+      "title": null,
+      "description": "Host-owned durable admission shared across callers, processes and runtime isolates.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 169,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [
+        "PersistentExternalRequestReservation",
+        "TrustedExternalApiBrokerContext",
+        "TrustedExternalApiOperation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "reserveAsync",
+          "kind": "method",
+          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => Promise<PersistentExternalRequestReservation | undefined>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PersistentExternalRequestReservation",
+      "title": null,
+      "description": "A durable reservation covers one execution; releasing it never refunds the attempt.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 163,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "releaseAsync",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "signal",
+          "kind": "property",
+          "type": "AbortSignal",
           "required": true,
           "description": null
         }
@@ -1897,7 +2108,7 @@
       ],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -1908,7 +2119,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 27,
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeReservedOperationAsync",
+      "description": "Hold the reservation until execution settles, including failed credential resolution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
+        "line": 66,
         "column": 1
       }
     },
@@ -1919,7 +2141,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 63,
+        "line": 92,
         "column": 1
       }
     },
@@ -1930,7 +2152,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 77,
+        "line": 106,
         "column": 1
       }
     },
@@ -1941,7 +2163,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 88,
+        "line": 117,
         "column": 1
       }
     },
@@ -1952,7 +2174,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 95,
+        "line": 124,
         "column": 1
       }
     },
@@ -1963,7 +2185,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 108,
+        "line": 137,
         "column": 1
       }
     },
@@ -1974,7 +2196,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 127,
+        "line": 156,
         "column": 1
       }
     },
@@ -1985,7 +2207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 139,
+        "line": 168,
         "column": 1
       }
     },
@@ -1996,7 +2218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 148,
+        "line": 177,
         "column": 1
       }
     },
@@ -2007,7 +2229,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.ts",
-        "line": 157,
+        "line": 186,
+        "column": 1
+      }
+    },
+    {
+      "name": "request",
+      "description": "Construct an authorized deterministic request with no external transport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "options",
+      "description": "Construct a host-owned configuration for transport and budget tests.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkerTrustedApiHandler",
+      "description": "Create a Fetch-standard trusted API handler with mandatory durable request admission.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "toResponse",
+      "description": "Translate the public broker result without exposing exception or provider details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "errorResponse",
+      "description": "Produce a caller-safe Fetch error response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "line": 54,
         "column": 1
       }
     },
@@ -2155,6 +2432,39 @@
       }
     },
     {
+      "name": "readWorkerBrokerRequestAsync",
+      "description": "Read only canonical operation identity and bounded JSON input from the Fetch request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/readWorkerBrokerRequestAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBoundedBodyAsync",
+      "description": "Limit actual streamed bytes independently of caller-controlled Content-Length.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/readWorkerBrokerRequestAsync.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "isInputBody",
+      "description": "Reject any caller-controlled fields other than input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/readWorkerBrokerRequestAsync.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveApiOperationBindings",
       "description": "Resolve one portable internal REST definition into deterministic executable operation bindings.",
       "see": [],
@@ -2223,6 +2533,14 @@
     },
     {
       "kind": "export",
+      "name": "createWorkerTrustedApiHandler",
+      "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+      "symbolName": "createWorkerTrustedApiHandler",
+      "description": "Create a Fetch-standard trusted API handler with mandatory durable request admission.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "projectApiCapabilities",
       "sourcePath": "src/features/execution/projectApiCapabilities.ts",
       "symbolName": "projectApiCapabilities",
@@ -2272,6 +2590,11 @@
       },
       {
         "fromPath": "src/api.ts",
+        "toPath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "sourcePath": "src/api.ts"
+      },
+      {
+        "fromPath": "src/api.ts",
         "toPath": "src/features/execution/projectApiCapabilities.ts",
         "sourcePath": "src/api.ts"
       },
@@ -2284,6 +2607,16 @@
         "fromPath": "src/api.ts",
         "toPath": "src/types/api.ts",
         "sourcePath": "src/api.ts"
+      },
+      {
+        "fromPath": "src/api.ts",
+        "toPath": "src/types/worker.ts",
+        "sourcePath": "src/api.ts"
+      },
+      {
+        "fromPath": "src/types/worker.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/types/worker.ts"
       },
       {
         "fromPath": "src/features/execution/composeAuthorizedApiRuntime.test.ts",
@@ -2376,9 +2709,44 @@
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
       },
       {
+        "fromPath": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toPath": "src/api.ts",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromPath": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toPath": "src/types/worker.ts",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromPath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromPath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toPath": "src/types/worker.ts",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromPath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toPath": "src/features/execution/createTrustedExternalApiBroker.ts",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromPath": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toPath": "src/features/execution/readWorkerBrokerRequestAsync.ts",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
         "fromPath": "src/features/execution/projectApiCapabilities.test.ts",
         "toPath": "src/features/execution/projectApiCapabilities.ts",
         "sourcePath": "src/features/execution/projectApiCapabilities.test.ts"
+      },
+      {
+        "fromPath": "src/features/execution/readWorkerBrokerRequestAsync.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/execution/readWorkerBrokerRequestAsync.ts"
       },
       {
         "fromPath": "src/features/execution/resolveApiOperationBindings.ts",
@@ -2809,18 +3177,42 @@
       },
       {
         "fromSymbol": "executeTrustedOperationAsync",
+        "toSymbol": "reserveAsync",
+        "callExpression": "options.requestBudget?.reserveAsync",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
+      },
+      {
+        "fromSymbol": "executeTrustedOperationAsync",
+        "toSymbol": "executeReservedOperationAsync",
+        "callExpression": "executeReservedOperationAsync",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
+      },
+      {
+        "fromSymbol": "executeTrustedOperationAsync",
+        "toSymbol": "releaseAsync",
+        "callExpression": "reservation?.releaseAsync",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
+      },
+      {
+        "fromSymbol": "executeReservedOperationAsync",
         "toSymbol": "resolveCredentialsAsync",
         "callExpression": "resolveCredentialsAsync",
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
       },
       {
-        "fromSymbol": "executeTrustedOperationAsync",
+        "fromSymbol": "executeReservedOperationAsync",
+        "toSymbol": "brokerErrorResponse",
+        "callExpression": "brokerErrorResponse",
+        "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
+      },
+      {
+        "fromSymbol": "executeReservedOperationAsync",
         "toSymbol": "executeOperationAsync",
         "callExpression": "options.executeOperationAsync",
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
       },
       {
-        "fromSymbol": "executeTrustedOperationAsync",
+        "fromSymbol": "executeReservedOperationAsync",
         "toSymbol": "publicResponse",
         "callExpression": "publicResponse",
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
@@ -2854,6 +3246,102 @@
         "toSymbol": "operationMatchesRequest",
         "callExpression": "operationMatchesRequest",
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toSymbol": "options",
+        "callExpression": "options",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toSymbol": "createWorkerTrustedApiHandler",
+        "callExpression": "createWorkerTrustedApiHandler",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toSymbol": "handler",
+        "callExpression": "handler",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toSymbol": "request",
+        "callExpression": "request",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "reserveAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "executeOperationAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.test.ts",
+        "toSymbol": "unauthenticated",
+        "callExpression": "unauthenticated",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "createWorkerTrustedApiHandler",
+        "toSymbol": "createTrustedExternalApiBroker",
+        "callExpression": "createTrustedExternalApiBroker",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toSymbol": "errorResponse",
+        "callExpression": "errorResponse",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toSymbol": "authenticateCallerAsync",
+        "callExpression": "options.authenticateCallerAsync",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toSymbol": "readWorkerBrokerRequestAsync",
+        "callExpression": "readWorkerBrokerRequestAsync",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "broker.executeAsync",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/createWorkerTrustedApiHandler.ts",
+        "toSymbol": "toResponse",
+        "callExpression": "toResponse",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "toResponse",
+        "toSymbol": "errorResponse",
+        "callExpression": "errorResponse",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
       },
       {
         "fromSymbol": "src/features/execution/projectApiCapabilities.test.ts",
@@ -2982,6 +3470,18 @@
         "sourcePath": "src/features/execution/projectApiCapabilities.ts"
       },
       {
+        "fromSymbol": "readWorkerBrokerRequestAsync",
+        "toSymbol": "readBoundedBodyAsync",
+        "callExpression": "readBoundedBodyAsync",
+        "sourcePath": "src/features/execution/readWorkerBrokerRequestAsync.ts"
+      },
+      {
+        "fromSymbol": "readWorkerBrokerRequestAsync",
+        "toSymbol": "isInputBody",
+        "callExpression": "isInputBody",
+        "sourcePath": "src/features/execution/readWorkerBrokerRequestAsync.ts"
+      },
+      {
         "fromSymbol": "src/features/execution/resolveApiOperationBindings.ts",
         "toSymbol": "inferMethod",
         "callExpression": "inferMethod",
@@ -3059,6 +3559,26 @@
         "fromSymbol": "createTrustedExternalApiBroker",
         "toType": "TrustedExternalApiBroker",
         "sourcePath": "src/features/execution/createTrustedExternalApiBroker.ts"
+      },
+      {
+        "fromSymbol": "createWorkerTrustedApiHandler",
+        "toType": "CreateWorkerTrustedApiHandlerOptions",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "createWorkerTrustedApiHandler",
+        "toType": "Request",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "createWorkerTrustedApiHandler",
+        "toType": "Response",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
+      },
+      {
+        "fromSymbol": "createWorkerTrustedApiHandler",
+        "toType": "TResolvedOperation",
+        "sourcePath": "src/features/execution/createWorkerTrustedApiHandler.ts"
       },
       {
         "fromSymbol": "projectApiCapabilities",
@@ -3262,6 +3782,16 @@
       },
       {
         "fromSymbol": "CreateTrustedExternalApiBrokerOptions",
+        "toType": "AbortSignal",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedExternalApiBrokerOptions",
+        "toType": "PersistentExternalRequestBudgetPort",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedExternalApiBrokerOptions",
         "toType": "TResolvedOperation",
         "sourcePath": "src/types/api.ts"
       },
@@ -3286,6 +3816,26 @@
         "sourcePath": "src/types/api.ts"
       },
       {
+        "fromSymbol": "PersistentExternalRequestBudgetPort",
+        "toType": "PersistentExternalRequestReservation",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "PersistentExternalRequestBudgetPort",
+        "toType": "TrustedExternalApiBrokerContext",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "PersistentExternalRequestBudgetPort",
+        "toType": "TrustedExternalApiOperation",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "PersistentExternalRequestReservation",
+        "toType": "AbortSignal",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
         "fromSymbol": "TrustedExternalApiBroker",
         "toType": "ApiResponse",
         "sourcePath": "src/types/api.ts"
@@ -3304,6 +3854,21 @@
         "fromSymbol": "TrustedExternalApiCredentials",
         "toType": "Readonly",
         "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "CreateWorkerTrustedApiHandlerOptions",
+        "toType": "CreateTrustedExternalApiBrokerOptions",
+        "sourcePath": "src/types/worker.ts"
+      },
+      {
+        "fromSymbol": "CreateWorkerTrustedApiHandlerOptions",
+        "toType": "Request",
+        "sourcePath": "src/types/worker.ts"
+      },
+      {
+        "fromSymbol": "CreateWorkerTrustedApiHandlerOptions",
+        "toType": "TResolvedOperation",
+        "sourcePath": "src/types/worker.ts"
       }
     ],
     "componentComposition": []
