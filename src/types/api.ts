@@ -159,9 +159,24 @@ export interface TrustedExternalApiBroker {
   }): Promise<ApiResponse>;
 }
 
+/*** A durable reservation covers one execution; releasing it never refunds the attempt. */
+export interface PersistentExternalRequestReservation {
+  readonly signal: AbortSignal;
+  releaseAsync(): Promise<void>;
+}
+
+/*** Host-owned durable admission shared across callers, processes and runtime isolates. */
+export interface PersistentExternalRequestBudgetPort {
+  reserveAsync(input: {
+    readonly scope: TrustedExternalApiBrokerContext['scope'];
+    readonly operation: TrustedExternalApiOperation;
+  }): Promise<PersistentExternalRequestReservation | undefined>;
+}
+
 export interface CreateTrustedExternalApiBrokerOptions<
   TResolvedOperation extends TrustedExternalApiOperation = TrustedExternalApiOperation,
 > {
+  readonly requestBudget?: PersistentExternalRequestBudgetPort;
   readonly authorizeAsync: (input: {
     readonly context: TrustedExternalApiBrokerContext;
     readonly request: TrustedExternalApiBrokerRequest;
@@ -184,5 +199,6 @@ export interface CreateTrustedExternalApiBrokerOptions<
     readonly operation: TResolvedOperation;
     readonly input: unknown;
     readonly credentials?: TrustedExternalApiCredentials;
+    readonly signal?: AbortSignal;
   }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>;
 }

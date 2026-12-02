@@ -3,6 +3,7 @@ export { composeAuthorizedApiRuntime } from './features/execution/composeAuthori
 export { createApiRuntime } from './features/execution/createApiRuntime.js';
 export { createApiTransportHandler } from './features/execution/createApiTransportHandler.js';
 export { createTrustedExternalApiBroker } from './features/execution/createTrustedExternalApiBroker.js';
+export { createWorkerTrustedApiHandler } from './features/execution/createWorkerTrustedApiHandler.js';
 export { projectApiCapabilities } from './features/execution/projectApiCapabilities.js';
 export { resolveApiOperationBindings } from './features/execution/resolveApiOperationBindings.js';
 export type {
@@ -24,6 +25,8 @@ export type {
   ApiTransportAdapter,
   ComposeAuthorizedApiRuntimeOptions,
   CreateTrustedExternalApiBrokerOptions,
+  PersistentExternalRequestBudgetPort,
+  PersistentExternalRequestReservation,
   TrustedExternalApiBroker,
   TrustedExternalApiBrokerContext,
   TrustedExternalApiBrokerRequest,
@@ -31,3 +34,4 @@ export type {
   TrustedExternalApiExecutionResult,
   TrustedExternalApiOperation,
 } from './types/api.js';
+export type { CreateWorkerTrustedApiHandlerOptions } from './types/worker.js';

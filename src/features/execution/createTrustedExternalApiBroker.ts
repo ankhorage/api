@@ -1,6 +1,7 @@
 import type {
   ApiResponse,
   CreateTrustedExternalApiBrokerOptions,
+  PersistentExternalRequestReservation,
   TrustedExternalApiBroker,
   TrustedExternalApiBrokerContext,
   TrustedExternalApiBrokerRequest,
@@ -44,19 +45,47 @@ async function executeTrustedOperationAsync<TResolvedOperation extends TrustedEx
       operation,
       input: request.input,
     });
-    const credentials = await resolveCredentialsAsync(options, context, operation);
-    if (operation.credentialsRequired === true && credentials === undefined) {
-      return brokerErrorResponse(424, 'credential_unavailable');
-    }
-    const result = await options.executeOperationAsync({
+    const reservation = await options.requestBudget?.reserveAsync({
+      scope: context.scope,
       operation,
-      input,
-      ...(credentials === undefined ? {} : { credentials }),
     });
-    return publicResponse(result.status, result.publicBody);
+    if (options.requestBudget !== undefined && reservation === undefined) {
+      return brokerErrorResponse(429, 'external_request_budget_exhausted');
+    }
+    try {
+      return await executeReservedOperationAsync(options, context, operation, input, reservation);
+    } finally {
+      await reservation?.releaseAsync();
+    }
   } catch {
     return brokerErrorResponse(502, 'external_operation_failed');
   }
+}
+
+/*** Hold the reservation until execution settles, including failed credential resolution. */
+async function executeReservedOperationAsync<
+  TResolvedOperation extends TrustedExternalApiOperation,
+>(
+  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
+  context: TrustedExternalApiBrokerContext,
+  operation: TResolvedOperation,
+  input: unknown,
+  reservation: PersistentExternalRequestReservation | undefined,
+): Promise<ApiResponse> {
+  const credentials = await resolveCredentialsAsync(options, context, operation);
+  if (operation.credentialsRequired === true && credentials === undefined) {
+    return brokerErrorResponse(424, 'credential_unavailable');
+  }
+  if (reservation?.signal.aborted === true) {
+    return brokerErrorResponse(502, 'external_operation_failed');
+  }
+  const result = await options.executeOperationAsync({
+    operation,
+    input,
+    ...(credentials === undefined ? {} : { credentials }),
+    ...(reservation === undefined ? {} : { signal: reservation.signal }),
+  });
+  return publicResponse(result.status, result.publicBody);
 }
 
 /*** Resolve a secret only for an operation whose trusted definition explicitly requires one. */
