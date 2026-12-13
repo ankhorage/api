@@ -33,5 +33,6 @@ export type {
   TrustedExternalApiCredentials,
   TrustedExternalApiExecutionResult,
   TrustedExternalApiOperation,
+  TrustedExternalApiResolvedOperation,
 } from './types/api.js';
 export type { CreateWorkerTrustedApiHandlerOptions } from './types/worker.js';

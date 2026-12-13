@@ -6,6 +6,7 @@ import type {
   TrustedExternalApiBrokerContext,
   TrustedExternalApiBrokerRequest,
   TrustedExternalApiOperation,
+  TrustedExternalApiResolvedOperation,
 } from '../../types/api.js';
 
 /***
@@ -15,9 +16,9 @@ import type {
  * credentials, authorization, validation, and caller-safe result projection.
  * @security createTrustedExternalApiBroker.test.ts#denies before resolving secrets or executing network work
  */
-export function createTrustedExternalApiBroker<
-  TResolvedOperation extends TrustedExternalApiOperation,
->(options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>): TrustedExternalApiBroker {
+export function createTrustedExternalApiBroker<TExecutionContext = unknown>(
+  options: CreateTrustedExternalApiBrokerOptions<TExecutionContext>,
+): TrustedExternalApiBroker {
   return {
     executeAsync: async ({ context, request }) =>
       executeTrustedOperationAsync(options, context, request),
@@ -25,8 +26,8 @@ export function createTrustedExternalApiBroker<
 }
 
 /*** Authorize before resolving any operation, credential, or outbound execution resource. */
-async function executeTrustedOperationAsync<TResolvedOperation extends TrustedExternalApiOperation>(
-  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
+async function executeTrustedOperationAsync<TExecutionContext>(
+  options: CreateTrustedExternalApiBrokerOptions<TExecutionContext>,
   context: TrustedExternalApiBrokerContext,
   request: TrustedExternalApiBrokerRequest,
 ): Promise<ApiResponse> {
@@ -37,23 +38,29 @@ async function executeTrustedOperationAsync<TResolvedOperation extends TrustedEx
     return brokerErrorResponse(403, 'forbidden');
   }
 
-  const operation = await resolveOperationAsync(options, context, request);
-  if (!operation) return brokerErrorResponse(404, 'operation_not_found');
+  const resolvedOperation = await resolveOperationAsync(options, context, request);
+  if (!resolvedOperation) return brokerErrorResponse(404, 'operation_not_found');
 
   try {
     const input = await options.validateInputAsync({
-      operation,
+      operation: resolvedOperation.operation,
       input: request.input,
     });
     const reservation = await options.requestBudget?.reserveAsync({
       scope: context.scope,
-      operation,
+      operation: resolvedOperation.operation,
     });
     if (options.requestBudget !== undefined && reservation === undefined) {
       return brokerErrorResponse(429, 'external_request_budget_exhausted');
     }
     try {
-      return await executeReservedOperationAsync(options, context, operation, input, reservation);
+      return await executeReservedOperationAsync(
+        options,
+        context,
+        resolvedOperation,
+        input,
+        reservation,
+      );
     } finally {
       await reservation?.releaseAsync();
     }
@@ -63,24 +70,23 @@ async function executeTrustedOperationAsync<TResolvedOperation extends TrustedEx
 }
 
 /*** Hold the reservation until execution settles, including failed credential resolution. */
-async function executeReservedOperationAsync<
-  TResolvedOperation extends TrustedExternalApiOperation,
->(
-  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
+async function executeReservedOperationAsync<TExecutionContext>(
+  options: CreateTrustedExternalApiBrokerOptions<TExecutionContext>,
   context: TrustedExternalApiBrokerContext,
-  operation: TResolvedOperation,
+  resolvedOperation: TrustedExternalApiResolvedOperation<TExecutionContext>,
   input: unknown,
   reservation: PersistentExternalRequestReservation | undefined,
 ): Promise<ApiResponse> {
-  const credentials = await resolveCredentialsAsync(options, context, operation);
-  if (operation.credentialsRequired === true && credentials === undefined) {
+  const credentials = await resolveCredentialsAsync(options, context, resolvedOperation);
+  if (resolvedOperation.operation.credentialsRequired === true && credentials === undefined) {
     return brokerErrorResponse(424, 'credential_unavailable');
   }
   if (reservation?.signal.aborted === true) {
     return brokerErrorResponse(502, 'external_operation_failed');
   }
   const result = await options.executeOperationAsync({
-    operation,
+    operation: resolvedOperation.operation,
+    executionContext: resolvedOperation.executionContext,
     input,
     ...(credentials === undefined ? {} : { credentials }),
     ...(reservation === undefined ? {} : { signal: reservation.signal }),
@@ -89,16 +95,17 @@ async function executeReservedOperationAsync<
 }
 
 /*** Resolve a secret only for an operation whose trusted definition explicitly requires one. */
-async function resolveCredentialsAsync<TResolvedOperation extends TrustedExternalApiOperation>(
-  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
+async function resolveCredentialsAsync<TExecutionContext>(
+  options: CreateTrustedExternalApiBrokerOptions<TExecutionContext>,
   context: TrustedExternalApiBrokerContext,
-  operation: TResolvedOperation,
+  resolvedOperation: TrustedExternalApiResolvedOperation<TExecutionContext>,
 ) {
-  if (operation.credentialsRequired !== true) return undefined;
+  if (resolvedOperation.operation.credentialsRequired !== true) return undefined;
   return options.resolveCredentialsAsync({
     caller: context.caller,
     scope: context.scope,
-    operation,
+    operation: resolvedOperation.operation,
+    executionContext: resolvedOperation.executionContext,
   });
 }
 
@@ -121,8 +128,8 @@ function hasCallerSuppliedTarget(request: TrustedExternalApiBrokerRequest): bool
 }
 
 /*** Treat a missing, throwing, or false authorization decision as a denial. */
-async function isAuthorizedAsync<TResolvedOperation extends TrustedExternalApiOperation>(
-  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
+async function isAuthorizedAsync<TExecutionContext>(
+  options: CreateTrustedExternalApiBrokerOptions<TExecutionContext>,
   context: TrustedExternalApiBrokerContext,
   request: TrustedExternalApiBrokerRequest,
 ): Promise<boolean> {
@@ -134,18 +141,19 @@ async function isAuthorizedAsync<TResolvedOperation extends TrustedExternalApiOp
 }
 
 /*** Resolve only the exact operation whose server-side identity matches the caller request. */
-async function resolveOperationAsync<TResolvedOperation extends TrustedExternalApiOperation>(
-  options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>,
+async function resolveOperationAsync<TExecutionContext>(
+  options: CreateTrustedExternalApiBrokerOptions<TExecutionContext>,
   context: TrustedExternalApiBrokerContext,
   request: TrustedExternalApiBrokerRequest,
-): Promise<TResolvedOperation | undefined> {
+): Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined> {
   try {
-    const operation = await options.resolveOperationAsync({
+    const resolvedOperation = await options.resolveOperationAsync({
       scope: context.scope,
       request,
     });
-    return operation !== undefined && operationMatchesRequest(operation, request)
-      ? operation
+    return resolvedOperation !== undefined &&
+      operationMatchesRequest(resolvedOperation.operation, request)
+      ? resolvedOperation
       : undefined;
   } catch {
     return undefined;

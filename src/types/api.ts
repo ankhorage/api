@@ -141,6 +141,12 @@ export interface TrustedExternalApiOperation {
   readonly credentialsRequired?: boolean;
 }
 
+/*** Bind an exact trusted operation to opaque host state for one broker execution. */
+export interface TrustedExternalApiResolvedOperation<TExecutionContext = unknown> {
+  readonly operation: TrustedExternalApiOperation;
+  readonly executionContext: TExecutionContext;
+}
+
 /*** Describe server-only credentials resolved for a trusted external API operation. */
 export interface TrustedExternalApiCredentials {
   readonly values: Readonly<Record<string, string>>;
@@ -173,9 +179,7 @@ export interface PersistentExternalRequestBudgetPort {
   }): Promise<PersistentExternalRequestReservation | undefined>;
 }
 
-export interface CreateTrustedExternalApiBrokerOptions<
-  TResolvedOperation extends TrustedExternalApiOperation = TrustedExternalApiOperation,
-> {
+export interface CreateTrustedExternalApiBrokerOptions<TExecutionContext = unknown> {
   readonly requestBudget?: PersistentExternalRequestBudgetPort;
   readonly authorizeAsync: (input: {
     readonly context: TrustedExternalApiBrokerContext;
@@ -184,19 +188,24 @@ export interface CreateTrustedExternalApiBrokerOptions<
   readonly resolveOperationAsync: (input: {
     readonly scope: TrustedExternalApiBrokerContext['scope'];
     readonly request: TrustedExternalApiBrokerRequest;
-  }) => TResolvedOperation | undefined | Promise<TResolvedOperation | undefined>;
+  }) =>
+    | TrustedExternalApiResolvedOperation<TExecutionContext>
+    | undefined
+    | Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined>;
   readonly validateInputAsync: (input: {
-    readonly operation: TResolvedOperation;
+    readonly operation: TrustedExternalApiOperation;
     readonly input: unknown;
   }) => unknown;
   readonly resolveCredentialsAsync: (input: {
     readonly caller: TrustedExternalApiBrokerContext['caller'];
     readonly scope: TrustedExternalApiBrokerContext['scope'];
-    readonly operation: TResolvedOperation;
+    readonly operation: TrustedExternalApiOperation;
+    readonly executionContext: TExecutionContext;
   }) =>
     TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>;
   readonly executeOperationAsync: (input: {
-    readonly operation: TResolvedOperation;
+    readonly operation: TrustedExternalApiOperation;
+    readonly executionContext: TExecutionContext;
     readonly input: unknown;
     readonly credentials?: TrustedExternalApiCredentials;
     readonly signal?: AbortSignal;

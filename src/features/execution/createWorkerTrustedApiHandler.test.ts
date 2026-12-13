@@ -89,10 +89,13 @@ function options(): CreateWorkerTrustedApiHandlerOptions {
     broker: {
       authorizeAsync: () => true,
       resolveOperationAsync: () => ({
-        apiId: 'registry',
-        endpointId: 'companies',
-        operationId: 'search',
-        credentialsRequired: true,
+        operation: {
+          apiId: 'registry',
+          endpointId: 'companies',
+          operationId: 'search',
+          credentialsRequired: true,
+        },
+        executionContext: undefined,
       }),
       validateInputAsync: ({ input }) => input,
       resolveCredentialsAsync: () => ({ values: {} }),
