@@ -1,13 +1,11 @@
-import type { ApiResponse, TrustedExternalApiOperation } from '../../types/api.js';
+import type { ApiResponse } from '../../types/api.js';
 import type { CreateWorkerTrustedApiHandlerOptions } from '../../types/worker.js';
 import { createTrustedExternalApiBroker } from './createTrustedExternalApiBroker.js';
 import { readWorkerBrokerRequestAsync } from './readWorkerBrokerRequestAsync.js';
 
 /*** Create a Fetch-standard trusted API handler with mandatory durable request admission. */
-export function createWorkerTrustedApiHandler<
-  TResolvedOperation extends TrustedExternalApiOperation,
->(
-  options: CreateWorkerTrustedApiHandlerOptions<TResolvedOperation>,
+export function createWorkerTrustedApiHandler<TExecutionContext = unknown>(
+  options: CreateWorkerTrustedApiHandlerOptions<TExecutionContext>,
 ): (request: Request) => Promise<Response> {
   const broker = createTrustedExternalApiBroker(options.broker);
   return async (request) => {

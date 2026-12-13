@@ -5,6 +5,7 @@ import type {
   TrustedExternalApiBrokerContext,
   TrustedExternalApiBrokerRequest,
   TrustedExternalApiOperation,
+  TrustedExternalApiResolvedOperation,
 } from '../../types/api.js';
 import { createTrustedExternalApiBroker } from './createTrustedExternalApiBroker.js';
 
@@ -30,7 +31,7 @@ test('executes a server-resolved authorized operation without exposing credentia
       },
       resolveOperationAsync: () => {
         calls.push('operation');
-        return operation();
+        return resolvedOperation();
       },
       validateInputAsync: ({ input }) => {
         calls.push('validate');
@@ -98,30 +99,36 @@ test('keeps concurrent caller credentials isolated from each other and public re
   expect(JSON.stringify(responses)).not.toContain('secret');
 });
 
-test('preserves the opaque server-resolved operation binding through execution', async () => {
-  const resolvedOperation: TrustedOperationWithBinding = {
-    ...operation(),
-    binding: { credentialReference: 'vault://project-a/zefix', projectId: 'project-a' },
+test('preserves the opaque server-resolved execution context through credential resolution and execution', async () => {
+  const executionContext: TrustedExecutionContext = {
+    credentialReference: 'vault://project-a/zefix',
+    projectId: 'project-a',
   };
-  const broker = createTrustedExternalApiBroker<TrustedOperationWithBinding>({
+  const resolved: TrustedExternalApiResolvedOperation<TrustedExecutionContext> = {
+    operation: operation(),
+    executionContext,
+  };
+  const broker = createTrustedExternalApiBroker<TrustedExecutionContext>({
     authorizeAsync: () => true,
-    resolveOperationAsync: () => resolvedOperation,
-    validateInputAsync: ({ input, operation: resolved }) => {
-      expect(resolved).toBe(resolvedOperation);
+    resolveOperationAsync: () => resolved,
+    validateInputAsync: ({ input, operation: trustedOperation }) => {
+      expect(trustedOperation).toBe(resolved.operation);
       return input;
     },
-    resolveCredentialsAsync: ({ operation: resolved }) => {
-      expect(resolved.binding).toEqual(resolvedOperation.binding);
+    resolveCredentialsAsync: ({ executionContext: trustedExecutionContext }) => {
+      expect(trustedExecutionContext).toBe(executionContext);
       return { values: { authorization: 'server-only-secret' } };
     },
-    executeOperationAsync: ({ operation: resolved, credentials }) => {
-      expect(resolved).toBe(resolvedOperation);
+    executeOperationAsync: ({ executionContext: trustedExecutionContext, credentials }) => {
+      expect(trustedExecutionContext).toBe(executionContext);
       expect(credentials?.values.authorization).toBe('server-only-secret');
       return { status: 204 };
     },
   });
 
-  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual({
+  expect(
+    await broker.executeAsync({ context: CONTEXT, request: requestWithExecutionContext() }),
+  ).toEqual({
     status: 204,
     headers: {},
   });
@@ -137,7 +144,7 @@ test('denies before resolving secrets or executing network work', async () => {
       },
       resolveOperationAsync: () => {
         calls.push('operation');
-        return operation();
+        return resolvedOperation();
       },
       resolveCredentialsAsync: () => {
         calls.push('credentials');
@@ -154,6 +161,29 @@ test('denies before resolving secrets or executing network work', async () => {
     errorResponse(403, 'forbidden'),
   );
   expect(calls).toEqual(['authorize']);
+});
+
+test('rejects a resolved binding whose operation identity does not exactly match the request', async () => {
+  const broker = createTrustedExternalApiBroker({
+    authorizeAsync: () => true,
+    resolveOperationAsync: () => ({
+      operation: { ...operation(), operationId: 'different-operation' },
+      executionContext: { credentialReference: 'vault://project-a/other' },
+    }),
+    validateInputAsync: () => {
+      throw new Error('must not validate');
+    },
+    resolveCredentialsAsync: () => {
+      throw new Error('must not resolve credentials');
+    },
+    executeOperationAsync: () => {
+      throw new Error('must not execute');
+    },
+  });
+
+  expect(await broker.executeAsync({ context: CONTEXT, request: REQUEST })).toEqual(
+    errorResponse(404, 'operation_not_found'),
+  );
 });
 
 test('fails closed for an invalid scope, unknown operation, or caller-supplied target', async () => {
@@ -219,8 +249,8 @@ test('redacts thrown provider diagnostics and supports public operations', async
   const publicBroker = createTrustedExternalApiBroker(
     createOptions({
       resolveOperationAsync: () => ({
-        ...operation(),
-        credentialsRequired: false,
+        operation: { ...operation(), credentialsRequired: false },
+        executionContext: undefined,
       }),
       resolveCredentialsAsync: () => undefined,
       executeOperationAsync: ({ credentials }) => ({
@@ -240,7 +270,7 @@ function createOptions(
 ): CreateTrustedExternalApiBrokerOptions {
   return {
     authorizeAsync: () => true,
-    resolveOperationAsync: () => operation(),
+    resolveOperationAsync: () => resolvedOperation(),
     validateInputAsync: ({ input }) => input,
     resolveCredentialsAsync: () => ({
       values: { authorization: 'Basic secret' },
@@ -260,12 +290,15 @@ function operation(): TrustedExternalApiOperation {
   };
 }
 
-type TrustedOperationWithBinding = TrustedExternalApiOperation & {
-  readonly binding: {
-    readonly credentialReference: string;
-    readonly projectId: string;
-  };
-};
+interface TrustedExecutionContext {
+  readonly credentialReference: string;
+  readonly projectId: string;
+}
+
+/*** Bind the test operation to host-only state that the client cannot select. */
+function resolvedOperation(): TrustedExternalApiResolvedOperation<undefined> {
+  return { operation: operation(), executionContext: undefined };
+}
 
 /*** Create a deterministic caller-safe broker error assertion. */
 function errorResponse(status: number, code: string) {
@@ -281,4 +314,17 @@ function requestWithUpstreamUrl(): TrustedExternalApiBrokerRequest & {
   readonly upstreamUrl: string;
 } {
   return { ...REQUEST, upstreamUrl: 'https://attacker.invalid' };
+}
+
+/*** Shape a hostile request whose apparent context must never reach host execution ports. */
+function requestWithExecutionContext(): TrustedExternalApiBrokerRequest & {
+  readonly executionContext: TrustedExecutionContext;
+} {
+  return {
+    ...REQUEST,
+    executionContext: {
+      credentialReference: 'https://attacker.invalid/credentials',
+      projectId: 'attacker-project',
+    },
+  };
 }
