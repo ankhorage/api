@@ -97,6 +97,8 @@ graph LR
   export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiBrokerRequest
   export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiCredentials
   export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiExecutionResult
+  export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiOperation
+  export_CreateTrustedExternalApiBrokerOptions -.-> export_TrustedExternalApiResolvedOperation
   export_createWorkerTrustedApiHandler["createWorkerTrustedApiHandler"]
   module_src_features_execution_createWorkerTrustedApiHandler_ts --> export_createWorkerTrustedApiHandler
   export_createWorkerTrustedApiHandler -.-> export_CreateWorkerTrustedApiHandlerOptions
@@ -130,3 +132,6 @@ graph LR
   module_src_types_api_ts --> export_TrustedExternalApiExecutionResult
   export_TrustedExternalApiOperation["TrustedExternalApiOperation"]
   module_src_types_api_ts --> export_TrustedExternalApiOperation
+  export_TrustedExternalApiResolvedOperation["TrustedExternalApiResolvedOperation"]
+  module_src_types_api_ts --> export_TrustedExternalApiResolvedOperation
+  export_TrustedExternalApiResolvedOperation -.-> export_TrustedExternalApiOperation

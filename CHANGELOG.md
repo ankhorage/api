@@ -1,5 +1,11 @@
 # @ankhorage/api
 
+## 0.9.0
+
+### Minor Changes
+
+- 92464db: Pass an opaque server-resolved execution context from trusted external API operation resolution to credential resolution and execution.
+
 ## 0.8.0
 
 ### Minor Changes

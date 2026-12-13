@@ -271,7 +271,7 @@ Compose one framework adapter with the canonical runtime for a single operation 
 
 Kind: `function`
 Module: `src/features/execution/createTrustedExternalApiBroker.ts`
-Source: `src/features/execution/createTrustedExternalApiBroker.ts:18:1`
+Source: `src/features/execution/createTrustedExternalApiBroker.ts:19:1`
 
 Create a framework-neutral, fail-closed boundary for generated-app external API operations.
 
@@ -282,26 +282,26 @@ Security tests: `createTrustedExternalApiBroker.test.ts#denies before resolving 
 
 ### Signatures
 
-- `(options: CreateTrustedExternalApiBrokerOptions<TResolvedOperation>) => TrustedExternalApiBroker`
-  - options: `CreateTrustedExternalApiBrokerOptions<TResolvedOperation>`
+- `(options: CreateTrustedExternalApiBrokerOptions<TExecutionContext>) => TrustedExternalApiBroker`
+  - options: `CreateTrustedExternalApiBrokerOptions<TExecutionContext>`
   - returns: `TrustedExternalApiBroker`
 
 ## CreateTrustedExternalApiBrokerOptions
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:176:1`
+Source: `src/types/api.ts:182:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | authorizeAsync | property | `(input: { readonly context: TrustedExternalApiBrokerContext; readonly request: TrustedExternalApiBrokerRequest; }) => boolean \| Promise<boolean>` | yes |  |
-| executeOperationAsync | property | `(input: { readonly operation: TResolvedOperation; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => TrustedExternalApiExecutionResult \| Promise<TrustedExternalApiExecutionResult>` | yes |  |
+| executeOperationAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => TrustedExternalApiExecutionResult \| Promise<TrustedExternalApiExecutionResult>` | yes |  |
 | requestBudget | property | `PersistentExternalRequestBudgetPort` | no |  |
-| resolveCredentialsAsync | property | `(input: { readonly caller: TrustedExternalApiBrokerContext["caller"]; readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TResolvedOperation; }) => TrustedExternalApiCredentials \| undefined \| Promise<TrustedExternalApiCredentials \| undefined>` | yes |  |
-| resolveOperationAsync | property | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly request: TrustedExternalApiBrokerRequest; }) => TResolvedOperation \| undefined \| Promise<TResolvedOperation \| undefined>` | yes |  |
-| validateInputAsync | property | `(input: { readonly operation: TResolvedOperation; readonly input: unknown; }) => unknown` | yes |  |
+| resolveCredentialsAsync | property | `(input: { readonly caller: TrustedExternalApiBrokerContext["caller"]; readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; }) => TrustedExternalApiCredentials \| undefined \| Promise<TrustedExternalApiCredentials \| undefined>` | yes |  |
+| resolveOperationAsync | property | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiResolvedOperation<TExecutionContext> \| undefined \| Promise<TrustedExternalApiResolvedOperation<TExecutionContext> \| undefined>` | yes |  |
+| validateInputAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown` | yes |  |
 
 ## createWorkerTrustedApiHandler
 
@@ -313,29 +313,29 @@ Create a Fetch-standard trusted API handler with mandatory durable request admis
 
 ### Signatures
 
-- `(options: CreateWorkerTrustedApiHandlerOptions<TResolvedOperation>) => (request: Request) => Promise<Response>`
-  - options: `CreateWorkerTrustedApiHandlerOptions<TResolvedOperation>`
+- `(options: CreateWorkerTrustedApiHandlerOptions<TExecutionContext>) => (request: Request) => Promise<Response>`
+  - options: `CreateWorkerTrustedApiHandlerOptions<TExecutionContext>`
   - returns: `(request: Request) => Promise<Response>`
 
 ## CreateWorkerTrustedApiHandlerOptions
 
 Kind: `type`
 Module: `src/types/worker.ts`
-Source: `src/types/worker.ts:7:1`
+Source: `src/types/worker.ts:6:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | authenticateCallerAsync | property | `(request: Request) => Promise<unknown>` | yes |  |
-| broker | property | `CreateTrustedExternalApiBrokerOptions<TResolvedOperation>` | yes |  |
+| broker | property | `CreateTrustedExternalApiBrokerOptions<TExecutionContext>` | yes |  |
 | scope | property | `{ readonly appId: string; readonly projectId: string; readonly environment: string; }` | yes |  |
 
 ## PersistentExternalRequestBudgetPort
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:169:1`
+Source: `src/types/api.ts:175:1`
 
 Host-owned durable admission shared across callers, processes and runtime isolates.
 
@@ -349,7 +349,7 @@ Host-owned durable admission shared across callers, processes and runtime isolat
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:163:1`
+Source: `src/types/api.ts:169:1`
 
 A durable reservation covers one execution; releasing it never refunds the attempt.
 
@@ -392,7 +392,7 @@ Resolve one portable internal REST definition into deterministic executable oper
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:155:1`
+Source: `src/types/api.ts:161:1`
 
 ### Members
 
@@ -436,7 +436,7 @@ Describe the only client-controlled values accepted by the trusted external API 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:145:1`
+Source: `src/types/api.ts:151:1`
 
 Describe server-only credentials resolved for a trusted external API operation.
 
@@ -450,7 +450,7 @@ Describe server-only credentials resolved for a trusted external API operation.
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:150:1`
+Source: `src/types/api.ts:156:1`
 
 Describe the caller-safe result returned after trusted operation execution.
 
@@ -477,3 +477,18 @@ Describe an operation resolved exclusively from trusted server-side application 
 | credentialsRequired | property | `boolean` | no |  |
 | endpointId | property | `string` | yes |  |
 | operationId | property | `string` | yes |  |
+
+## TrustedExternalApiResolvedOperation
+
+Kind: `type`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:145:1`
+
+Bind an exact trusted operation to opaque host state for one broker execution.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| executionContext | property | `TExecutionContext` | yes |  |
+| operation | property | `TrustedExternalApiOperation` | yes |  |
