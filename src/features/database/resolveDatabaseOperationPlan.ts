@@ -1,4 +1,4 @@
-import type { DatabaseDataSourceConfig } from '@ankhorage/contracts/data';
+import type { DatabaseDataSourceConfig, DataSchema } from '@ankhorage/contracts/data';
 import type { DbCollectionDefinition, DbCrudOperation } from '@ankhorage/contracts/db';
 
 import type { ApiOperationBinding } from '../../types/api.js';
@@ -54,6 +54,7 @@ export function resolveDatabaseOperationPlan(
     idField,
     table: { table: collection.name, ...(schema === undefined ? {} : { schema }) },
     ...(target.operations.includes('select') ? resolvePaging(binding) : {}),
+    ...resolveRequestSchema(binding),
   };
 }
 
@@ -98,4 +99,25 @@ function resolvePaging(binding: ApiOperationBinding): Pick<DatabaseOperationPlan
       offsetParameter: pagination.offsetParameter ?? 'offset',
     },
   };
+}
+
+/*** Resolve the explicitly declared request schema; an unknown schema reference is a configuration error. */
+function resolveRequestSchema(
+  binding: ApiOperationBinding,
+): Pick<DatabaseOperationPlan, 'requestSchema'> {
+  const { request } = binding.operation;
+  const registry = binding.definition.schemas;
+  const schema: DataSchema | undefined =
+    request?.schema ?? (request?.schemaRef === undefined ? undefined : { ref: request.schemaRef });
+  if (schema === undefined) return {};
+
+  if (request?.schemaRef !== undefined && request.schema === undefined) {
+    const known = new Map(Object.entries(registry ?? {})).has(request.schemaRef.id);
+    if (!known) {
+      throw new Error(
+        `API operation ${binding.operationId} references unknown request schema ${request.schemaRef.id}.`,
+      );
+    }
+  }
+  return { requestSchema: { registry, schema } };
 }

@@ -1,3 +1,4 @@
+import type { DataSchema, DataSchemaRegistry } from '@ankhorage/contracts/data';
 import type { DbCrudOperation, DbFieldDefinition, DbTableInput } from '@ankhorage/contracts/db';
 
 /*** Trusted, pre-validated execution plan for one declared database API operation. */
@@ -9,6 +10,11 @@ export interface DatabaseOperationPlan {
   readonly paging?: {
     readonly limitParameter: string;
     readonly offsetParameter: string;
+  };
+  /** Explicitly declared request body schema, enforced in addition to the collection fields. */
+  readonly requestSchema?: {
+    readonly registry: DataSchemaRegistry | undefined;
+    readonly schema: DataSchema;
   };
 }
 

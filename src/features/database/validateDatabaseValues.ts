@@ -4,12 +4,14 @@ import { DATABASE_UUID_PATTERN } from '../../constants/database.js';
 import type { DatabaseInputResult, DatabaseOperationPlan } from '../../types/database.js';
 
 import { collectDatabaseInputResults } from './collectDatabaseInputResults.js';
+import { matchesDataSchema } from './matchesDataSchema.js';
 
 /***
  * Validate an untrusted request body against the declared collection fields.
  *
  * Insert accepts one record or a non-empty record list. Update accepts one partial record and never
- * permits changing the primary key. Undeclared fields are always rejected.
+ * permits changing the primary key. Undeclared fields are always rejected. An explicitly declared
+ * request schema must hold in addition to the collection field declarations.
  */
 export function validateDatabaseValues(
   plan: DatabaseOperationPlan,
@@ -26,6 +28,11 @@ export function validateDatabaseValues(
   body: unknown,
   mode: 'insert' | 'update',
 ): DatabaseInputResult<DbRecord | readonly DbRecord[]> {
+  const { requestSchema } = plan;
+  if (requestSchema && !matchesDataSchema(body, requestSchema.schema, requestSchema.registry)) {
+    return invalid('Request body does not satisfy the declared request schema.');
+  }
+
   if (mode === 'insert' && Array.isArray(body)) {
     if (body.length === 0) return invalid('Request body must contain at least one record.');
     const records = collectDatabaseInputResults(
