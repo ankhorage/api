@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.9.0",
+      "value": "v0.10.0",
       "color": "cb3837"
     },
     {
@@ -101,6 +101,9 @@
         "ApiAuthorizationPolicy",
         "ApiAuthorizationRequest",
         "ApiCompositionContext",
+        "ApiDatabaseAdapterRequest",
+        "ApiDatabaseAdapterResolver",
+        "ApiDatabaseComposition",
         "ApiHandler",
         "ApiHandlerApproval",
         "ApiHandlerContext",
@@ -144,6 +147,134 @@
       ]
     },
     {
+      "path": "src/constants/database.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DATABASE_UUID_PATTERN"
+      ]
+    },
+    {
+      "path": "src/features/database/coerceDatabaseFieldValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/database.ts",
+        "src/types/database.ts"
+      ],
+      "exports": [
+        "coerceDatabaseFieldValue"
+      ]
+    },
+    {
+      "path": "src/features/database/collectDatabaseInputResults.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/database.ts"
+      ],
+      "exports": [
+        "collectDatabaseInputResults"
+      ]
+    },
+    {
+      "path": "src/features/database/createDatabaseOperationHandler.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/database/coerceDatabaseFieldValue.ts",
+        "src/features/database/parseDatabaseSelectQuery.ts",
+        "src/features/database/validateDatabaseValues.ts",
+        "src/types/api.ts",
+        "src/types/database.ts"
+      ],
+      "exports": [
+        "createDatabaseOperationHandler"
+      ]
+    },
+    {
+      "path": "src/features/database/declaredRequestSchema.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/database/matchesDataSchema.ts",
+        "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "src/types/api.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/database/executeDatabaseOperations.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "src/types/api.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/database/matchesDataSchema.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "matchesDataSchema"
+      ]
+    },
+    {
+      "path": "src/features/database/parseDatabaseSelectQuery.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/database/coerceDatabaseFieldValue.ts",
+        "src/features/database/collectDatabaseInputResults.ts",
+        "src/types/api.ts",
+        "src/types/database.ts"
+      ],
+      "exports": [
+        "parseDatabaseSelectQuery"
+      ]
+    },
+    {
+      "path": "src/features/database/resolveDatabaseApiHandler.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "src/types/api.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/database/resolveDatabaseApiHandler.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/database/createDatabaseOperationHandler.ts",
+        "src/features/database/resolveDatabaseOperationPlan.ts",
+        "src/types/api.ts"
+      ],
+      "exports": [
+        "resolveDatabaseApiHandler"
+      ]
+    },
+    {
+      "path": "src/features/database/resolveDatabaseOperationPlan.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/api.ts",
+        "src/types/database.ts"
+      ],
+      "exports": [
+        "resolveDatabaseOperationPlan"
+      ]
+    },
+    {
+      "path": "src/features/database/validateDatabaseValues.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/database.ts",
+        "src/features/database/collectDatabaseInputResults.ts",
+        "src/features/database/matchesDataSchema.ts",
+        "src/types/database.ts"
+      ],
+      "exports": [
+        "validateDatabaseValues"
+      ]
+    },
+    {
       "path": "src/features/execution/composeAuthorizedApiRuntime.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -156,6 +287,7 @@
       "path": "src/features/execution/composeAuthorizedApiRuntime.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/database/resolveDatabaseApiHandler.ts",
         "src/features/execution/createApiRuntime.ts",
         "src/features/execution/resolveApiOperationBindings.ts",
         "src/types/api.ts"
@@ -292,6 +424,9 @@
         "ApiAuthorizationPolicy",
         "ApiAuthorizationRequest",
         "ApiCompositionContext",
+        "ApiDatabaseAdapterRequest",
+        "ApiDatabaseAdapterResolver",
+        "ApiDatabaseComposition",
         "ApiHandler",
         "ApiHandlerApproval",
         "ApiHandlerContext",
@@ -318,6 +453,16 @@
       ]
     },
     {
+      "path": "src/types/database.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DatabaseInputFailure",
+        "DatabaseInputResult",
+        "DatabaseOperationPlan"
+      ]
+    },
+    {
       "path": "src/types/worker.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -340,7 +485,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 65,
+        "line": 68,
         "column": 1
       },
       "exportPaths": [
@@ -387,7 +532,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 91,
+        "line": 94,
         "column": 1
       },
       "exportPaths": [
@@ -409,7 +554,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 85,
+        "line": 88,
         "column": 1
       },
       "exportPaths": [
@@ -457,7 +602,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 54,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -484,6 +629,114 @@
       "structuredRows": []
     },
     {
+      "name": "ApiDatabaseAdapterRequest",
+      "title": null,
+      "description": "Describe the trusted data source and scope for which a host must supply a `DbAdapter`.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 99,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [
+        "ApiCompositionContext",
+        "ApiOperationBinding"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "binding",
+          "kind": "property",
+          "type": "ApiOperationBinding",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "context",
+          "kind": "property",
+          "type": "ApiCompositionContext",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "dataSource",
+          "kind": "property",
+          "type": "DatabaseDataSourceConfig",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApiDatabaseAdapterResolver",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 105,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ApiDatabaseComposition",
+      "title": null,
+      "description": "Trusted server-side configuration that executes declared database operations.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 110,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [
+        "ApiDatabaseAdapterResolver"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dataSources",
+          "kind": "property",
+          "type": "DataSourceRegistry",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resolveAdapter",
+          "kind": "property",
+          "type": "ApiDatabaseAdapterResolver",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ApiHandler",
       "title": null,
       "description": null,
@@ -494,7 +747,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 47,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
@@ -516,7 +769,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 72,
+        "line": 75,
         "column": 1
       },
       "exportPaths": [
@@ -583,7 +836,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 41,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -630,7 +883,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 52,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -652,7 +905,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 59,
+        "line": 62,
         "column": 1
       },
       "exportPaths": [
@@ -699,7 +952,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 81,
+        "line": 84,
         "column": 1
       },
       "exportPaths": [
@@ -721,7 +974,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 29,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -765,7 +1018,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 11,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -830,7 +1083,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 20,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -895,7 +1148,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 35,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -939,7 +1192,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 102,
+        "line": 124,
         "column": 1
       },
       "exportPaths": [
@@ -994,7 +1247,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 109,
+        "line": 131,
         "column": 1
       },
       "exportPaths": [
@@ -1049,7 +1302,7 @@
     {
       "name": "composeAuthorizedApiRuntime",
       "title": null,
-      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.",
+      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -1057,7 +1310,7 @@
       "modulePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 16,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -1096,7 +1349,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 95,
+        "line": 115,
         "column": 1
       },
       "exportPaths": [
@@ -1105,6 +1358,7 @@
       "relatedSymbols": [
         "ApiAuthorizationPolicy",
         "ApiCompositionContext",
+        "ApiDatabaseComposition",
         "ApiHandlerResolver"
       ],
       "signatures": [],
@@ -1121,6 +1375,13 @@
           "kind": "property",
           "type": "ApiCompositionContext",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "database",
+          "kind": "property",
+          "type": "ApiDatabaseComposition",
+          "required": false,
           "description": null
         },
         {
@@ -1151,7 +1412,7 @@
       "modulePath": "src/features/execution/createApiRuntime.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -1283,7 +1544,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 182,
+        "line": 204,
         "column": 1
       },
       "exportPaths": [
@@ -1310,7 +1571,7 @@
         {
           "name": "executeOperationAsync",
           "kind": "property",
-          "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
+          "type": "(input: { readonly executionContext: TExecutionContext; readonly input: unknown; readonly operation: TrustedExternalApiOperation; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => Promise<TrustedExternalApiExecutionResult> | TrustedExternalApiExecutionResult",
           "required": true,
           "description": null
         },
@@ -1324,21 +1585,21 @@
         {
           "name": "resolveCredentialsAsync",
           "kind": "property",
-          "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
+          "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly executionContext: TExecutionContext; readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<TrustedExternalApiCredentials | undefined> | TrustedExternalApiCredentials | undefined",
           "required": true,
           "description": null
         },
         {
           "name": "resolveOperationAsync",
           "kind": "property",
-          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiResolvedOperation<TExecutionContext> | undefined | Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined>",
+          "type": "(input: { readonly request: TrustedExternalApiBrokerRequest; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined> | TrustedExternalApiResolvedOperation<TExecutionContext> | undefined",
           "required": true,
           "description": null
         },
         {
           "name": "validateInputAsync",
           "kind": "property",
-          "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown",
+          "type": "(input: { readonly input: unknown; readonly operation: TrustedExternalApiOperation; }) => unknown",
           "required": true,
           "description": null
         }
@@ -1356,7 +1617,7 @@
       "modulePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -1422,7 +1683,7 @@
         {
           "name": "scope",
           "kind": "property",
-          "type": "{ readonly appId: string; readonly projectId: string; readonly environment: string; }",
+          "type": "{ readonly appId: string; readonly environment: string; readonly projectId: string; }",
           "required": true,
           "description": null
         }
@@ -1440,7 +1701,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 175,
+        "line": 197,
         "column": 1
       },
       "exportPaths": [
@@ -1456,7 +1717,7 @@
         {
           "name": "reserveAsync",
           "kind": "method",
-          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => Promise<PersistentExternalRequestReservation | undefined>",
+          "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<PersistentExternalRequestReservation | undefined>",
           "required": true,
           "description": null
         }
@@ -1474,7 +1735,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 169,
+        "line": 191,
         "column": 1
       },
       "exportPaths": [
@@ -1585,7 +1846,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 161,
+        "line": 183,
         "column": 1
       },
       "exportPaths": [
@@ -1619,7 +1880,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 119,
+        "line": 141,
         "column": 1
       },
       "exportPaths": [
@@ -1638,7 +1899,7 @@
         {
           "name": "scope",
           "kind": "property",
-          "type": "{ readonly appId: string; readonly projectId: string; readonly environment: string; }",
+          "type": "{ readonly appId: string; readonly environment: string; readonly projectId: string; }",
           "required": true,
           "description": null
         }
@@ -1656,7 +1917,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 129,
+        "line": 151,
         "column": 1
       },
       "exportPaths": [
@@ -1707,7 +1968,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 151,
+        "line": 173,
         "column": 1
       },
       "exportPaths": [
@@ -1737,7 +1998,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 156,
+        "line": 178,
         "column": 1
       },
       "exportPaths": [
@@ -1774,7 +2035,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 137,
+        "line": 159,
         "column": 1
       },
       "exportPaths": [
@@ -1825,7 +2086,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 145,
+        "line": 167,
         "column": 1
       },
       "exportPaths": [
@@ -1857,13 +2118,673 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "coerceDatabaseFieldValue",
+      "description": "Convert one transport string into the value type declared by its collection field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/coerceDatabaseFieldValue.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectDatabaseInputResults",
+      "description": "Merge independent input results into one list result that reports the first failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/collectDatabaseInputResults.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDatabaseOperationHandler",
+      "description": "Create the generic handler that executes one declared database operation through `DbAdapter`.\n\nThe adapter method is chosen from the declared intent and the allowed operations. Responses\nreflect the adapter result only: failures are never reported as success, and affected-row\nsemantics are claimed only when the adapter declares the optional `returning` capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectOperation",
+      "description": "Choose the adapter operation for a request from its intent and allowed operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeAsync",
+      "description": "Validate the request for one operation and run it against the adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectAsync",
+      "description": "Run a filtered, sorted and paged select with the declared columns only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeByIdAsync",
+      "description": "Run findById, update or delete for the record addressed by the route id.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "rejected",
+      "description": "Create the caller-safe response for rejected input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 137,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveId",
+      "description": "Resolve the record identifier from the route parameter using the declared id field type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "rowsResponse",
+      "description": "Report a list result; insert may legitimately return no rows when `returning` is unsupported.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 157,
+        "column": 1
+      }
+    },
+    {
+      "name": "affectedResponse",
+      "description": "Report an id-targeted update or delete without claiming rows the adapter did not report.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 169,
+        "column": 1
+      }
+    },
+    {
+      "name": "project",
+      "description": "Restrict a returned row to the declared collection fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 185,
+        "column": 1
+      }
+    },
+    {
+      "name": "failureResponse",
+      "description": "Hide adapter error details from callers while preserving an honest failure status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "errorResponse",
+      "description": "Create one deterministic error response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/createDatabaseOperationHandler.ts",
+        "line": 196,
+        "column": 1
+      }
+    },
+    {
+      "name": "definition",
+      "description": "Build one definition whose create and update operations declare request schemas.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/declaredRequestSchema.test.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "target",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/declaredRequestSchema.test.ts",
+        "line": 40,
+        "column": 9
+      }
+    },
+    {
+      "name": "compose",
+      "description": "Compose the runtime with a recording adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/declaredRequestSchema.test.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "request",
+      "description": "Create one normalized API request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/declaredRequestSchema.test.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "operation",
+      "description": "Build one declared database operation targeting the notes collection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/executeDatabaseOperations.test.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAdapter",
+      "description": "Create a recording adapter whose results are programmed by the test.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/executeDatabaseOperations.test.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "respond",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/executeDatabaseOperations.test.ts",
+        "line": 82,
+        "column": 9
+      }
+    },
+    {
+      "name": "compose",
+      "description": "Compose the runtime around one adapter, allowing the authorization decision to be varied.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/executeDatabaseOperations.test.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "request",
+      "description": "Create one normalized API request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/executeDatabaseOperations.test.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesDataSchema",
+      "description": "Check one JSON value against a declared `DataSchema`.\n\nSupports types, nullability, enum and const, object properties, required and\nadditionalProperties, array items, composition and named schema references. Unresolvable\nreferences fail closed. Annotation-only keywords such as `format` are not enforced.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesAtDepth",
+      "description": "Evaluate one schema node while bounding reference and composition recursion.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "next",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 28,
+        "column": 9
+      }
+    },
+    {
+      "name": "matchesLiterals",
+      "description": "Check the declared const and enum values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesComposition",
+      "description": "Check allOf, anyOf and oneOf compositions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesArray",
+      "description": "Check the declared item schema of an array value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesType",
+      "description": "Check the declared primitive type or type list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesObject",
+      "description": "Check declared properties, required names and additional properties of an object value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 102,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDeepEqual",
+      "description": "Compare two JSON values structurally.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 125,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Accept only non-array JSON objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/matchesDataSchema.ts",
+        "line": 148,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseDatabaseSelectQuery",
+      "description": "Translate request query parameters into the existing `DbFilter`, `DbSort` and `DbPage` contracts.\n\nFilters use `filter[field]=value` (equality) or `filter[field][operator]=value`, sorting uses\n`sort=field,-other`, and paging uses the limit/offset parameter names declared by the operation.\nOnly declared fields and declared parameters are accepted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseFilter",
+      "description": "Parse one `filter[field][operator]` entry against its declared field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "describeUnsupportedFilter",
+      "description": "Explain why an operator cannot be applied to a declared field, if it cannot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseSort",
+      "description": "Parse the comma separated sort list; a leading minus selects descending order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 125,
+        "column": 1
+      }
+    },
+    {
+      "name": "parsePage",
+      "description": "Parse limit and offset using the parameter names declared by the operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 146,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseCount",
+      "description": "Parse one optional integer query parameter with a lower bound.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 169,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOperator",
+      "description": "Narrow a string to a supported filter operator.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 182,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTextOperator",
+      "description": "Identify operators that only make sense for text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 187,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOrderOperator",
+      "description": "Identify operators that compare ordering.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 192,
+        "column": 1
+      }
+    },
+    {
+      "name": "toSingle",
+      "description": "Read a parameter that must carry exactly one value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 197,
+        "column": 1
+      }
+    },
+    {
+      "name": "toList",
+      "description": "Read a parameter carrying a comma separated list or repeated values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 202,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalid",
+      "description": "Create one deterministic query validation failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "line": 209,
+        "column": 1
+      }
+    },
+    {
+      "name": "optionsWith",
+      "description": "Build options whose single list operation can be patched with a deliberately wrong declaration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "target",
+      "description": "Declare a different trusted database target for the list operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDatabaseApiHandler",
+      "description": "Resolve the generic handler of one declared database operation from trusted server configuration.\n\nThe data source comes from the host-provided registry and the adapter from the host-provided\nresolver, scoped to the composition's app and project. Unresolvable declarations throw so a\npartially configured API is never exposed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/resolveDatabaseApiHandler.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDatabaseOperationPlan",
+      "description": "Resolve the trusted execution plan of one declared database operation.\n\nEverything is derived from the server-side declaration: the data source, the collection and its\nfields, the effective schema and the allowed adapter operations. Inconsistent declarations throw\nbefore the API runtime is exposed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/resolveDatabaseOperationPlan.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCollection",
+      "description": "Resolve the declared collection and reject conflicting or empty declarations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/resolveDatabaseOperationPlan.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePaging",
+      "description": "Resolve the limit/offset parameter names of a paged select operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/resolveDatabaseOperationPlan.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRequestSchema",
+      "description": "Resolve the explicitly declared request schema; an unknown schema reference is a configuration error.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/resolveDatabaseOperationPlan.ts",
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateDatabaseValues",
+      "description": "Validate an untrusted request body against the declared collection fields.\n\nInsert accepts one record or a non-empty record list. Update accepts one partial record and never\npermits changing the primary key. Undeclared fields are always rejected. An explicitly declared\nrequest schema must hold in addition to the collection field declarations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateDatabaseValues",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateDatabaseValues",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateRecord",
+      "description": "Validate one record object field by field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateEntry",
+      "description": "Validate one name/value pair and return it unchanged when it satisfies its declaration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesFieldType",
+      "description": "Check one JSON value against the declared field type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPlainObject",
+      "description": "Accept only non-array JSON objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 118,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalid",
+      "description": "Create one deterministic validation failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/validateDatabaseValues.ts",
+        "line": 123,
+        "column": 1
+      }
+    },
+    {
       "name": "composeWith",
       "description": "Compose the catalog-backed definition with one deliberately invalid read-operation approval.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.test.ts",
-        "line": 79,
+        "line": 81,
         "column": 1
       }
     },
@@ -1874,7 +2795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.test.ts",
-        "line": 105,
+        "line": 107,
         "column": 1
       }
     },
@@ -1885,18 +2806,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.test.ts",
-        "line": 126,
+        "line": 128,
         "column": 1
       }
     },
     {
       "name": "composeAuthorizedApiRuntime",
-      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.",
+      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 16,
+        "line": 21,
         "column": 1
       }
     },
@@ -1907,7 +2828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 26,
+        "line": 31,
         "column": 1
       }
     },
@@ -1918,7 +2839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 51,
+        "line": 71,
         "column": 1
       }
     },
@@ -1929,7 +2850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 94,
+        "line": 127,
         "column": 1
       }
     },
@@ -1940,7 +2861,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 131,
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDatabaseBinding",
+      "description": "Identify operations that the generic database executor, not an owner handler, serves.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "line": 180,
         "column": 1
       }
     },
@@ -1951,7 +2883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 147,
+        "line": 185,
         "column": 1
       }
     },
@@ -1962,7 +2894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 165,
+        "line": 204,
         "column": 1
       }
     },
@@ -1973,7 +2905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 182,
+        "line": 221,
         "column": 1
       }
     },
@@ -1984,7 +2916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 189,
+        "line": 228,
         "column": 1
       }
     },
@@ -1995,7 +2927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.test.ts",
-        "line": 124,
+        "line": 126,
         "column": 9
       }
     },
@@ -2006,7 +2938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.test.ts",
-        "line": 144,
+        "line": 146,
         "column": 9
       }
     },
@@ -2017,7 +2949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.test.ts",
-        "line": 245,
+        "line": 247,
         "column": 1
       }
     },
@@ -2028,7 +2960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.test.ts",
-        "line": 256,
+        "line": 258,
         "column": 1
       }
     },
@@ -2039,7 +2971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.test.ts",
-        "line": 276,
+        "line": 278,
         "column": 1
       }
     },
@@ -2050,7 +2982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -2061,7 +2993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 30,
+        "line": 31,
         "column": 1
       }
     },
@@ -2072,7 +3004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 56,
+        "line": 57,
         "column": 1
       }
     },
@@ -2083,7 +3015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -2105,7 +3037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 268,
+        "line": 269,
         "column": 1
       }
     },
@@ -2116,7 +3048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 284,
+        "line": 285,
         "column": 1
       }
     },
@@ -2127,7 +3059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 299,
+        "line": 300,
         "column": 1
       }
     },
@@ -2138,7 +3070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 304,
+        "line": 305,
         "column": 1
       }
     },
@@ -2149,7 +3081,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 313,
+        "line": 314,
         "column": 1
       }
     },
@@ -2160,7 +3092,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createTrustedExternalApiBroker.test.ts",
-        "line": 320,
+        "line": 321,
         "column": 1
       }
     },
@@ -2327,7 +3259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     },
@@ -2338,7 +3270,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -2349,7 +3281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
-        "line": 52,
+        "line": 53,
         "column": 1
       }
     },
@@ -2360,7 +3292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/projectApiCapabilities.test.ts",
-        "line": 72,
+        "line": 73,
         "column": 1
       }
     },
@@ -2371,7 +3303,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/projectApiCapabilities.test.ts",
-        "line": 109,
+        "line": 110,
         "column": 1
       }
     },
@@ -2382,7 +3314,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/projectApiCapabilities.test.ts",
-        "line": 130,
+        "line": 131,
         "column": 1
       }
     },
@@ -2393,7 +3325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/projectApiCapabilities.test.ts",
-        "line": 161,
+        "line": 162,
         "column": 1
       }
     },
@@ -2404,7 +3336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/projectApiCapabilities.test.ts",
-        "line": 172,
+        "line": 173,
         "column": 1
       }
     },
@@ -2569,7 +3501,7 @@
       "name": "composeAuthorizedApiRuntime",
       "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
       "symbolName": "composeAuthorizedApiRuntime",
-      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.",
+      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
       "isReadme": false
     },
     {
@@ -2684,6 +3616,146 @@
         "sourcePath": "src/types/worker.ts"
       },
       {
+        "fromPath": "src/features/database/coerceDatabaseFieldValue.ts",
+        "toPath": "src/constants/database.ts",
+        "sourcePath": "src/features/database/coerceDatabaseFieldValue.ts"
+      },
+      {
+        "fromPath": "src/features/database/coerceDatabaseFieldValue.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/coerceDatabaseFieldValue.ts"
+      },
+      {
+        "fromPath": "src/features/database/collectDatabaseInputResults.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/collectDatabaseInputResults.ts"
+      },
+      {
+        "fromPath": "src/features/database/createDatabaseOperationHandler.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/createDatabaseOperationHandler.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/createDatabaseOperationHandler.ts",
+        "toPath": "src/features/database/coerceDatabaseFieldValue.ts",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/createDatabaseOperationHandler.ts",
+        "toPath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/createDatabaseOperationHandler.ts",
+        "toPath": "src/features/database/validateDatabaseValues.ts",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/declaredRequestSchema.test.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/declaredRequestSchema.test.ts",
+        "toPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/declaredRequestSchema.test.ts",
+        "toPath": "src/features/database/matchesDataSchema.ts",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/executeDatabaseOperations.test.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/executeDatabaseOperations.test.ts",
+        "toPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromPath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromPath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "toPath": "src/features/database/coerceDatabaseFieldValue.ts",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromPath": "src/features/database/parseDatabaseSelectQuery.ts",
+        "toPath": "src/features/database/collectDatabaseInputResults.ts",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromPath": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "toPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/resolveDatabaseApiHandler.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/resolveDatabaseApiHandler.ts",
+        "toPath": "src/features/database/createDatabaseOperationHandler.ts",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/resolveDatabaseApiHandler.ts",
+        "toPath": "src/features/database/resolveDatabaseOperationPlan.ts",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/resolveDatabaseOperationPlan.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/database/resolveDatabaseOperationPlan.ts"
+      },
+      {
+        "fromPath": "src/features/database/resolveDatabaseOperationPlan.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/resolveDatabaseOperationPlan.ts"
+      },
+      {
+        "fromPath": "src/features/database/validateDatabaseValues.ts",
+        "toPath": "src/constants/database.ts",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromPath": "src/features/database/validateDatabaseValues.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromPath": "src/features/database/validateDatabaseValues.ts",
+        "toPath": "src/features/database/collectDatabaseInputResults.ts",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromPath": "src/features/database/validateDatabaseValues.ts",
+        "toPath": "src/features/database/matchesDataSchema.ts",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
         "fromPath": "src/features/execution/composeAuthorizedApiRuntime.test.ts",
         "toPath": "src/types/api.ts",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.test.ts"
@@ -2696,6 +3768,11 @@
       {
         "fromPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
         "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "toPath": "src/features/database/resolveDatabaseApiHandler.ts",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
       },
       {
@@ -2839,6 +3916,642 @@
         "sourcePath": "src/api.test.ts"
       },
       {
+        "fromSymbol": "src/features/database/createDatabaseOperationHandler.ts",
+        "toSymbol": "selectOperation",
+        "callExpression": "selectOperation",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/createDatabaseOperationHandler.ts",
+        "toSymbol": "errorResponse",
+        "callExpression": "errorResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/createDatabaseOperationHandler.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "executeAsync",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "selectOperation",
+        "toSymbol": "__function",
+        "callExpression": "((): DbCrudOperation => {\n    switch (intent) {\n      case 'create':\n        return 'insert';\n      case 'delete':\n        return 'delete';\n      case 'update':\n        return 'update';\n      default:\n        return request.params.id === undefined ? 'select' : 'findById';\n    }\n  })",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "selectAsync",
+        "callExpression": "selectAsync",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "rejected",
+        "callExpression": "rejected",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "validateDatabaseValues",
+        "callExpression": "validateDatabaseValues",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "rowsResponse",
+        "callExpression": "rowsResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeByIdAsync",
+        "callExpression": "executeByIdAsync",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "selectAsync",
+        "toSymbol": "parseDatabaseSelectQuery",
+        "callExpression": "parseDatabaseSelectQuery",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "selectAsync",
+        "toSymbol": "rejected",
+        "callExpression": "rejected",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "selectAsync",
+        "toSymbol": "rowsResponse",
+        "callExpression": "rowsResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeByIdAsync",
+        "toSymbol": "resolveId",
+        "callExpression": "resolveId",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeByIdAsync",
+        "toSymbol": "rejected",
+        "callExpression": "rejected",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeByIdAsync",
+        "toSymbol": "failureResponse",
+        "callExpression": "failureResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeByIdAsync",
+        "toSymbol": "errorResponse",
+        "callExpression": "errorResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeByIdAsync",
+        "toSymbol": "project",
+        "callExpression": "project",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeByIdAsync",
+        "toSymbol": "affectedResponse",
+        "callExpression": "affectedResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeByIdAsync",
+        "toSymbol": "validateDatabaseValues",
+        "callExpression": "validateDatabaseValues",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "rejected",
+        "toSymbol": "errorResponse",
+        "callExpression": "errorResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "resolveId",
+        "toSymbol": "coerceDatabaseFieldValue",
+        "callExpression": "coerceDatabaseFieldValue",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "rowsResponse",
+        "toSymbol": "failureResponse",
+        "callExpression": "failureResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/createDatabaseOperationHandler.ts",
+        "toSymbol": "project",
+        "callExpression": "project",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "affectedResponse",
+        "toSymbol": "failureResponse",
+        "callExpression": "failureResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "affectedResponse",
+        "toSymbol": "errorResponse",
+        "callExpression": "errorResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "affectedResponse",
+        "toSymbol": "project",
+        "callExpression": "project",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "failureResponse",
+        "toSymbol": "errorResponse",
+        "callExpression": "errorResponse",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "definition",
+        "toSymbol": "target",
+        "callExpression": "target",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "compose",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "compose",
+        "toSymbol": "definition",
+        "callExpression": "definition",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/declaredRequestSchema.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/declaredRequestSchema.test.ts",
+        "toSymbol": "compose",
+        "callExpression": "compose",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/declaredRequestSchema.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "runtime.dispatchAsync",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/declaredRequestSchema.test.ts",
+        "toSymbol": "request",
+        "callExpression": "request",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/declaredRequestSchema.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/declaredRequestSchema.test.ts",
+        "toSymbol": "matchesDataSchema",
+        "callExpression": "matchesDataSchema",
+        "sourcePath": "src/features/database/declaredRequestSchema.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "operation",
+        "callExpression": "operation",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "createAdapter",
+        "toSymbol": "respond",
+        "callExpression": "respond",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "compose",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "createAdapter",
+        "callExpression": "createAdapter",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "compose(adapter).dispatchAsync",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "compose",
+        "callExpression": "compose",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "request",
+        "callExpression": "request",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "runtime.dispatchAsync",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "compose(found.adapter).dispatchAsync",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "compose(missing.adapter).dispatchAsync",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "compose(failing.adapter).dispatchAsync",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "compose(empty.adapter).dispatchAsync",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/executeDatabaseOperations.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "compose(adapter, false).dispatchAsync",
+        "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromSymbol": "matchesDataSchema",
+        "toSymbol": "matchesAtDepth",
+        "callExpression": "matchesAtDepth",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "next",
+        "toSymbol": "matchesAtDepth",
+        "callExpression": "matchesAtDepth",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesAtDepth",
+        "toSymbol": "next",
+        "callExpression": "next",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesAtDepth",
+        "toSymbol": "matchesType",
+        "callExpression": "matchesType",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesAtDepth",
+        "toSymbol": "matchesLiterals",
+        "callExpression": "matchesLiterals",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesAtDepth",
+        "toSymbol": "matchesComposition",
+        "callExpression": "matchesComposition",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesAtDepth",
+        "toSymbol": "matchesObject",
+        "callExpression": "matchesObject",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesAtDepth",
+        "toSymbol": "matchesArray",
+        "callExpression": "matchesArray",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesLiterals",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/matchesDataSchema.ts",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/matchesDataSchema.ts",
+        "toSymbol": "next",
+        "callExpression": "next",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/matchesDataSchema.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "matchesObject",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "isDeepEqual",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "parseDatabaseSelectQuery",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseDatabaseSelectQuery",
+        "toSymbol": "collectDatabaseInputResults",
+        "callExpression": "collectDatabaseInputResults",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/parseDatabaseSelectQuery.ts",
+        "toSymbol": "parseFilter",
+        "callExpression": "parseFilter",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseDatabaseSelectQuery",
+        "toSymbol": "parseSort",
+        "callExpression": "parseSort",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseDatabaseSelectQuery",
+        "toSymbol": "parsePage",
+        "callExpression": "parsePage",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseFilter",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseFilter",
+        "toSymbol": "isOperator",
+        "callExpression": "isOperator",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseFilter",
+        "toSymbol": "describeUnsupportedFilter",
+        "callExpression": "describeUnsupportedFilter",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseFilter",
+        "toSymbol": "toList",
+        "callExpression": "toList",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseFilter",
+        "toSymbol": "toSingle",
+        "callExpression": "toSingle",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseFilter",
+        "toSymbol": "collectDatabaseInputResults",
+        "callExpression": "collectDatabaseInputResults",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/parseDatabaseSelectQuery.ts",
+        "toSymbol": "coerceDatabaseFieldValue",
+        "callExpression": "coerceDatabaseFieldValue",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "describeUnsupportedFilter",
+        "toSymbol": "isTextOperator",
+        "callExpression": "isTextOperator",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "describeUnsupportedFilter",
+        "toSymbol": "isOrderOperator",
+        "callExpression": "isOrderOperator",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseSort",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseSort",
+        "toSymbol": "collectDatabaseInputResults",
+        "callExpression": "collectDatabaseInputResults",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/parseDatabaseSelectQuery.ts",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parsePage",
+        "toSymbol": "parseCount",
+        "callExpression": "parseCount",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "parseCount",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/parseDatabaseSelectQuery.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "toSymbol": "optionsWith",
+        "callExpression": "optionsWith",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/resolveDatabaseApiHandler.test.ts",
+        "toSymbol": "target",
+        "callExpression": "target",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.test.ts"
+      },
+      {
+        "fromSymbol": "resolveDatabaseApiHandler",
+        "toSymbol": "resolveDatabaseOperationPlan",
+        "callExpression": "resolveDatabaseOperationPlan",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.ts"
+      },
+      {
+        "fromSymbol": "resolveDatabaseApiHandler",
+        "toSymbol": "resolveAdapter",
+        "callExpression": "database.resolveAdapter",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.ts"
+      },
+      {
+        "fromSymbol": "resolveDatabaseApiHandler",
+        "toSymbol": "createDatabaseOperationHandler",
+        "callExpression": "createDatabaseOperationHandler",
+        "sourcePath": "src/features/database/resolveDatabaseApiHandler.ts"
+      },
+      {
+        "fromSymbol": "resolveDatabaseOperationPlan",
+        "toSymbol": "resolveCollection",
+        "callExpression": "resolveCollection",
+        "sourcePath": "src/features/database/resolveDatabaseOperationPlan.ts"
+      },
+      {
+        "fromSymbol": "resolveDatabaseOperationPlan",
+        "toSymbol": "resolvePaging",
+        "callExpression": "resolvePaging",
+        "sourcePath": "src/features/database/resolveDatabaseOperationPlan.ts"
+      },
+      {
+        "fromSymbol": "resolveDatabaseOperationPlan",
+        "toSymbol": "resolveRequestSchema",
+        "callExpression": "resolveRequestSchema",
+        "sourcePath": "src/features/database/resolveDatabaseOperationPlan.ts"
+      },
+      {
+        "fromSymbol": "validateDatabaseValues",
+        "toSymbol": "matchesDataSchema",
+        "callExpression": "matchesDataSchema",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateDatabaseValues",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateDatabaseValues",
+        "toSymbol": "collectDatabaseInputResults",
+        "callExpression": "collectDatabaseInputResults",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/validateDatabaseValues.ts",
+        "toSymbol": "validateRecord",
+        "callExpression": "validateRecord",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateDatabaseValues",
+        "toSymbol": "validateRecord",
+        "callExpression": "validateRecord",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateRecord",
+        "toSymbol": "isPlainObject",
+        "callExpression": "isPlainObject",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateRecord",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateRecord",
+        "toSymbol": "collectDatabaseInputResults",
+        "callExpression": "collectDatabaseInputResults",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/validateDatabaseValues.ts",
+        "toSymbol": "validateEntry",
+        "callExpression": "validateEntry",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateEntry",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "validateEntry",
+        "toSymbol": "matchesFieldType",
+        "callExpression": "matchesFieldType",
+        "sourcePath": "src/features/database/validateDatabaseValues.ts"
+      },
+      {
         "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -2924,6 +4637,24 @@
       },
       {
         "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "toSymbol": "isDatabaseBinding",
+        "callExpression": "isDatabaseBinding",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "toSymbol": "createAuthorizedHandler",
+        "callExpression": "createAuthorizedHandler",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "toSymbol": "resolveDatabaseApiHandler",
+        "callExpression": "resolveDatabaseApiHandler",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
         "toSymbol": "resolveHandler",
         "callExpression": "options.resolveHandler",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
@@ -2932,12 +4663,6 @@
         "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
         "toSymbol": "assertApprovedHandler",
         "callExpression": "assertApprovedHandler",
-        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
-      },
-      {
-        "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "toSymbol": "createAuthorizedHandler",
-        "callExpression": "createAuthorizedHandler",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
       },
       {
@@ -2967,7 +4692,7 @@
       {
         "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
         "toSymbol": "handler",
-        "callExpression": "approvedHandler.handler",
+        "callExpression": "handler",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
       },
       {
@@ -3714,6 +5439,31 @@
         "sourcePath": "src/types/api.ts"
       },
       {
+        "fromSymbol": "ApiDatabaseAdapterRequest",
+        "toType": "ApiCompositionContext",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiDatabaseAdapterRequest",
+        "toType": "ApiOperationBinding",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiDatabaseAdapterRequest",
+        "toType": "DatabaseDataSourceConfig",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiDatabaseComposition",
+        "toType": "ApiDatabaseAdapterResolver",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiDatabaseComposition",
+        "toType": "DataSourceRegistry",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
         "fromSymbol": "ApiHandlerApproval",
         "toType": "ApiCompositionContext",
         "sourcePath": "src/types/api.ts"
@@ -3851,6 +5601,11 @@
       {
         "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
         "toType": "ApiCompositionContext",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
+        "toType": "ApiDatabaseComposition",
         "sourcePath": "src/types/api.ts"
       },
       {

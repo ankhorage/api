@@ -127,6 +127,61 @@
               </button>
             </li>
             <li>
+    <button class="nav-button" type="button" data-target="src/features/database/coerceDatabaseFieldValue.ts">
+      src/features/database/coerceDatabaseFieldValue.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/collectDatabaseInputResults.ts">
+      src/features/database/collectDatabaseInputResults.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/createDatabaseOperationHandler.ts">
+      src/features/database/createDatabaseOperationHandler.ts
+      <small>12 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/declaredRequestSchema.test.ts">
+      src/features/database/declaredRequestSchema.test.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/executeDatabaseOperations.test.ts">
+      src/features/database/executeDatabaseOperations.test.ts
+      <small>5 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/matchesDataSchema.ts">
+      src/features/database/matchesDataSchema.ts
+      <small>10 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/parseDatabaseSelectQuery.ts">
+      src/features/database/parseDatabaseSelectQuery.ts
+      <small>12 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/resolveDatabaseApiHandler.test.ts">
+      src/features/database/resolveDatabaseApiHandler.test.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/resolveDatabaseApiHandler.ts">
+      src/features/database/resolveDatabaseApiHandler.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/resolveDatabaseOperationPlan.ts">
+      src/features/database/resolveDatabaseOperationPlan.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/validateDatabaseValues.ts">
+      src/features/database/validateDatabaseValues.ts
+      <small>8 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/execution/composeAuthorizedApiRuntime.test.ts">
       src/features/execution/composeAuthorizedApiRuntime.test.ts
       <small>3 functions</small>
@@ -134,7 +189,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/execution/composeAuthorizedApiRuntime.ts">
       src/features/execution/composeAuthorizedApiRuntime.ts
-      <small>9 functions</small>
+      <small>10 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/execution/createApiRuntime.test.ts">
@@ -201,9 +256,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>36</strong><span class="muted">public exports</span></div>
+        <div><strong>39</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>19</strong><span class="muted">modules</span></div>
+        <div><strong>32</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -255,25 +310,85 @@ responses at the transport edge while this runtime owns operation lookup and dis
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/api.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/api.ts ApiApprovedHandler ApiAuthorizationPolicy ApiAuthorizationRequest ApiCompositionContext ApiHandler ApiHandlerApproval ApiHandlerContext ApiHandlerRegistry ApiHandlerResolutionRequest ApiHandlerResolver ApiHandlerResponse ApiOperationBinding ApiRequest ApiResponse ApiRuntime ApiTransportAdapter CAPABILITIES composeAuthorizedApiRuntime ComposeAuthorizedApiRuntimeOptions createApiRuntime createApiTransportHandler createTrustedExternalApiBroker CreateTrustedExternalApiBrokerOptions createWorkerTrustedApiHandler CreateWorkerTrustedApiHandlerOptions PersistentExternalRequestBudgetPort PersistentExternalRequestReservation projectApiCapabilities resolveApiOperationBindings TrustedExternalApiBroker TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult TrustedExternalApiOperation TrustedExternalApiResolvedOperation">
+  </article><article class="item" data-search="src/api.ts ApiApprovedHandler ApiAuthorizationPolicy ApiAuthorizationRequest ApiCompositionContext ApiDatabaseAdapterRequest ApiDatabaseAdapterResolver ApiDatabaseComposition ApiHandler ApiHandlerApproval ApiHandlerContext ApiHandlerRegistry ApiHandlerResolutionRequest ApiHandlerResolver ApiHandlerResponse ApiOperationBinding ApiRequest ApiResponse ApiRuntime ApiTransportAdapter CAPABILITIES composeAuthorizedApiRuntime ComposeAuthorizedApiRuntimeOptions createApiRuntime createApiTransportHandler createTrustedExternalApiBroker CreateTrustedExternalApiBrokerOptions createWorkerTrustedApiHandler CreateWorkerTrustedApiHandlerOptions PersistentExternalRequestBudgetPort PersistentExternalRequestReservation projectApiCapabilities resolveApiOperationBindings TrustedExternalApiBroker TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult TrustedExternalApiOperation TrustedExternalApiResolvedOperation">
     <h3>src/api.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>ApiApprovedHandler</code>, <code>ApiAuthorizationPolicy</code>, <code>ApiAuthorizationRequest</code>, <code>ApiCompositionContext</code>, <code>ApiHandler</code>, <code>ApiHandlerApproval</code>, <code>ApiHandlerContext</code>, <code>ApiHandlerRegistry</code>, <code>ApiHandlerResolutionRequest</code>, <code>ApiHandlerResolver</code>, <code>ApiHandlerResponse</code>, <code>ApiOperationBinding</code>, <code>ApiRequest</code>, <code>ApiResponse</code>, <code>ApiRuntime</code>, <code>ApiTransportAdapter</code>, <code>CAPABILITIES</code>, <code>composeAuthorizedApiRuntime</code>, <code>ComposeAuthorizedApiRuntimeOptions</code>, <code>createApiRuntime</code>, <code>createApiTransportHandler</code>, <code>createTrustedExternalApiBroker</code>, <code>CreateTrustedExternalApiBrokerOptions</code>, <code>createWorkerTrustedApiHandler</code>, <code>CreateWorkerTrustedApiHandlerOptions</code>, <code>PersistentExternalRequestBudgetPort</code>, <code>PersistentExternalRequestReservation</code>, <code>projectApiCapabilities</code>, <code>resolveApiOperationBindings</code>, <code>TrustedExternalApiBroker</code>, <code>TrustedExternalApiBrokerContext</code>, <code>TrustedExternalApiBrokerRequest</code>, <code>TrustedExternalApiCredentials</code>, <code>TrustedExternalApiExecutionResult</code>, <code>TrustedExternalApiOperation</code>, <code>TrustedExternalApiResolvedOperation</code></p>
+    <p><strong>Exports:</strong> <code>ApiApprovedHandler</code>, <code>ApiAuthorizationPolicy</code>, <code>ApiAuthorizationRequest</code>, <code>ApiCompositionContext</code>, <code>ApiDatabaseAdapterRequest</code>, <code>ApiDatabaseAdapterResolver</code>, <code>ApiDatabaseComposition</code>, <code>ApiHandler</code>, <code>ApiHandlerApproval</code>, <code>ApiHandlerContext</code>, <code>ApiHandlerRegistry</code>, <code>ApiHandlerResolutionRequest</code>, <code>ApiHandlerResolver</code>, <code>ApiHandlerResponse</code>, <code>ApiOperationBinding</code>, <code>ApiRequest</code>, <code>ApiResponse</code>, <code>ApiRuntime</code>, <code>ApiTransportAdapter</code>, <code>CAPABILITIES</code>, <code>composeAuthorizedApiRuntime</code>, <code>ComposeAuthorizedApiRuntimeOptions</code>, <code>createApiRuntime</code>, <code>createApiTransportHandler</code>, <code>createTrustedExternalApiBroker</code>, <code>CreateTrustedExternalApiBrokerOptions</code>, <code>createWorkerTrustedApiHandler</code>, <code>CreateWorkerTrustedApiHandlerOptions</code>, <code>PersistentExternalRequestBudgetPort</code>, <code>PersistentExternalRequestReservation</code>, <code>projectApiCapabilities</code>, <code>resolveApiOperationBindings</code>, <code>TrustedExternalApiBroker</code>, <code>TrustedExternalApiBrokerContext</code>, <code>TrustedExternalApiBrokerRequest</code>, <code>TrustedExternalApiCredentials</code>, <code>TrustedExternalApiExecutionResult</code>, <code>TrustedExternalApiOperation</code>, <code>TrustedExternalApiResolvedOperation</code></p>
   </article><article class="item" data-search="src/capabilities/index.ts CAPABILITIES">
     <h3>src/capabilities/index.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>CAPABILITIES</code></p>
+  </article><article class="item" data-search="src/constants/database.ts DATABASE_UUID_PATTERN">
+    <h3>src/constants/database.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>DATABASE_UUID_PATTERN</code></p>
+  </article><article class="item" data-search="src/features/database/coerceDatabaseFieldValue.ts src/constants/database.ts src/types/database.ts coerceDatabaseFieldValue">
+    <h3>src/features/database/coerceDatabaseFieldValue.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/database.ts</code>, <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <code>coerceDatabaseFieldValue</code></p>
+  </article><article class="item" data-search="src/features/database/collectDatabaseInputResults.ts src/types/database.ts collectDatabaseInputResults">
+    <h3>src/features/database/collectDatabaseInputResults.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <code>collectDatabaseInputResults</code></p>
+  </article><article class="item" data-search="src/features/database/createDatabaseOperationHandler.ts src/features/database/coerceDatabaseFieldValue.ts src/features/database/parseDatabaseSelectQuery.ts src/features/database/validateDatabaseValues.ts src/types/api.ts src/types/database.ts createDatabaseOperationHandler">
+    <h3>src/features/database/createDatabaseOperationHandler.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/database/coerceDatabaseFieldValue.ts</code>, <code>src/features/database/parseDatabaseSelectQuery.ts</code>, <code>src/features/database/validateDatabaseValues.ts</code>, <code>src/types/api.ts</code>, <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <code>createDatabaseOperationHandler</code></p>
+  </article><article class="item" data-search="src/features/database/declaredRequestSchema.test.ts src/features/database/matchesDataSchema.ts src/features/execution/composeAuthorizedApiRuntime.ts src/types/api.ts">
+    <h3>src/features/database/declaredRequestSchema.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/database/matchesDataSchema.ts</code>, <code>src/features/execution/composeAuthorizedApiRuntime.ts</code>, <code>src/types/api.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/database/executeDatabaseOperations.test.ts src/features/execution/composeAuthorizedApiRuntime.ts src/types/api.ts">
+    <h3>src/features/database/executeDatabaseOperations.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/execution/composeAuthorizedApiRuntime.ts</code>, <code>src/types/api.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/database/matchesDataSchema.ts matchesDataSchema">
+    <h3>src/features/database/matchesDataSchema.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>matchesDataSchema</code></p>
+  </article><article class="item" data-search="src/features/database/parseDatabaseSelectQuery.ts src/features/database/coerceDatabaseFieldValue.ts src/features/database/collectDatabaseInputResults.ts src/types/api.ts src/types/database.ts parseDatabaseSelectQuery">
+    <h3>src/features/database/parseDatabaseSelectQuery.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/database/coerceDatabaseFieldValue.ts</code>, <code>src/features/database/collectDatabaseInputResults.ts</code>, <code>src/types/api.ts</code>, <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <code>parseDatabaseSelectQuery</code></p>
+  </article><article class="item" data-search="src/features/database/resolveDatabaseApiHandler.test.ts src/features/execution/composeAuthorizedApiRuntime.ts src/types/api.ts">
+    <h3>src/features/database/resolveDatabaseApiHandler.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/execution/composeAuthorizedApiRuntime.ts</code>, <code>src/types/api.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/database/resolveDatabaseApiHandler.ts src/features/database/createDatabaseOperationHandler.ts src/features/database/resolveDatabaseOperationPlan.ts src/types/api.ts resolveDatabaseApiHandler">
+    <h3>src/features/database/resolveDatabaseApiHandler.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/database/createDatabaseOperationHandler.ts</code>, <code>src/features/database/resolveDatabaseOperationPlan.ts</code>, <code>src/types/api.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveDatabaseApiHandler</code></p>
+  </article><article class="item" data-search="src/features/database/resolveDatabaseOperationPlan.ts src/types/api.ts src/types/database.ts resolveDatabaseOperationPlan">
+    <h3>src/features/database/resolveDatabaseOperationPlan.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/api.ts</code>, <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveDatabaseOperationPlan</code></p>
+  </article><article class="item" data-search="src/features/database/validateDatabaseValues.ts src/constants/database.ts src/features/database/collectDatabaseInputResults.ts src/features/database/matchesDataSchema.ts src/types/database.ts validateDatabaseValues">
+    <h3>src/features/database/validateDatabaseValues.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/database.ts</code>, <code>src/features/database/collectDatabaseInputResults.ts</code>, <code>src/features/database/matchesDataSchema.ts</code>, <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <code>validateDatabaseValues</code></p>
   </article><article class="item" data-search="src/features/execution/composeAuthorizedApiRuntime.test.ts src/features/execution/composeAuthorizedApiRuntime.ts src/types/api.ts">
     <h3>src/features/execution/composeAuthorizedApiRuntime.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/execution/composeAuthorizedApiRuntime.ts</code>, <code>src/types/api.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/features/execution/composeAuthorizedApiRuntime.ts src/features/execution/createApiRuntime.ts src/features/execution/resolveApiOperationBindings.ts src/types/api.ts composeAuthorizedApiRuntime">
+  </article><article class="item" data-search="src/features/execution/composeAuthorizedApiRuntime.ts src/features/database/resolveDatabaseApiHandler.ts src/features/execution/createApiRuntime.ts src/features/execution/resolveApiOperationBindings.ts src/types/api.ts composeAuthorizedApiRuntime">
     <h3>src/features/execution/composeAuthorizedApiRuntime.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/execution/createApiRuntime.ts</code>, <code>src/features/execution/resolveApiOperationBindings.ts</code>, <code>src/types/api.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/database/resolveDatabaseApiHandler.ts</code>, <code>src/features/execution/createApiRuntime.ts</code>, <code>src/features/execution/resolveApiOperationBindings.ts</code>, <code>src/types/api.ts</code></p>
     <p><strong>Exports:</strong> <code>composeAuthorizedApiRuntime</code></p>
   </article><article class="item" data-search="src/features/execution/createApiRuntime.test.ts src/features/execution/composeAuthorizedApiRuntime.ts src/features/execution/createApiRuntime.ts src/features/execution/resolveApiOperationBindings.ts src/types/api.ts">
     <h3>src/features/execution/createApiRuntime.test.ts</h3>
@@ -335,11 +450,16 @@ responses at the transport edge while this runtime owns operation lookup and dis
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/api.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveApiOperationBindings</code></p>
-  </article><article class="item" data-search="src/types/api.ts ApiApprovedHandler ApiAuthorizationPolicy ApiAuthorizationRequest ApiCompositionContext ApiHandler ApiHandlerApproval ApiHandlerContext ApiHandlerRegistry ApiHandlerResolutionRequest ApiHandlerResolver ApiHandlerResponse ApiOperationBinding ApiRequest ApiResponse ApiRuntime ApiTransportAdapter ComposeAuthorizedApiRuntimeOptions CreateTrustedExternalApiBrokerOptions PersistentExternalRequestBudgetPort PersistentExternalRequestReservation TrustedExternalApiBroker TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult TrustedExternalApiOperation TrustedExternalApiResolvedOperation">
+  </article><article class="item" data-search="src/types/api.ts ApiApprovedHandler ApiAuthorizationPolicy ApiAuthorizationRequest ApiCompositionContext ApiDatabaseAdapterRequest ApiDatabaseAdapterResolver ApiDatabaseComposition ApiHandler ApiHandlerApproval ApiHandlerContext ApiHandlerRegistry ApiHandlerResolutionRequest ApiHandlerResolver ApiHandlerResponse ApiOperationBinding ApiRequest ApiResponse ApiRuntime ApiTransportAdapter ComposeAuthorizedApiRuntimeOptions CreateTrustedExternalApiBrokerOptions PersistentExternalRequestBudgetPort PersistentExternalRequestReservation TrustedExternalApiBroker TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult TrustedExternalApiOperation TrustedExternalApiResolvedOperation">
     <h3>src/types/api.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>ApiApprovedHandler</code>, <code>ApiAuthorizationPolicy</code>, <code>ApiAuthorizationRequest</code>, <code>ApiCompositionContext</code>, <code>ApiHandler</code>, <code>ApiHandlerApproval</code>, <code>ApiHandlerContext</code>, <code>ApiHandlerRegistry</code>, <code>ApiHandlerResolutionRequest</code>, <code>ApiHandlerResolver</code>, <code>ApiHandlerResponse</code>, <code>ApiOperationBinding</code>, <code>ApiRequest</code>, <code>ApiResponse</code>, <code>ApiRuntime</code>, <code>ApiTransportAdapter</code>, <code>ComposeAuthorizedApiRuntimeOptions</code>, <code>CreateTrustedExternalApiBrokerOptions</code>, <code>PersistentExternalRequestBudgetPort</code>, <code>PersistentExternalRequestReservation</code>, <code>TrustedExternalApiBroker</code>, <code>TrustedExternalApiBrokerContext</code>, <code>TrustedExternalApiBrokerRequest</code>, <code>TrustedExternalApiCredentials</code>, <code>TrustedExternalApiExecutionResult</code>, <code>TrustedExternalApiOperation</code>, <code>TrustedExternalApiResolvedOperation</code></p>
+    <p><strong>Exports:</strong> <code>ApiApprovedHandler</code>, <code>ApiAuthorizationPolicy</code>, <code>ApiAuthorizationRequest</code>, <code>ApiCompositionContext</code>, <code>ApiDatabaseAdapterRequest</code>, <code>ApiDatabaseAdapterResolver</code>, <code>ApiDatabaseComposition</code>, <code>ApiHandler</code>, <code>ApiHandlerApproval</code>, <code>ApiHandlerContext</code>, <code>ApiHandlerRegistry</code>, <code>ApiHandlerResolutionRequest</code>, <code>ApiHandlerResolver</code>, <code>ApiHandlerResponse</code>, <code>ApiOperationBinding</code>, <code>ApiRequest</code>, <code>ApiResponse</code>, <code>ApiRuntime</code>, <code>ApiTransportAdapter</code>, <code>ComposeAuthorizedApiRuntimeOptions</code>, <code>CreateTrustedExternalApiBrokerOptions</code>, <code>PersistentExternalRequestBudgetPort</code>, <code>PersistentExternalRequestReservation</code>, <code>TrustedExternalApiBroker</code>, <code>TrustedExternalApiBrokerContext</code>, <code>TrustedExternalApiBrokerRequest</code>, <code>TrustedExternalApiCredentials</code>, <code>TrustedExternalApiExecutionResult</code>, <code>TrustedExternalApiOperation</code>, <code>TrustedExternalApiResolvedOperation</code></p>
+  </article><article class="item" data-search="src/types/database.ts DatabaseInputFailure DatabaseInputResult DatabaseOperationPlan">
+    <h3>src/types/database.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>DatabaseInputFailure</code>, <code>DatabaseInputResult</code>, <code>DatabaseOperationPlan</code></p>
   </article><article class="item" data-search="src/types/worker.ts src/types/api.ts CreateWorkerTrustedApiHandlerOptions">
     <h3>src/types/worker.ts</h3>
     <p class="muted">Referenced module</p>
@@ -366,11 +486,14 @@ responses at the transport edge while this runtime owns operation lookup and dis
             </section>
             <section>
               <h3>src/features/execution/composeAuthorizedApiRuntime.ts</h3>
-              <article class="item" id="symbol-composeauthorizedapiruntime" data-search="composeAuthorizedApiRuntime  function src/features/execution/composeAuthorizedApiRuntime.ts Compose declared API operations with host-approved handlers and deny-by-default authorization. ApiRuntime ComposeAuthorizedApiRuntimeOptions (options: ComposeAuthorizedApiRuntimeOptions) =&gt; ApiRuntime">
+              <article class="item" id="symbol-composeauthorizedapiruntime" data-search="composeAuthorizedApiRuntime  function src/features/execution/composeAuthorizedApiRuntime.ts Compose declared API operations with host-approved handlers and deny-by-default authorization.&#10;&#10;Operations that declare a database target are executed generically through the host-resolved&#10;`DbAdapter` for their trusted data source; they use the same authorization policy and scope. ApiRuntime ComposeAuthorizedApiRuntimeOptions (options: ComposeAuthorizedApiRuntimeOptions) =&gt; ApiRuntime">
     <h4>composeAuthorizedApiRuntime</h4>
     
-    <p class="muted">function • <code>src/features/execution/composeAuthorizedApiRuntime.ts:16:1</code></p>
-    <p>Compose declared API operations with host-approved handlers and deny-by-default authorization.</p>
+    <p class="muted">function • <code>src/features/execution/composeAuthorizedApiRuntime.ts:21:1</code></p>
+    <p>Compose declared API operations with host-approved handlers and deny-by-default authorization.
+
+Operations that declare a database target are executed generically through the host-resolved
+`DbAdapter` for their trusted data source; they use the same authorization policy and scope.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ApiRuntime</li><li class="chip">ComposeAuthorizedApiRuntimeOptions</li></ul></div>
@@ -398,7 +521,7 @@ responses at the transport edge while this runtime owns operation lookup and dis
               <article class="item" id="symbol-createapiruntime" data-search="createApiRuntime  function src/features/execution/createApiRuntime.ts Create the canonical executable API runtime for one portable internal REST definition. ApiHandlerRegistry ApiRuntime (input: { readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; }) =&gt; ApiRuntime">
     <h4>createApiRuntime</h4>
     
-    <p class="muted">function • <code>src/features/execution/createApiRuntime.ts:13:1</code></p>
+    <p class="muted">function • <code>src/features/execution/createApiRuntime.ts:14:1</code></p>
     <p>Create the canonical executable API runtime for one portable internal REST definition.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -498,7 +621,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
               <article class="item" id="symbol-createworkertrustedapihandler" data-search="createWorkerTrustedApiHandler  function src/features/execution/createWorkerTrustedApiHandler.ts Create a Fetch-standard trusted API handler with mandatory durable request admission. CreateWorkerTrustedApiHandlerOptions (options: CreateWorkerTrustedApiHandlerOptions&lt;TExecutionContext&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;">
     <h4>createWorkerTrustedApiHandler</h4>
     
-    <p class="muted">function • <code>src/features/execution/createWorkerTrustedApiHandler.ts:7:1</code></p>
+    <p class="muted">function • <code>src/features/execution/createWorkerTrustedApiHandler.ts:8:1</code></p>
     <p>Create a Fetch-standard trusted API handler with mandatory durable request admission.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -585,7 +708,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
               <article class="item" id="symbol-apiapprovedhandler" data-search="ApiApprovedHandler  type src/types/api.ts  ApiHandler ApiHandlerApproval">
     <h4>ApiApprovedHandler</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:65:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:68:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -618,7 +741,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apiauthorizationpolicy" data-search="ApiAuthorizationPolicy  unknown src/types/api.ts ">
     <h4>ApiAuthorizationPolicy</h4>
     
-    <p class="muted">unknown • <code>src/types/api.ts:91:1</code></p>
+    <p class="muted">unknown • <code>src/types/api.ts:94:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -628,7 +751,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apiauthorizationrequest" data-search="ApiAuthorizationRequest  type src/types/api.ts  ApiCompositionContext ApiOperationBinding ApiRequest">
     <h4>ApiAuthorizationRequest</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:85:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:88:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -661,7 +784,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apicompositioncontext" data-search="ApiCompositionContext  type src/types/api.ts ">
     <h4>ApiCompositionContext</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:54:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:57:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -685,10 +808,80 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr>
     </tbody>
   </table>
+  </article><article class="item" id="symbol-apidatabaseadapterrequest" data-search="ApiDatabaseAdapterRequest  type src/types/api.ts Describe the trusted data source and scope for which a host must supply a `DbAdapter`. ApiCompositionContext ApiOperationBinding">
+    <h4>ApiDatabaseAdapterRequest</h4>
+    
+    <p class="muted">type • <code>src/types/api.ts:99:1</code></p>
+    <p>Describe the trusted data source and scope for which a host must supply a `DbAdapter`.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ApiCompositionContext</li><li class="chip">ApiOperationBinding</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>binding</code></td>
+            <td>property</td>
+            <td><code>ApiOperationBinding</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>context</code></td>
+            <td>property</td>
+            <td><code>ApiCompositionContext</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>dataSource</code></td>
+            <td>property</td>
+            <td><code>DatabaseDataSourceConfig</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-apidatabaseadapterresolver" data-search="ApiDatabaseAdapterResolver  unknown src/types/api.ts ">
+    <h4>ApiDatabaseAdapterResolver</h4>
+    
+    <p class="muted">unknown • <code>src/types/api.ts:105:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-apidatabasecomposition" data-search="ApiDatabaseComposition  type src/types/api.ts Trusted server-side configuration that executes declared database operations. ApiDatabaseAdapterResolver">
+    <h4>ApiDatabaseComposition</h4>
+    
+    <p class="muted">type • <code>src/types/api.ts:110:1</code></p>
+    <p>Trusted server-side configuration that executes declared database operations.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ApiDatabaseAdapterResolver</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>dataSources</code></td>
+            <td>property</td>
+            <td><code>DataSourceRegistry</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>resolveAdapter</code></td>
+            <td>property</td>
+            <td><code>ApiDatabaseAdapterResolver</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
   </article><article class="item" id="symbol-apihandler" data-search="ApiHandler  unknown src/types/api.ts ">
     <h4>ApiHandler</h4>
     
-    <p class="muted">unknown • <code>src/types/api.ts:47:1</code></p>
+    <p class="muted">unknown • <code>src/types/api.ts:50:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -698,7 +891,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apihandlerapproval" data-search="ApiHandlerApproval  type src/types/api.ts Bind one host-approved owner handler to its exact API operation and application scope. ApiCompositionContext">
     <h4>ApiHandlerApproval</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:72:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:75:1</code></p>
     <p>Bind one host-approved owner handler to its exact API operation and application scope.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -749,7 +942,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apihandlercontext" data-search="ApiHandlerContext  type src/types/api.ts  ApiCompositionContext ApiOperationBinding">
     <h4>ApiHandlerContext</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:41:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:44:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -782,7 +975,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apihandlerregistry" data-search="ApiHandlerRegistry  unknown src/types/api.ts ">
     <h4>ApiHandlerRegistry</h4>
     
-    <p class="muted">unknown • <code>src/types/api.ts:52:1</code></p>
+    <p class="muted">unknown • <code>src/types/api.ts:55:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -792,7 +985,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apihandlerresolutionrequest" data-search="ApiHandlerResolutionRequest  type src/types/api.ts  ApiCompositionContext ApiOperationBinding">
     <h4>ApiHandlerResolutionRequest</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:59:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:62:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -825,7 +1018,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apihandlerresolver" data-search="ApiHandlerResolver  unknown src/types/api.ts ">
     <h4>ApiHandlerResolver</h4>
     
-    <p class="muted">unknown • <code>src/types/api.ts:81:1</code></p>
+    <p class="muted">unknown • <code>src/types/api.ts:84:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -835,7 +1028,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apihandlerresponse" data-search="ApiHandlerResponse  type src/types/api.ts ">
     <h4>ApiHandlerResponse</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:29:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:32:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -868,7 +1061,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apioperationbinding" data-search="ApiOperationBinding  type src/types/api.ts ">
     <h4>ApiOperationBinding</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:11:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:14:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -919,7 +1112,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apirequest" data-search="ApiRequest  type src/types/api.ts ">
     <h4>ApiRequest</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:20:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:23:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -970,7 +1163,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apiresponse" data-search="ApiResponse  type src/types/api.ts ">
     <h4>ApiResponse</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:35:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:38:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1003,7 +1196,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apiruntime" data-search="ApiRuntime  type src/types/api.ts  ApiOperationBinding ApiRequest ApiResponse">
     <h4>ApiRuntime</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:102:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:124:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1042,7 +1235,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-apitransportadapter" data-search="ApiTransportAdapter  type src/types/api.ts  ApiOperationBinding ApiRequest ApiResponse">
     <h4>ApiTransportAdapter</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:109:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:131:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1066,14 +1259,14 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-composeauthorizedapiruntimeoptions" data-search="ComposeAuthorizedApiRuntimeOptions  type src/types/api.ts  ApiAuthorizationPolicy ApiCompositionContext ApiHandlerResolver">
+  </article><article class="item" id="symbol-composeauthorizedapiruntimeoptions" data-search="ComposeAuthorizedApiRuntimeOptions  type src/types/api.ts  ApiAuthorizationPolicy ApiCompositionContext ApiDatabaseComposition ApiHandlerResolver">
     <h4>ComposeAuthorizedApiRuntimeOptions</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:95:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:115:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ApiAuthorizationPolicy</li><li class="chip">ApiCompositionContext</li><li class="chip">ApiHandlerResolver</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ApiAuthorizationPolicy</li><li class="chip">ApiCompositionContext</li><li class="chip">ApiDatabaseComposition</li><li class="chip">ApiHandlerResolver</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -1089,6 +1282,12 @@ credentials, authorization, validation, and caller-safe result projection.</p>
             <td>property</td>
             <td><code>ApiCompositionContext</code></td>
             <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>database</code></td>
+            <td>property</td>
+            <td><code>ApiDatabaseComposition</code></td>
+            <td>no</td>
             <td></td>
           </tr><tr>
             <td><code>definition</code></td>
@@ -1108,7 +1307,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-createtrustedexternalapibrokeroptions" data-search="CreateTrustedExternalApiBrokerOptions  type src/types/api.ts  PersistentExternalRequestBudgetPort TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest TrustedExternalApiCredentials TrustedExternalApiExecutionResult TrustedExternalApiOperation TrustedExternalApiResolvedOperation">
     <h4>CreateTrustedExternalApiBrokerOptions</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:182:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:204:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1126,7 +1325,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr><tr>
             <td><code>executeOperationAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) =&gt; TrustedExternalApiExecutionResult | Promise&lt;TrustedExternalApiExecutionResult&gt;</code></td>
+            <td><code>(input: { readonly executionContext: TExecutionContext; readonly input: unknown; readonly operation: TrustedExternalApiOperation; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) =&gt; Promise&lt;TrustedExternalApiExecutionResult&gt; | TrustedExternalApiExecutionResult</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -1138,19 +1337,19 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr><tr>
             <td><code>resolveCredentialsAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly caller: TrustedExternalApiBrokerContext[&quot;caller&quot;]; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; }) =&gt; TrustedExternalApiCredentials | undefined | Promise&lt;TrustedExternalApiCredentials | undefined&gt;</code></td>
+            <td><code>(input: { readonly caller: TrustedExternalApiBrokerContext[&quot;caller&quot;]; readonly executionContext: TExecutionContext; readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; }) =&gt; Promise&lt;TrustedExternalApiCredentials | undefined&gt; | TrustedExternalApiCredentials | undefined</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
             <td><code>resolveOperationAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly request: TrustedExternalApiBrokerRequest; }) =&gt; TrustedExternalApiResolvedOperation&lt;TExecutionContext&gt; | undefined | Promise&lt;TrustedExternalApiResolvedOperation&lt;TExecutionContext&gt; | undefined&gt;</code></td>
+            <td><code>(input: { readonly request: TrustedExternalApiBrokerRequest; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; }) =&gt; Promise&lt;TrustedExternalApiResolvedOperation&lt;TExecutionContext&gt; | undefined&gt; | TrustedExternalApiResolvedOperation&lt;TExecutionContext&gt; | undefined</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
             <td><code>validateInputAsync</code></td>
             <td>property</td>
-            <td><code>(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) =&gt; unknown</code></td>
+            <td><code>(input: { readonly input: unknown; readonly operation: TrustedExternalApiOperation; }) =&gt; unknown</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -1159,7 +1358,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-persistentexternalrequestbudgetport" data-search="PersistentExternalRequestBudgetPort  type src/types/api.ts Host-owned durable admission shared across callers, processes and runtime isolates. PersistentExternalRequestReservation TrustedExternalApiBrokerContext TrustedExternalApiOperation">
     <h4>PersistentExternalRequestBudgetPort</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:175:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:197:1</code></p>
     <p>Host-owned durable admission shared across callers, processes and runtime isolates.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1171,7 +1370,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <tr>
             <td><code>reserveAsync</code></td>
             <td>method</td>
-            <td><code>(input: { readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly operation: TrustedExternalApiOperation; }) =&gt; Promise&lt;PersistentExternalRequestReservation | undefined&gt;</code></td>
+            <td><code>(input: { readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; }) =&gt; Promise&lt;PersistentExternalRequestReservation | undefined&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -1180,7 +1379,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-persistentexternalrequestreservation" data-search="PersistentExternalRequestReservation  type src/types/api.ts A durable reservation covers one execution; releasing it never refunds the attempt.">
     <h4>PersistentExternalRequestReservation</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:169:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:191:1</code></p>
     <p>A durable reservation covers one execution; releasing it never refunds the attempt.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1207,7 +1406,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapibroker" data-search="TrustedExternalApiBroker  type src/types/api.ts  ApiResponse TrustedExternalApiBrokerContext TrustedExternalApiBrokerRequest">
     <h4>TrustedExternalApiBroker</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:161:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:183:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1228,7 +1427,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapibrokercontext" data-search="TrustedExternalApiBrokerContext  type src/types/api.ts Describe the authenticated host context that scopes one generated-app broker request.">
     <h4>TrustedExternalApiBrokerContext</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:119:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:141:1</code></p>
     <p>Describe the authenticated host context that scopes one generated-app broker request.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1246,7 +1445,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr><tr>
             <td><code>scope</code></td>
             <td>property</td>
-            <td><code>{ readonly appId: string; readonly projectId: string; readonly environment: string; }</code></td>
+            <td><code>{ readonly appId: string; readonly environment: string; readonly projectId: string; }</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -1255,7 +1454,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapibrokerrequest" data-search="TrustedExternalApiBrokerRequest  type src/types/api.ts Describe the only client-controlled values accepted by the trusted external API broker.">
     <h4>TrustedExternalApiBrokerRequest</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:129:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:151:1</code></p>
     <p>Describe the only client-controlled values accepted by the trusted external API broker.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1294,7 +1493,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapicredentials" data-search="TrustedExternalApiCredentials  type src/types/api.ts Describe server-only credentials resolved for a trusted external API operation.">
     <h4>TrustedExternalApiCredentials</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:151:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:173:1</code></p>
     <p>Describe server-only credentials resolved for a trusted external API operation.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1315,7 +1514,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapiexecutionresult" data-search="TrustedExternalApiExecutionResult  type src/types/api.ts Describe the caller-safe result returned after trusted operation execution.">
     <h4>TrustedExternalApiExecutionResult</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:156:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:178:1</code></p>
     <p>Describe the caller-safe result returned after trusted operation execution.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1342,7 +1541,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapioperation" data-search="TrustedExternalApiOperation  type src/types/api.ts Describe an operation resolved exclusively from trusted server-side application state.">
     <h4>TrustedExternalApiOperation</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:137:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:159:1</code></p>
     <p>Describe an operation resolved exclusively from trusted server-side application state.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1381,7 +1580,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article><article class="item" id="symbol-trustedexternalapiresolvedoperation" data-search="TrustedExternalApiResolvedOperation  type src/types/api.ts Bind an exact trusted operation to opaque host state for one broker execution. TrustedExternalApiOperation">
     <h4>TrustedExternalApiResolvedOperation</h4>
     
-    <p class="muted">type • <code>src/types/api.ts:145:1</code></p>
+    <p class="muted">type • <code>src/types/api.ts:167:1</code></p>
     <p>Bind an exact trusted operation to opaque host state for one broker execution.</p>
     
     <p><strong>Export paths:</strong> <code>src/api.ts</code></p>
@@ -1436,7 +1635,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
           </tr><tr>
             <td><code>scope</code></td>
             <td>property</td>
-            <td><code>{ readonly appId: string; readonly projectId: string; readonly environment: string; }</code></td>
+            <td><code>{ readonly appId: string; readonly environment: string; readonly projectId: string; }</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -1464,12 +1663,65 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_api_ts[&quot;src/api.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_capabilities_index_ts
+  module_src_constants_database_ts[&quot;src/constants/database.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts[&quot;src/features/database/coerceDatabaseFieldValue.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_types_database_ts
+  module_src_features_database_collectDatabaseInputResults_ts[&quot;src/features/database/collectDatabaseInputResults.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_collectDatabaseInputResults_ts --&gt; module_src_types_database_ts
+  module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_database_ts
+  module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_declaredRequestSchema_test_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_executeDatabaseOperations_test_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_api_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_database_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_resolveDatabaseApiHandler_test_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_resolveDatabaseApiHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts[&quot;src/features/database/resolveDatabaseOperationPlan.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_database_ts
+  module_src_features_database_validateDatabaseValues_ts[&quot;src/features/database/validateDatabaseValues.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.test.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_execution_composeAuthorizedApiRuntime_test_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_types_api_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_database_resolveDatabaseApiHandler_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_resolveApiOperationBindings_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_types_api_ts
@@ -1521,6 +1773,8 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_execution_resolveApiOperationBindings_ts --&gt; module_src_types_api_ts
   module_src_types_api_ts[&quot;src/types/api.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_types_api_ts
+  module_src_types_database_ts[&quot;src/types/database.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_types_database_ts
   module_src_types_worker_ts[&quot;src/types/worker.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_types_worker_ts
   module_src_types_worker_ts --&gt; module_src_types_api_ts
@@ -1537,12 +1791,65 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_api_ts[&quot;src/api.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_capabilities_index_ts
+  module_src_constants_database_ts[&quot;src/constants/database.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts[&quot;src/features/database/coerceDatabaseFieldValue.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_types_database_ts
+  module_src_features_database_collectDatabaseInputResults_ts[&quot;src/features/database/collectDatabaseInputResults.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_collectDatabaseInputResults_ts --&gt; module_src_types_database_ts
+  module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_database_ts
+  module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_declaredRequestSchema_test_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_executeDatabaseOperations_test_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_api_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_database_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_resolveDatabaseApiHandler_test_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_resolveDatabaseApiHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts[&quot;src/features/database/resolveDatabaseOperationPlan.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_database_ts
+  module_src_features_database_validateDatabaseValues_ts[&quot;src/features/database/validateDatabaseValues.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.test.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_execution_composeAuthorizedApiRuntime_test_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_types_api_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_database_resolveDatabaseApiHandler_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_resolveApiOperationBindings_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_types_api_ts
@@ -1594,6 +1901,8 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_execution_resolveApiOperationBindings_ts --&gt; module_src_types_api_ts
   module_src_types_api_ts[&quot;src/types/api.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_types_api_ts
+  module_src_types_database_ts[&quot;src/types/database.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_types_database_ts
   module_src_types_worker_ts[&quot;src/types/worker.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_types_worker_ts
   module_src_types_worker_ts --&gt; module_src_types_api_ts
@@ -1606,6 +1915,18 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_api_test_ts[&quot;src/api.test.ts&quot;]
   module_src_api_ts[&quot;src/api.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_constants_database_ts[&quot;src/constants/database.ts&quot;]
+  module_src_features_database_coerceDatabaseFieldValue_ts[&quot;src/features/database/coerceDatabaseFieldValue.ts&quot;]
+  module_src_features_database_collectDatabaseInputResults_ts[&quot;src/features/database/collectDatabaseInputResults.ts&quot;]
+  module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
+  module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
+  module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
+  module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
+  module_src_features_database_resolveDatabaseOperationPlan_ts[&quot;src/features/database/resolveDatabaseOperationPlan.ts&quot;]
+  module_src_features_database_validateDatabaseValues_ts[&quot;src/features/database/validateDatabaseValues.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.test.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.ts&quot;]
   module_src_features_execution_createApiRuntime_test_ts[&quot;src/features/execution/createApiRuntime.test.ts&quot;]
@@ -1621,10 +1942,40 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_execution_readWorkerBrokerRequestAsync_ts[&quot;src/features/execution/readWorkerBrokerRequestAsync.ts&quot;]
   module_src_features_execution_resolveApiOperationBindings_ts[&quot;src/features/execution/resolveApiOperationBindings.ts&quot;]
   module_src_types_api_ts[&quot;src/types/api.ts&quot;]
+  module_src_types_database_ts[&quot;src/types/database.ts&quot;]
   module_src_types_worker_ts[&quot;src/types/worker.ts&quot;]
   module_src_api_test_ts --&gt; module_src_api_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_types_database_ts
+  module_src_features_database_collectDatabaseInputResults_ts --&gt; module_src_types_database_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_database_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_api_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_database_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_database_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_types_api_ts
+  module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_database_resolveDatabaseApiHandler_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_resolveApiOperationBindings_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_types_api_ts
@@ -1658,6 +2009,18 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_api_test_ts[&quot;src/api.test.ts&quot;]
   module_src_api_ts[&quot;src/api.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_constants_database_ts[&quot;src/constants/database.ts&quot;]
+  module_src_features_database_coerceDatabaseFieldValue_ts[&quot;src/features/database/coerceDatabaseFieldValue.ts&quot;]
+  module_src_features_database_collectDatabaseInputResults_ts[&quot;src/features/database/collectDatabaseInputResults.ts&quot;]
+  module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
+  module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
+  module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
+  module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
+  module_src_features_database_resolveDatabaseOperationPlan_ts[&quot;src/features/database/resolveDatabaseOperationPlan.ts&quot;]
+  module_src_features_database_validateDatabaseValues_ts[&quot;src/features/database/validateDatabaseValues.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.test.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.ts&quot;]
   module_src_features_execution_createApiRuntime_test_ts[&quot;src/features/execution/createApiRuntime.test.ts&quot;]
@@ -1673,10 +2036,40 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_execution_readWorkerBrokerRequestAsync_ts[&quot;src/features/execution/readWorkerBrokerRequestAsync.ts&quot;]
   module_src_features_execution_resolveApiOperationBindings_ts[&quot;src/features/execution/resolveApiOperationBindings.ts&quot;]
   module_src_types_api_ts[&quot;src/types/api.ts&quot;]
+  module_src_types_database_ts[&quot;src/types/database.ts&quot;]
   module_src_types_worker_ts[&quot;src/types/worker.ts&quot;]
   module_src_api_test_ts --&gt; module_src_api_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_types_database_ts
+  module_src_features_database_collectDatabaseInputResults_ts --&gt; module_src_types_database_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_database_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_api_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_database_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --&gt; module_src_types_database_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_constants_database_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_validateDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --&gt; module_src_types_api_ts
+  module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_database_resolveDatabaseApiHandler_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_features_execution_resolveApiOperationBindings_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --&gt; module_src_types_api_ts
@@ -1712,6 +2105,18 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_api_test_ts[&quot;src/api.test.ts&quot;]
   module_src_api_ts[&quot;src/api.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_constants_database_ts[&quot;src/constants/database.ts&quot;]
+  module_src_features_database_coerceDatabaseFieldValue_ts[&quot;src/features/database/coerceDatabaseFieldValue.ts&quot;]
+  module_src_features_database_collectDatabaseInputResults_ts[&quot;src/features/database/collectDatabaseInputResults.ts&quot;]
+  module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
+  module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
+  module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
+  module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
+  module_src_features_database_resolveDatabaseOperationPlan_ts[&quot;src/features/database/resolveDatabaseOperationPlan.ts&quot;]
+  module_src_features_database_validateDatabaseValues_ts[&quot;src/features/database/validateDatabaseValues.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.test.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.ts&quot;]
   module_src_features_execution_createApiRuntime_test_ts[&quot;src/features/execution/createApiRuntime.test.ts&quot;]
@@ -1727,6 +2132,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_execution_readWorkerBrokerRequestAsync_ts[&quot;src/features/execution/readWorkerBrokerRequestAsync.ts&quot;]
   module_src_features_execution_resolveApiOperationBindings_ts[&quot;src/features/execution/resolveApiOperationBindings.ts&quot;]
   module_src_types_api_ts[&quot;src/types/api.ts&quot;]
+  module_src_types_database_ts[&quot;src/types/database.ts&quot;]
   module_src_types_worker_ts[&quot;src/types/worker.ts&quot;]
   export_ApiApprovedHandler[&quot;ApiApprovedHandler&quot;]
   module_src_types_api_ts --&gt; export_ApiApprovedHandler
@@ -1741,6 +2147,15 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   export_ApiAuthorizationRequest -.-&gt; export_ApiRequest
   export_ApiCompositionContext[&quot;ApiCompositionContext&quot;]
   module_src_types_api_ts --&gt; export_ApiCompositionContext
+  export_ApiDatabaseAdapterRequest[&quot;ApiDatabaseAdapterRequest&quot;]
+  module_src_types_api_ts --&gt; export_ApiDatabaseAdapterRequest
+  export_ApiDatabaseAdapterRequest -.-&gt; export_ApiCompositionContext
+  export_ApiDatabaseAdapterRequest -.-&gt; export_ApiOperationBinding
+  export_ApiDatabaseAdapterResolver[&quot;ApiDatabaseAdapterResolver&quot;]
+  module_src_types_api_ts --&gt; export_ApiDatabaseAdapterResolver
+  export_ApiDatabaseComposition[&quot;ApiDatabaseComposition&quot;]
+  module_src_types_api_ts --&gt; export_ApiDatabaseComposition
+  export_ApiDatabaseComposition -.-&gt; export_ApiDatabaseAdapterResolver
   export_ApiHandler[&quot;ApiHandler&quot;]
   module_src_types_api_ts --&gt; export_ApiHandler
   export_ApiHandlerApproval[&quot;ApiHandlerApproval&quot;]
@@ -1786,6 +2201,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_types_api_ts --&gt; export_ComposeAuthorizedApiRuntimeOptions
   export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiAuthorizationPolicy
   export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiCompositionContext
+  export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiDatabaseComposition
   export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiHandlerResolver
   export_createApiRuntime[&quot;createApiRuntime&quot;]
   module_src_features_execution_createApiRuntime_ts --&gt; export_createApiRuntime
@@ -1852,6 +2268,18 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_api_test_ts[&quot;src/api.test.ts&quot;]
   module_src_api_ts[&quot;src/api.ts&quot;]
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_constants_database_ts[&quot;src/constants/database.ts&quot;]
+  module_src_features_database_coerceDatabaseFieldValue_ts[&quot;src/features/database/coerceDatabaseFieldValue.ts&quot;]
+  module_src_features_database_collectDatabaseInputResults_ts[&quot;src/features/database/collectDatabaseInputResults.ts&quot;]
+  module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
+  module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
+  module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
+  module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
+  module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
+  module_src_features_database_resolveDatabaseOperationPlan_ts[&quot;src/features/database/resolveDatabaseOperationPlan.ts&quot;]
+  module_src_features_database_validateDatabaseValues_ts[&quot;src/features/database/validateDatabaseValues.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.test.ts&quot;]
   module_src_features_execution_composeAuthorizedApiRuntime_ts[&quot;src/features/execution/composeAuthorizedApiRuntime.ts&quot;]
   module_src_features_execution_createApiRuntime_test_ts[&quot;src/features/execution/createApiRuntime.test.ts&quot;]
@@ -1867,6 +2295,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_execution_readWorkerBrokerRequestAsync_ts[&quot;src/features/execution/readWorkerBrokerRequestAsync.ts&quot;]
   module_src_features_execution_resolveApiOperationBindings_ts[&quot;src/features/execution/resolveApiOperationBindings.ts&quot;]
   module_src_types_api_ts[&quot;src/types/api.ts&quot;]
+  module_src_types_database_ts[&quot;src/types/database.ts&quot;]
   module_src_types_worker_ts[&quot;src/types/worker.ts&quot;]
   export_ApiApprovedHandler[&quot;ApiApprovedHandler&quot;]
   module_src_types_api_ts --&gt; export_ApiApprovedHandler
@@ -1881,6 +2310,15 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   export_ApiAuthorizationRequest -.-&gt; export_ApiRequest
   export_ApiCompositionContext[&quot;ApiCompositionContext&quot;]
   module_src_types_api_ts --&gt; export_ApiCompositionContext
+  export_ApiDatabaseAdapterRequest[&quot;ApiDatabaseAdapterRequest&quot;]
+  module_src_types_api_ts --&gt; export_ApiDatabaseAdapterRequest
+  export_ApiDatabaseAdapterRequest -.-&gt; export_ApiCompositionContext
+  export_ApiDatabaseAdapterRequest -.-&gt; export_ApiOperationBinding
+  export_ApiDatabaseAdapterResolver[&quot;ApiDatabaseAdapterResolver&quot;]
+  module_src_types_api_ts --&gt; export_ApiDatabaseAdapterResolver
+  export_ApiDatabaseComposition[&quot;ApiDatabaseComposition&quot;]
+  module_src_types_api_ts --&gt; export_ApiDatabaseComposition
+  export_ApiDatabaseComposition -.-&gt; export_ApiDatabaseAdapterResolver
   export_ApiHandler[&quot;ApiHandler&quot;]
   module_src_types_api_ts --&gt; export_ApiHandler
   export_ApiHandlerApproval[&quot;ApiHandlerApproval&quot;]
@@ -1926,6 +2364,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_types_api_ts --&gt; export_ComposeAuthorizedApiRuntimeOptions
   export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiAuthorizationPolicy
   export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiCompositionContext
+  export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiDatabaseComposition
   export_ComposeAuthorizedApiRuntimeOptions -.-&gt; export_ApiHandlerResolver
   export_createApiRuntime[&quot;createApiRuntime&quot;]
   module_src_features_execution_createApiRuntime_ts --&gt; export_createApiRuntime
@@ -2094,22 +2533,401 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </article>
     </section>
         </section>
-        <section id="view-src-features-execution-composeauthorizedapiruntime-test-ts" class="view" data-view="src/features/execution/composeAuthorizedApiRuntime.test.ts" hidden>
+        <section id="view-src-features-database-coercedatabasefieldvalue-ts" class="view" data-view="src/features/database/coerceDatabaseFieldValue.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/coerceDatabaseFieldValue.ts</h2>
+      <article class="item" data-search="coerceDatabaseFieldValue src/features/database/coerceDatabaseFieldValue.ts Convert one transport string into the value type declared by its collection field.">
+    <h3>coerceDatabaseFieldValue</h3>
+    <p class="muted"><code>src/features/database/coerceDatabaseFieldValue.ts:7:1</code></p>
+    <p>Convert one transport string into the value type declared by its collection field.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-collectdatabaseinputresults-ts" class="view" data-view="src/features/database/collectDatabaseInputResults.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/collectDatabaseInputResults.ts</h2>
+      <article class="item" data-search="collectDatabaseInputResults src/features/database/collectDatabaseInputResults.ts Merge independent input results into one list result that reports the first failure.">
+    <h3>collectDatabaseInputResults</h3>
+    <p class="muted"><code>src/features/database/collectDatabaseInputResults.ts:4:1</code></p>
+    <p>Merge independent input results into one list result that reports the first failure.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-createdatabaseoperationhandler-ts" class="view" data-view="src/features/database/createDatabaseOperationHandler.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/createDatabaseOperationHandler.ts</h2>
+      <article class="item" data-search="createDatabaseOperationHandler src/features/database/createDatabaseOperationHandler.ts Create the generic handler that executes one declared database operation through `DbAdapter`.&#10;&#10;The adapter method is chosen from the declared intent and the allowed operations. Responses&#10;reflect the adapter result only: failures are never reported as success, and affected-row&#10;semantics are claimed only when the adapter declares the optional `returning` capability.">
+    <h3>createDatabaseOperationHandler</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:23:1</code></p>
+    <p>Create the generic handler that executes one declared database operation through `DbAdapter`.
+
+The adapter method is chosen from the declared intent and the allowed operations. Responses
+reflect the adapter result only: failures are never reported as success, and affected-row
+semantics are claimed only when the adapter declares the optional `returning` capability.</p>
+    
+  </article><article class="item" data-search="selectOperation src/features/database/createDatabaseOperationHandler.ts Choose the adapter operation for a request from its intent and allowed operations.">
+    <h3>selectOperation</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:37:1</code></p>
+    <p>Choose the adapter operation for a request from its intent and allowed operations.</p>
+    
+  </article><article class="item" data-search="executeAsync src/features/database/createDatabaseOperationHandler.ts Validate the request for one operation and run it against the adapter.">
+    <h3>executeAsync</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:58:1</code></p>
+    <p>Validate the request for one operation and run it against the adapter.</p>
+    
+  </article><article class="item" data-search="selectAsync src/features/database/createDatabaseOperationHandler.ts Run a filtered, sorted and paged select with the declared columns only.">
+    <h3>selectAsync</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:79:1</code></p>
+    <p>Run a filtered, sorted and paged select with the declared columns only.</p>
+    
+  </article><article class="item" data-search="executeByIdAsync src/features/database/createDatabaseOperationHandler.ts Run findById, update or delete for the record addressed by the route id.">
+    <h3>executeByIdAsync</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:98:1</code></p>
+    <p>Run findById, update or delete for the record addressed by the route id.</p>
+    
+  </article><article class="item" data-search="rejected src/features/database/createDatabaseOperationHandler.ts Create the caller-safe response for rejected input.">
+    <h3>rejected</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:137:1</code></p>
+    <p>Create the caller-safe response for rejected input.</p>
+    
+  </article><article class="item" data-search="resolveId src/features/database/createDatabaseOperationHandler.ts Resolve the record identifier from the route parameter using the declared id field type.">
+    <h3>resolveId</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:142:1</code></p>
+    <p>Resolve the record identifier from the route parameter using the declared id field type.</p>
+    
+  </article><article class="item" data-search="rowsResponse src/features/database/createDatabaseOperationHandler.ts Report a list result; insert may legitimately return no rows when `returning` is unsupported.">
+    <h3>rowsResponse</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:157:1</code></p>
+    <p>Report a list result; insert may legitimately return no rows when `returning` is unsupported.</p>
+    
+  </article><article class="item" data-search="affectedResponse src/features/database/createDatabaseOperationHandler.ts Report an id-targeted update or delete without claiming rows the adapter did not report.">
+    <h3>affectedResponse</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:169:1</code></p>
+    <p>Report an id-targeted update or delete without claiming rows the adapter did not report.</p>
+    
+  </article><article class="item" data-search="project src/features/database/createDatabaseOperationHandler.ts Restrict a returned row to the declared collection fields.">
+    <h3>project</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:185:1</code></p>
+    <p>Restrict a returned row to the declared collection fields.</p>
+    
+  </article><article class="item" data-search="failureResponse src/features/database/createDatabaseOperationHandler.ts Hide adapter error details from callers while preserving an honest failure status.">
+    <h3>failureResponse</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:191:1</code></p>
+    <p>Hide adapter error details from callers while preserving an honest failure status.</p>
+    
+  </article><article class="item" data-search="errorResponse src/features/database/createDatabaseOperationHandler.ts Create one deterministic error response.">
+    <h3>errorResponse</h3>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:196:1</code></p>
+    <p>Create one deterministic error response.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-declaredrequestschema-test-ts" class="view" data-view="src/features/database/declaredRequestSchema.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/declaredRequestSchema.test.ts</h2>
+      <article class="item" data-search="definition src/features/database/declaredRequestSchema.test.ts Build one definition whose create and update operations declare request schemas.">
+    <h3>definition</h3>
+    <p class="muted"><code>src/features/database/declaredRequestSchema.test.ts:39:1</code></p>
+    <p>Build one definition whose create and update operations declare request schemas.</p>
+    
+  </article><article class="item" data-search="target src/features/database/declaredRequestSchema.test.ts ">
+    <h3>target</h3>
+    <p class="muted"><code>src/features/database/declaredRequestSchema.test.ts:40:9</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="compose src/features/database/declaredRequestSchema.test.ts Compose the runtime with a recording adapter.">
+    <h3>compose</h3>
+    <p class="muted"><code>src/features/database/declaredRequestSchema.test.ts:79:1</code></p>
+    <p>Compose the runtime with a recording adapter.</p>
+    
+  </article><article class="item" data-search="request src/features/database/declaredRequestSchema.test.ts Create one normalized API request.">
+    <h3>request</h3>
+    <p class="muted"><code>src/features/database/declaredRequestSchema.test.ts:103:1</code></p>
+    <p>Create one normalized API request.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-executedatabaseoperations-test-ts" class="view" data-view="src/features/database/executeDatabaseOperations.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/executeDatabaseOperations.test.ts</h2>
+      <article class="item" data-search="operation src/features/database/executeDatabaseOperations.test.ts Build one declared database operation targeting the notes collection.">
+    <h3>operation</h3>
+    <p class="muted"><code>src/features/database/executeDatabaseOperations.test.ts:33:1</code></p>
+    <p>Build one declared database operation targeting the notes collection.</p>
+    
+  </article><article class="item" data-search="createAdapter src/features/database/executeDatabaseOperations.test.ts Create a recording adapter whose results are programmed by the test.">
+    <h3>createAdapter</h3>
+    <p class="muted"><code>src/features/database/executeDatabaseOperations.test.ts:78:1</code></p>
+    <p>Create a recording adapter whose results are programmed by the test.</p>
+    
+  </article><article class="item" data-search="respond src/features/database/executeDatabaseOperations.test.ts ">
+    <h3>respond</h3>
+    <p class="muted"><code>src/features/database/executeDatabaseOperations.test.ts:82:9</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="compose src/features/database/executeDatabaseOperations.test.ts Compose the runtime around one adapter, allowing the authorization decision to be varied.">
+    <h3>compose</h3>
+    <p class="muted"><code>src/features/database/executeDatabaseOperations.test.ts:98:1</code></p>
+    <p>Compose the runtime around one adapter, allowing the authorization decision to be varied.</p>
+    
+  </article><article class="item" data-search="request src/features/database/executeDatabaseOperations.test.ts Create one normalized API request.">
+    <h3>request</h3>
+    <p class="muted"><code>src/features/database/executeDatabaseOperations.test.ts:113:1</code></p>
+    <p>Create one normalized API request.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-matchesdataschema-ts" class="view" data-view="src/features/database/matchesDataSchema.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/matchesDataSchema.ts</h2>
+      <article class="item" data-search="matchesDataSchema src/features/database/matchesDataSchema.ts Check one JSON value against a declared `DataSchema`.&#10;&#10;Supports types, nullability, enum and const, object properties, required and&#10;additionalProperties, array items, composition and named schema references. Unresolvable&#10;references fail closed. Annotation-only keywords such as `format` are not enforced.">
+    <h3>matchesDataSchema</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:12:1</code></p>
+    <p>Check one JSON value against a declared `DataSchema`.
+
+Supports types, nullability, enum and const, object properties, required and
+additionalProperties, array items, composition and named schema references. Unresolvable
+references fail closed. Annotation-only keywords such as `format` are not enforced.</p>
+    
+  </article><article class="item" data-search="matchesAtDepth src/features/database/matchesDataSchema.ts Evaluate one schema node while bounding reference and composition recursion.">
+    <h3>matchesAtDepth</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:21:1</code></p>
+    <p>Evaluate one schema node while bounding reference and composition recursion.</p>
+    
+  </article><article class="item" data-search="next src/features/database/matchesDataSchema.ts ">
+    <h3>next</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:28:9</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="matchesLiterals src/features/database/matchesDataSchema.ts Check the declared const and enum values.">
+    <h3>matchesLiterals</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:47:1</code></p>
+    <p>Check the declared const and enum values.</p>
+    
+  </article><article class="item" data-search="matchesComposition src/features/database/matchesDataSchema.ts Check allOf, anyOf and oneOf compositions.">
+    <h3>matchesComposition</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:55:1</code></p>
+    <p>Check allOf, anyOf and oneOf compositions.</p>
+    
+  </article><article class="item" data-search="matchesArray src/features/database/matchesDataSchema.ts Check the declared item schema of an array value.">
+    <h3>matchesArray</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:68:1</code></p>
+    <p>Check the declared item schema of an array value.</p>
+    
+  </article><article class="item" data-search="matchesType src/features/database/matchesDataSchema.ts Check the declared primitive type or type list.">
+    <h3>matchesType</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:78:1</code></p>
+    <p>Check the declared primitive type or type list.</p>
+    
+  </article><article class="item" data-search="matchesObject src/features/database/matchesDataSchema.ts Check declared properties, required names and additional properties of an object value.">
+    <h3>matchesObject</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:102:1</code></p>
+    <p>Check declared properties, required names and additional properties of an object value.</p>
+    
+  </article><article class="item" data-search="isDeepEqual src/features/database/matchesDataSchema.ts Compare two JSON values structurally.">
+    <h3>isDeepEqual</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:125:1</code></p>
+    <p>Compare two JSON values structurally.</p>
+    
+  </article><article class="item" data-search="isRecord src/features/database/matchesDataSchema.ts Accept only non-array JSON objects.">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/features/database/matchesDataSchema.ts:148:1</code></p>
+    <p>Accept only non-array JSON objects.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-parsedatabaseselectquery-ts" class="view" data-view="src/features/database/parseDatabaseSelectQuery.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/parseDatabaseSelectQuery.ts</h2>
+      <article class="item" data-search="parseDatabaseSelectQuery src/features/database/parseDatabaseSelectQuery.ts Translate request query parameters into the existing `DbFilter`, `DbSort` and `DbPage` contracts.&#10;&#10;Filters use `filter[field]=value` (equality) or `filter[field][operator]=value`, sorting uses&#10;`sort=field,-other`, and paging uses the limit/offset parameter names declared by the operation.&#10;Only declared fields and declared parameters are accepted.">
+    <h3>parseDatabaseSelectQuery</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:44:1</code></p>
+    <p>Translate request query parameters into the existing `DbFilter`, `DbSort` and `DbPage` contracts.
+
+Filters use `filter[field]=value` (equality) or `filter[field][operator]=value`, sorting uses
+`sort=field,-other`, and paging uses the limit/offset parameter names declared by the operation.
+Only declared fields and declared parameters are accepted.</p>
+    
+  </article><article class="item" data-search="parseFilter src/features/database/parseDatabaseSelectQuery.ts Parse one `filter[field][operator]` entry against its declared field.">
+    <h3>parseFilter</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:77:1</code></p>
+    <p>Parse one `filter[field][operator]` entry against its declared field.</p>
+    
+  </article><article class="item" data-search="describeUnsupportedFilter src/features/database/parseDatabaseSelectQuery.ts Explain why an operator cannot be applied to a declared field, if it cannot.">
+    <h3>describeUnsupportedFilter</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:110:1</code></p>
+    <p>Explain why an operator cannot be applied to a declared field, if it cannot.</p>
+    
+  </article><article class="item" data-search="parseSort src/features/database/parseDatabaseSelectQuery.ts Parse the comma separated sort list; a leading minus selects descending order.">
+    <h3>parseSort</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:125:1</code></p>
+    <p>Parse the comma separated sort list; a leading minus selects descending order.</p>
+    
+  </article><article class="item" data-search="parsePage src/features/database/parseDatabaseSelectQuery.ts Parse limit and offset using the parameter names declared by the operation.">
+    <h3>parsePage</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:146:1</code></p>
+    <p>Parse limit and offset using the parameter names declared by the operation.</p>
+    
+  </article><article class="item" data-search="parseCount src/features/database/parseDatabaseSelectQuery.ts Parse one optional integer query parameter with a lower bound.">
+    <h3>parseCount</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:169:1</code></p>
+    <p>Parse one optional integer query parameter with a lower bound.</p>
+    
+  </article><article class="item" data-search="isOperator src/features/database/parseDatabaseSelectQuery.ts Narrow a string to a supported filter operator.">
+    <h3>isOperator</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:182:1</code></p>
+    <p>Narrow a string to a supported filter operator.</p>
+    
+  </article><article class="item" data-search="isTextOperator src/features/database/parseDatabaseSelectQuery.ts Identify operators that only make sense for text.">
+    <h3>isTextOperator</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:187:1</code></p>
+    <p>Identify operators that only make sense for text.</p>
+    
+  </article><article class="item" data-search="isOrderOperator src/features/database/parseDatabaseSelectQuery.ts Identify operators that compare ordering.">
+    <h3>isOrderOperator</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:192:1</code></p>
+    <p>Identify operators that compare ordering.</p>
+    
+  </article><article class="item" data-search="toSingle src/features/database/parseDatabaseSelectQuery.ts Read a parameter that must carry exactly one value.">
+    <h3>toSingle</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:197:1</code></p>
+    <p>Read a parameter that must carry exactly one value.</p>
+    
+  </article><article class="item" data-search="toList src/features/database/parseDatabaseSelectQuery.ts Read a parameter carrying a comma separated list or repeated values.">
+    <h3>toList</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:202:1</code></p>
+    <p>Read a parameter carrying a comma separated list or repeated values.</p>
+    
+  </article><article class="item" data-search="invalid src/features/database/parseDatabaseSelectQuery.ts Create one deterministic query validation failure.">
+    <h3>invalid</h3>
+    <p class="muted"><code>src/features/database/parseDatabaseSelectQuery.ts:209:1</code></p>
+    <p>Create one deterministic query validation failure.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-resolvedatabaseapihandler-test-ts" class="view" data-view="src/features/database/resolveDatabaseApiHandler.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/resolveDatabaseApiHandler.test.ts</h2>
+      <article class="item" data-search="optionsWith src/features/database/resolveDatabaseApiHandler.test.ts Build options whose single list operation can be patched with a deliberately wrong declaration.">
+    <h3>optionsWith</h3>
+    <p class="muted"><code>src/features/database/resolveDatabaseApiHandler.test.ts:30:1</code></p>
+    <p>Build options whose single list operation can be patched with a deliberately wrong declaration.</p>
+    
+  </article><article class="item" data-search="target src/features/database/resolveDatabaseApiHandler.test.ts Declare a different trusted database target for the list operation.">
+    <h3>target</h3>
+    <p class="muted"><code>src/features/database/resolveDatabaseApiHandler.test.ts:68:1</code></p>
+    <p>Declare a different trusted database target for the list operation.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-resolvedatabaseapihandler-ts" class="view" data-view="src/features/database/resolveDatabaseApiHandler.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/resolveDatabaseApiHandler.ts</h2>
+      <article class="item" data-search="resolveDatabaseApiHandler src/features/database/resolveDatabaseApiHandler.ts Resolve the generic handler of one declared database operation from trusted server configuration.&#10;&#10;The data source comes from the host-provided registry and the adapter from the host-provided&#10;resolver, scoped to the composition&#39;s app and project. Unresolvable declarations throw so a&#10;partially configured API is never exposed.">
+    <h3>resolveDatabaseApiHandler</h3>
+    <p class="muted"><code>src/features/database/resolveDatabaseApiHandler.ts:17:1</code></p>
+    <p>Resolve the generic handler of one declared database operation from trusted server configuration.
+
+The data source comes from the host-provided registry and the adapter from the host-provided
+resolver, scoped to the composition&#39;s app and project. Unresolvable declarations throw so a
+partially configured API is never exposed.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-resolvedatabaseoperationplan-ts" class="view" data-view="src/features/database/resolveDatabaseOperationPlan.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/resolveDatabaseOperationPlan.ts</h2>
+      <article class="item" data-search="resolveDatabaseOperationPlan src/features/database/resolveDatabaseOperationPlan.ts Resolve the trusted execution plan of one declared database operation.&#10;&#10;Everything is derived from the server-side declaration: the data source, the collection and its&#10;fields, the effective schema and the allowed adapter operations. Inconsistent declarations throw&#10;before the API runtime is exposed.">
+    <h3>resolveDatabaseOperationPlan</h3>
+    <p class="muted"><code>src/features/database/resolveDatabaseOperationPlan.ts:21:1</code></p>
+    <p>Resolve the trusted execution plan of one declared database operation.
+
+Everything is derived from the server-side declaration: the data source, the collection and its
+fields, the effective schema and the allowed adapter operations. Inconsistent declarations throw
+before the API runtime is exposed.</p>
+    
+  </article><article class="item" data-search="resolveCollection src/features/database/resolveDatabaseOperationPlan.ts Resolve the declared collection and reject conflicting or empty declarations.">
+    <h3>resolveCollection</h3>
+    <p class="muted"><code>src/features/database/resolveDatabaseOperationPlan.ts:62:1</code></p>
+    <p>Resolve the declared collection and reject conflicting or empty declarations.</p>
+    
+  </article><article class="item" data-search="resolvePaging src/features/database/resolveDatabaseOperationPlan.ts Resolve the limit/offset parameter names of a paged select operation.">
+    <h3>resolvePaging</h3>
+    <p class="muted"><code>src/features/database/resolveDatabaseOperationPlan.ts:88:1</code></p>
+    <p>Resolve the limit/offset parameter names of a paged select operation.</p>
+    
+  </article><article class="item" data-search="resolveRequestSchema src/features/database/resolveDatabaseOperationPlan.ts Resolve the explicitly declared request schema; an unknown schema reference is a configuration error.">
+    <h3>resolveRequestSchema</h3>
+    <p class="muted"><code>src/features/database/resolveDatabaseOperationPlan.ts:105:1</code></p>
+    <p>Resolve the explicitly declared request schema; an unknown schema reference is a configuration error.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-validatedatabasevalues-ts" class="view" data-view="src/features/database/validateDatabaseValues.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/validateDatabaseValues.ts</h2>
+      <article class="item" data-search="validateDatabaseValues src/features/database/validateDatabaseValues.ts Validate an untrusted request body against the declared collection fields.&#10;&#10;Insert accepts one record or a non-empty record list. Update accepts one partial record and never&#10;permits changing the primary key. Undeclared fields are always rejected. An explicitly declared&#10;request schema must hold in addition to the collection field declarations.">
+    <h3>validateDatabaseValues</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:16:1</code></p>
+    <p>Validate an untrusted request body against the declared collection fields.
+
+Insert accepts one record or a non-empty record list. Update accepts one partial record and never
+permits changing the primary key. Undeclared fields are always rejected. An explicitly declared
+request schema must hold in addition to the collection field declarations.</p>
+    
+  </article><article class="item" data-search="validateDatabaseValues src/features/database/validateDatabaseValues.ts ">
+    <h3>validateDatabaseValues</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:21:1</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="validateDatabaseValues src/features/database/validateDatabaseValues.ts ">
+    <h3>validateDatabaseValues</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:26:1</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="validateRecord src/features/database/validateDatabaseValues.ts Validate one record object field by field.">
+    <h3>validateRecord</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:48:1</code></p>
+    <p>Validate one record object field by field.</p>
+    
+  </article><article class="item" data-search="validateEntry src/features/database/validateDatabaseValues.ts Validate one name/value pair and return it unchanged when it satisfies its declaration.">
+    <h3>validateEntry</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:78:1</code></p>
+    <p>Validate one name/value pair and return it unchanged when it satisfies its declaration.</p>
+    
+  </article><article class="item" data-search="matchesFieldType src/features/database/validateDatabaseValues.ts Check one JSON value against the declared field type.">
+    <h3>matchesFieldType</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:100:1</code></p>
+    <p>Check one JSON value against the declared field type.</p>
+    
+  </article><article class="item" data-search="isPlainObject src/features/database/validateDatabaseValues.ts Accept only non-array JSON objects.">
+    <h3>isPlainObject</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:118:1</code></p>
+    <p>Accept only non-array JSON objects.</p>
+    
+  </article><article class="item" data-search="invalid src/features/database/validateDatabaseValues.ts Create one deterministic validation failure.">
+    <h3>invalid</h3>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:123:1</code></p>
+    <p>Create one deterministic validation failure.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-execution-composeauthorizedapiruntime-test-ts" class="view" data-view="src/features/execution/composeAuthorizedApiRuntime.test.ts" hidden>
     <section class="panel">
       <h2>src/features/execution/composeAuthorizedApiRuntime.test.ts</h2>
       <article class="item" data-search="composeWith src/features/execution/composeAuthorizedApiRuntime.test.ts Compose the catalog-backed definition with one deliberately invalid read-operation approval.">
     <h3>composeWith</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:79:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:81:1</code></p>
     <p>Compose the catalog-backed definition with one deliberately invalid read-operation approval.</p>
     
   </article><article class="item" data-search="expectPublishedOperationAsync src/features/execution/composeAuthorizedApiRuntime.test.ts Assert that one real owner descriptor executes only its matching HTTP intent.">
     <h3>expectPublishedOperationAsync</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:105:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:107:1</code></p>
     <p>Assert that one real owner descriptor executes only its matching HTTP intent.</p>
     
   </article><article class="item" data-search="approvedHandler src/features/execution/composeAuthorizedApiRuntime.test.ts Build the host-approved executable owner handler for the declared capability.">
     <h3>approvedHandler</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:126:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.test.ts:128:1</code></p>
     <p>Build the host-approved executable owner handler for the declared capability.</p>
     
   </article>
@@ -2117,49 +2935,57 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   </section><section id="view-src-features-execution-composeauthorizedapiruntime-ts" class="view" data-view="src/features/execution/composeAuthorizedApiRuntime.ts" hidden>
     <section class="panel">
       <h2>src/features/execution/composeAuthorizedApiRuntime.ts</h2>
-      <article class="item" data-search="composeAuthorizedApiRuntime src/features/execution/composeAuthorizedApiRuntime.ts Compose declared API operations with host-approved handlers and deny-by-default authorization.">
+      <article class="item" data-search="composeAuthorizedApiRuntime src/features/execution/composeAuthorizedApiRuntime.ts Compose declared API operations with host-approved handlers and deny-by-default authorization.&#10;&#10;Operations that declare a database target are executed generically through the host-resolved&#10;`DbAdapter` for their trusted data source; they use the same authorization policy and scope.">
     <h3>composeAuthorizedApiRuntime</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:16:1</code></p>
-    <p>Compose declared API operations with host-approved handlers and deny-by-default authorization.</p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:21:1</code></p>
+    <p>Compose declared API operations with host-approved handlers and deny-by-default authorization.
+
+Operations that declare a database target are executed generically through the host-resolved
+`DbAdapter` for their trusted data source; they use the same authorization policy and scope.</p>
     
   </article><article class="item" data-search="resolveAuthorizedHandlers src/features/execution/composeAuthorizedApiRuntime.ts Resolve every declared operation before exposing the API runtime.">
     <h3>resolveAuthorizedHandlers</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:26:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:31:1</code></p>
     <p>Resolve every declared operation before exposing the API runtime.</p>
     
   </article><article class="item" data-search="resolveHandlerDeclarations src/features/execution/composeAuthorizedApiRuntime.ts Resolve one exact declared capability target for every executable API operation.">
     <h3>resolveHandlerDeclarations</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:51:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:71:1</code></p>
     <p>Resolve one exact declared capability target for every executable API operation.</p>
     
   </article><article class="item" data-search="assertApprovedHandler src/features/execution/composeAuthorizedApiRuntime.ts Reject a handler unless the host-approved owner capability exactly matches the declaration.">
     <h3>assertApprovedHandler</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:94:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:127:1</code></p>
     <p>Reject a handler unless the host-approved owner capability exactly matches the declaration.</p>
     
   </article><article class="item" data-search="accessForIntent src/features/execution/composeAuthorizedApiRuntime.ts Resolve the one capability access verb that may execute a declared API intent.">
     <h3>accessForIntent</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:131:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:164:1</code></p>
     <p>Resolve the one capability access verb that may execute a declared API intent.</p>
+    
+  </article><article class="item" data-search="isDatabaseBinding src/features/execution/composeAuthorizedApiRuntime.ts Identify operations that the generic database executor, not an owner handler, serves.">
+    <h3>isDatabaseBinding</h3>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:180:1</code></p>
+    <p>Identify operations that the generic database executor, not an owner handler, serves.</p>
     
   </article><article class="item" data-search="createAuthorizedHandler src/features/execution/composeAuthorizedApiRuntime.ts Deny a request unless the host authorization policy explicitly approves it.">
     <h3>createAuthorizedHandler</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:147:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:185:1</code></p>
     <p>Deny a request unless the host authorization policy explicitly approves it.</p>
     
   </article><article class="item" data-search="isAuthorizedAsync src/features/execution/composeAuthorizedApiRuntime.ts Treat a failing authorization policy exactly like an explicit denial.">
     <h3>isAuthorizedAsync</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:165:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:204:1</code></p>
     <p>Treat a failing authorization policy exactly like an explicit denial.</p>
     
   </article><article class="item" data-search="assertCompositionContext src/features/execution/composeAuthorizedApiRuntime.ts Reject incomplete composition scope before any HTTP route can be registered.">
     <h3>assertCompositionContext</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:182:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:221:1</code></p>
     <p>Reject incomplete composition scope before any HTTP route can be registered.</p>
     
   </article><article class="item" data-search="forbiddenResponse src/features/execution/composeAuthorizedApiRuntime.ts Return a normalized authorization failure without invoking the selected handler.">
     <h3>forbiddenResponse</h3>
-    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:189:1</code></p>
+    <p class="muted"><code>src/features/execution/composeAuthorizedApiRuntime.ts:228:1</code></p>
     <p>Return a normalized authorization failure without invoking the selected handler.</p>
     
   </article>
@@ -2169,27 +2995,27 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createApiRuntime.test.ts</h2>
       <article class="item" data-search="handler src/features/execution/createApiRuntime.test.ts ">
     <h3>handler</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:124:9</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:126:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="handler src/features/execution/createApiRuntime.test.ts ">
     <h3>handler</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:144:9</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:146:9</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="request src/features/execution/createApiRuntime.test.ts Build a normalized request for the fixture operation.">
     <h3>request</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:245:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:247:1</code></p>
     <p>Build a normalized request for the fixture operation.</p>
     
   </article><article class="item" data-search="approvedHandler src/features/execution/createApiRuntime.test.ts Build a host-approved executable handler owned by the declared capability provider.">
     <h3>approvedHandler</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:256:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:258:1</code></p>
     <p>Build a host-approved executable handler owned by the declared capability provider.</p>
     
   </article><article class="item" data-search="capabilityById src/features/execution/createApiRuntime.test.ts Resolve a published owner descriptor by its stable capability identity.">
     <h3>capabilityById</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:276:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.test.ts:278:1</code></p>
     <p>Resolve a published owner descriptor by its stable capability identity.</p>
     
   </article>
@@ -2199,22 +3025,22 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createApiRuntime.ts</h2>
       <article class="item" data-search="createApiRuntime src/features/execution/createApiRuntime.ts Create the canonical executable API runtime for one portable internal REST definition.">
     <h3>createApiRuntime</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.ts:13:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.ts:14:1</code></p>
     <p>Create the canonical executable API runtime for one portable internal REST definition.</p>
     
   </article><article class="item" data-search="dispatchApiRequestAsync src/features/execution/createApiRuntime.ts Dispatch one normalized request to its registered operation handler.">
     <h3>dispatchApiRequestAsync</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.ts:30:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.ts:31:1</code></p>
     <p>Dispatch one normalized request to its registered operation handler.</p>
     
   </article><article class="item" data-search="normalizeResponse src/features/execution/createApiRuntime.ts Normalize handler responses to the stable runtime response contract.">
     <h3>normalizeResponse</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.ts:56:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.ts:57:1</code></p>
     <p>Normalize handler responses to the stable runtime response contract.</p>
     
   </article><article class="item" data-search="errorResponse src/features/execution/createApiRuntime.ts Create one deterministic runtime error response.">
     <h3>errorResponse</h3>
-    <p class="muted"><code>src/features/execution/createApiRuntime.ts:65:1</code></p>
+    <p class="muted"><code>src/features/execution/createApiRuntime.ts:66:1</code></p>
     <p>Create one deterministic runtime error response.</p>
     
   </article>
@@ -2234,32 +3060,32 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createTrustedExternalApiBroker.test.ts</h2>
       <article class="item" data-search="createOptions src/features/execution/createTrustedExternalApiBroker.test.ts Create the smallest secure broker port set and allow each test to override one boundary.">
     <h3>createOptions</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:268:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:269:1</code></p>
     <p>Create the smallest secure broker port set and allow each test to override one boundary.</p>
     
   </article><article class="item" data-search="operation src/features/execution/createTrustedExternalApiBroker.test.ts Return the exact server-owned operation identity expected by the request fixture.">
     <h3>operation</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:284:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:285:1</code></p>
     <p>Return the exact server-owned operation identity expected by the request fixture.</p>
     
   </article><article class="item" data-search="resolvedOperation src/features/execution/createTrustedExternalApiBroker.test.ts Bind the test operation to host-only state that the client cannot select.">
     <h3>resolvedOperation</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:299:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:300:1</code></p>
     <p>Bind the test operation to host-only state that the client cannot select.</p>
     
   </article><article class="item" data-search="errorResponse src/features/execution/createTrustedExternalApiBroker.test.ts Create a deterministic caller-safe broker error assertion.">
     <h3>errorResponse</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:304:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:305:1</code></p>
     <p>Create a deterministic caller-safe broker error assertion.</p>
     
   </article><article class="item" data-search="requestWithUpstreamUrl src/features/execution/createTrustedExternalApiBroker.test.ts Return a runtime-shaped hostile request that cannot be represented by the public contract.">
     <h3>requestWithUpstreamUrl</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:313:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:314:1</code></p>
     <p>Return a runtime-shaped hostile request that cannot be represented by the public contract.</p>
     
   </article><article class="item" data-search="requestWithExecutionContext src/features/execution/createTrustedExternalApiBroker.test.ts Shape a hostile request whose apparent context must never reach host execution ports.">
     <h3>requestWithExecutionContext</h3>
-    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:320:1</code></p>
+    <p class="muted"><code>src/features/execution/createTrustedExternalApiBroker.test.ts:321:1</code></p>
     <p>Shape a hostile request whose apparent context must never reach host execution ports.</p>
     
   </article>
@@ -2352,17 +3178,17 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/createWorkerTrustedApiHandler.ts</h2>
       <article class="item" data-search="createWorkerTrustedApiHandler src/features/execution/createWorkerTrustedApiHandler.ts Create a Fetch-standard trusted API handler with mandatory durable request admission.">
     <h3>createWorkerTrustedApiHandler</h3>
-    <p class="muted"><code>src/features/execution/createWorkerTrustedApiHandler.ts:7:1</code></p>
+    <p class="muted"><code>src/features/execution/createWorkerTrustedApiHandler.ts:8:1</code></p>
     <p>Create a Fetch-standard trusted API handler with mandatory durable request admission.</p>
     
   </article><article class="item" data-search="toResponse src/features/execution/createWorkerTrustedApiHandler.ts Translate the public broker result without exposing exception or provider details.">
     <h3>toResponse</h3>
-    <p class="muted"><code>src/features/execution/createWorkerTrustedApiHandler.ts:33:1</code></p>
+    <p class="muted"><code>src/features/execution/createWorkerTrustedApiHandler.ts:34:1</code></p>
     <p>Translate the public broker result without exposing exception or provider details.</p>
     
   </article><article class="item" data-search="errorResponse src/features/execution/createWorkerTrustedApiHandler.ts Produce a caller-safe Fetch error response.">
     <h3>errorResponse</h3>
-    <p class="muted"><code>src/features/execution/createWorkerTrustedApiHandler.ts:52:1</code></p>
+    <p class="muted"><code>src/features/execution/createWorkerTrustedApiHandler.ts:53:1</code></p>
     <p>Produce a caller-safe Fetch error response.</p>
     
   </article>
@@ -2372,27 +3198,27 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/execution/projectApiCapabilities.test.ts</h2>
       <article class="item" data-search="testProjection src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testProjection</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:72:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:73:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testBodyOnlySchemaRef src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testBodyOnlySchemaRef</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:109:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:110:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testParameterOnlyInput src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testParameterOnlyInput</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:130:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:131:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testInvalidProjectedId src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testInvalidProjectedId</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:161:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:162:1</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="testDuplicateProjectedId src/features/execution/projectApiCapabilities.test.ts ">
     <h3>testDuplicateProjectedId</h3>
-    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:172:1</code></p>
+    <p class="muted"><code>src/features/execution/projectApiCapabilities.test.ts:173:1</code></p>
     <p class="empty">No description available.</p>
     
   </article>

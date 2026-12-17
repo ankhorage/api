@@ -8,12 +8,65 @@ graph TD
   module_src_api_ts["src/api.ts"]
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   package__ankhorage_api -.-> module_src_capabilities_index_ts
+  module_src_constants_database_ts["src/constants/database.ts"]
+  package__ankhorage_api -.-> module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts["src/features/database/coerceDatabaseFieldValue.ts"]
+  package__ankhorage_api -.-> module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --> module_src_constants_database_ts
+  module_src_features_database_coerceDatabaseFieldValue_ts --> module_src_types_database_ts
+  module_src_features_database_collectDatabaseInputResults_ts["src/features/database/collectDatabaseInputResults.ts"]
+  package__ankhorage_api -.-> module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_collectDatabaseInputResults_ts --> module_src_types_database_ts
+  module_src_features_database_createDatabaseOperationHandler_ts["src/features/database/createDatabaseOperationHandler.ts"]
+  package__ankhorage_api -.-> module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --> module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --> module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --> module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --> module_src_types_api_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --> module_src_types_database_ts
+  module_src_features_database_declaredRequestSchema_test_ts["src/features/database/declaredRequestSchema.test.ts"]
+  package__ankhorage_api -.-> module_src_features_database_declaredRequestSchema_test_ts
+  module_src_features_database_declaredRequestSchema_test_ts --> module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_declaredRequestSchema_test_ts --> module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_declaredRequestSchema_test_ts --> module_src_types_api_ts
+  module_src_features_database_executeDatabaseOperations_test_ts["src/features/database/executeDatabaseOperations.test.ts"]
+  package__ankhorage_api -.-> module_src_features_database_executeDatabaseOperations_test_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --> module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_executeDatabaseOperations_test_ts --> module_src_types_api_ts
+  module_src_features_database_matchesDataSchema_ts["src/features/database/matchesDataSchema.ts"]
+  package__ankhorage_api -.-> module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts["src/features/database/parseDatabaseSelectQuery.ts"]
+  package__ankhorage_api -.-> module_src_features_database_parseDatabaseSelectQuery_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --> module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --> module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --> module_src_types_api_ts
+  module_src_features_database_parseDatabaseSelectQuery_ts --> module_src_types_database_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts["src/features/database/resolveDatabaseApiHandler.test.ts"]
+  package__ankhorage_api -.-> module_src_features_database_resolveDatabaseApiHandler_test_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --> module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_database_resolveDatabaseApiHandler_test_ts --> module_src_types_api_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts["src/features/database/resolveDatabaseApiHandler.ts"]
+  package__ankhorage_api -.-> module_src_features_database_resolveDatabaseApiHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --> module_src_features_database_createDatabaseOperationHandler_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --> module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseApiHandler_ts --> module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts["src/features/database/resolveDatabaseOperationPlan.ts"]
+  package__ankhorage_api -.-> module_src_features_database_resolveDatabaseOperationPlan_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --> module_src_types_api_ts
+  module_src_features_database_resolveDatabaseOperationPlan_ts --> module_src_types_database_ts
+  module_src_features_database_validateDatabaseValues_ts["src/features/database/validateDatabaseValues.ts"]
+  package__ankhorage_api -.-> module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_validateDatabaseValues_ts --> module_src_constants_database_ts
+  module_src_features_database_validateDatabaseValues_ts --> module_src_features_database_collectDatabaseInputResults_ts
+  module_src_features_database_validateDatabaseValues_ts --> module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_validateDatabaseValues_ts --> module_src_types_database_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts["src/features/execution/composeAuthorizedApiRuntime.test.ts"]
   package__ankhorage_api -.-> module_src_features_execution_composeAuthorizedApiRuntime_test_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --> module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_test_ts --> module_src_types_api_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts["src/features/execution/composeAuthorizedApiRuntime.ts"]
   package__ankhorage_api -.-> module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_database_resolveDatabaseApiHandler_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_execution_resolveApiOperationBindings_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_types_api_ts
@@ -65,6 +118,8 @@ graph TD
   module_src_features_execution_resolveApiOperationBindings_ts --> module_src_types_api_ts
   module_src_types_api_ts["src/types/api.ts"]
   package__ankhorage_api -.-> module_src_types_api_ts
+  module_src_types_database_ts["src/types/database.ts"]
+  package__ankhorage_api -.-> module_src_types_database_ts
   module_src_types_worker_ts["src/types/worker.ts"]
   package__ankhorage_api -.-> module_src_types_worker_ts
   module_src_types_worker_ts --> module_src_types_api_ts

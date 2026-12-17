@@ -10,7 +10,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 65,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -57,7 +57,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 91,
+      "line": 94,
       "column": 1
     },
     "exportPaths": [
@@ -79,7 +79,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 85,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -127,7 +127,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 54,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -154,6 +154,114 @@
     "structuredRows": []
   },
   {
+    "name": "ApiDatabaseAdapterRequest",
+    "title": null,
+    "description": "Describe the trusted data source and scope for which a host must supply a `DbAdapter`.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 99,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [
+      "ApiCompositionContext",
+      "ApiOperationBinding"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "binding",
+        "kind": "property",
+        "type": "ApiOperationBinding",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "context",
+        "kind": "property",
+        "type": "ApiCompositionContext",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataSource",
+        "kind": "property",
+        "type": "DatabaseDataSourceConfig",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApiDatabaseAdapterResolver",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 105,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApiDatabaseComposition",
+    "title": null,
+    "description": "Trusted server-side configuration that executes declared database operations.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 110,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [
+      "ApiDatabaseAdapterResolver"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataSources",
+        "kind": "property",
+        "type": "DataSourceRegistry",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resolveAdapter",
+        "kind": "property",
+        "type": "ApiDatabaseAdapterResolver",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApiHandler",
     "title": null,
     "description": null,
@@ -164,7 +272,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 47,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -186,7 +294,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 72,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
@@ -253,7 +361,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 41,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -300,7 +408,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 52,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -322,7 +430,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 59,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -369,7 +477,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 81,
+      "line": 84,
       "column": 1
     },
     "exportPaths": [
@@ -391,7 +499,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 29,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -435,7 +543,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 11,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -500,7 +608,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 20,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -565,7 +673,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 35,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -609,7 +717,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 102,
+      "line": 124,
       "column": 1
     },
     "exportPaths": [
@@ -664,7 +772,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 109,
+      "line": 131,
       "column": 1
     },
     "exportPaths": [
@@ -719,7 +827,7 @@
   {
     "name": "composeAuthorizedApiRuntime",
     "title": null,
-    "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.",
+    "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -727,7 +835,7 @@
     "modulePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-      "line": 16,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -766,7 +874,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 95,
+      "line": 115,
       "column": 1
     },
     "exportPaths": [
@@ -775,6 +883,7 @@
     "relatedSymbols": [
       "ApiAuthorizationPolicy",
       "ApiCompositionContext",
+      "ApiDatabaseComposition",
       "ApiHandlerResolver"
     ],
     "signatures": [],
@@ -791,6 +900,13 @@
         "kind": "property",
         "type": "ApiCompositionContext",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "database",
+        "kind": "property",
+        "type": "ApiDatabaseComposition",
+        "required": false,
         "description": null
       },
       {
@@ -821,7 +937,7 @@
     "modulePath": "src/features/execution/createApiRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/createApiRuntime.ts",
-      "line": 13,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -953,7 +1069,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 182,
+      "line": 204,
       "column": 1
     },
     "exportPaths": [
@@ -980,7 +1096,7 @@
       {
         "name": "executeOperationAsync",
         "kind": "property",
-        "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>",
+        "type": "(input: { readonly executionContext: TExecutionContext; readonly input: unknown; readonly operation: TrustedExternalApiOperation; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => Promise<TrustedExternalApiExecutionResult> | TrustedExternalApiExecutionResult",
         "required": true,
         "description": null
       },
@@ -994,21 +1110,21 @@
       {
         "name": "resolveCredentialsAsync",
         "kind": "property",
-        "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; }) => TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>",
+        "type": "(input: { readonly caller: TrustedExternalApiBrokerContext[\"caller\"]; readonly executionContext: TExecutionContext; readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<TrustedExternalApiCredentials | undefined> | TrustedExternalApiCredentials | undefined",
         "required": true,
         "description": null
       },
       {
         "name": "resolveOperationAsync",
         "kind": "property",
-        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiResolvedOperation<TExecutionContext> | undefined | Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined>",
+        "type": "(input: { readonly request: TrustedExternalApiBrokerRequest; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined> | TrustedExternalApiResolvedOperation<TExecutionContext> | undefined",
         "required": true,
         "description": null
       },
       {
         "name": "validateInputAsync",
         "kind": "property",
-        "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown",
+        "type": "(input: { readonly input: unknown; readonly operation: TrustedExternalApiOperation; }) => unknown",
         "required": true,
         "description": null
       }
@@ -1026,7 +1142,7 @@
     "modulePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/createWorkerTrustedApiHandler.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -1092,7 +1208,7 @@
       {
         "name": "scope",
         "kind": "property",
-        "type": "{ readonly appId: string; readonly projectId: string; readonly environment: string; }",
+        "type": "{ readonly appId: string; readonly environment: string; readonly projectId: string; }",
         "required": true,
         "description": null
       }
@@ -1110,7 +1226,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 175,
+      "line": 197,
       "column": 1
     },
     "exportPaths": [
@@ -1126,7 +1242,7 @@
       {
         "name": "reserveAsync",
         "kind": "method",
-        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => Promise<PersistentExternalRequestReservation | undefined>",
+        "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<PersistentExternalRequestReservation | undefined>",
         "required": true,
         "description": null
       }
@@ -1144,7 +1260,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 169,
+      "line": 191,
       "column": 1
     },
     "exportPaths": [
@@ -1255,7 +1371,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 161,
+      "line": 183,
       "column": 1
     },
     "exportPaths": [
@@ -1289,7 +1405,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 119,
+      "line": 141,
       "column": 1
     },
     "exportPaths": [
@@ -1308,7 +1424,7 @@
       {
         "name": "scope",
         "kind": "property",
-        "type": "{ readonly appId: string; readonly projectId: string; readonly environment: string; }",
+        "type": "{ readonly appId: string; readonly environment: string; readonly projectId: string; }",
         "required": true,
         "description": null
       }
@@ -1326,7 +1442,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 129,
+      "line": 151,
       "column": 1
     },
     "exportPaths": [
@@ -1377,7 +1493,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 151,
+      "line": 173,
       "column": 1
     },
     "exportPaths": [
@@ -1407,7 +1523,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 156,
+      "line": 178,
       "column": 1
     },
     "exportPaths": [
@@ -1444,7 +1560,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 137,
+      "line": 159,
       "column": 1
     },
     "exportPaths": [
@@ -1495,7 +1611,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 145,
+      "line": 167,
       "column": 1
     },
     "exportPaths": [

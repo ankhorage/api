@@ -4,7 +4,7 @@
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:65:1`
+Source: `src/types/api.ts:68:1`
 
 ### Members
 
@@ -18,13 +18,13 @@ Source: `src/types/api.ts:65:1`
 
 Kind: `unknown`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:91:1`
+Source: `src/types/api.ts:94:1`
 
 ## ApiAuthorizationRequest
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:85:1`
+Source: `src/types/api.ts:88:1`
 
 ### Members
 
@@ -38,7 +38,7 @@ Source: `src/types/api.ts:85:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:54:1`
+Source: `src/types/api.ts:57:1`
 
 ### Members
 
@@ -47,17 +47,54 @@ Source: `src/types/api.ts:54:1`
 | appId | property | `string` | yes |  |
 | projectId | property | `string` | yes |  |
 
+## ApiDatabaseAdapterRequest
+
+Kind: `type`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:99:1`
+
+Describe the trusted data source and scope for which a host must supply a `DbAdapter`.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| binding | property | `ApiOperationBinding` | yes |  |
+| context | property | `ApiCompositionContext` | yes |  |
+| dataSource | property | `DatabaseDataSourceConfig` | yes |  |
+
+## ApiDatabaseAdapterResolver
+
+Kind: `unknown`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:105:1`
+
+## ApiDatabaseComposition
+
+Kind: `type`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:110:1`
+
+Trusted server-side configuration that executes declared database operations.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataSources | property | `DataSourceRegistry` | yes |  |
+| resolveAdapter | property | `ApiDatabaseAdapterResolver` | yes |  |
+
 ## ApiHandler
 
 Kind: `unknown`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:47:1`
+Source: `src/types/api.ts:50:1`
 
 ## ApiHandlerApproval
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:72:1`
+Source: `src/types/api.ts:75:1`
 
 Bind one host-approved owner handler to its exact API operation and application scope.
 
@@ -76,7 +113,7 @@ Bind one host-approved owner handler to its exact API operation and application 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:41:1`
+Source: `src/types/api.ts:44:1`
 
 ### Members
 
@@ -90,13 +127,13 @@ Source: `src/types/api.ts:41:1`
 
 Kind: `unknown`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:52:1`
+Source: `src/types/api.ts:55:1`
 
 ## ApiHandlerResolutionRequest
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:59:1`
+Source: `src/types/api.ts:62:1`
 
 ### Members
 
@@ -110,13 +147,13 @@ Source: `src/types/api.ts:59:1`
 
 Kind: `unknown`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:81:1`
+Source: `src/types/api.ts:84:1`
 
 ## ApiHandlerResponse
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:29:1`
+Source: `src/types/api.ts:32:1`
 
 ### Members
 
@@ -130,7 +167,7 @@ Source: `src/types/api.ts:29:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:11:1`
+Source: `src/types/api.ts:14:1`
 
 ### Members
 
@@ -147,7 +184,7 @@ Source: `src/types/api.ts:11:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:20:1`
+Source: `src/types/api.ts:23:1`
 
 ### Members
 
@@ -164,7 +201,7 @@ Source: `src/types/api.ts:20:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:35:1`
+Source: `src/types/api.ts:38:1`
 
 ### Members
 
@@ -178,7 +215,7 @@ Source: `src/types/api.ts:35:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:102:1`
+Source: `src/types/api.ts:124:1`
 
 ### Members
 
@@ -193,7 +230,7 @@ Source: `src/types/api.ts:102:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:109:1`
+Source: `src/types/api.ts:131:1`
 
 ### Members
 
@@ -212,9 +249,12 @@ Source: `src/capabilities/index.ts:9:14`
 
 Kind: `function`
 Module: `src/features/execution/composeAuthorizedApiRuntime.ts`
-Source: `src/features/execution/composeAuthorizedApiRuntime.ts:16:1`
+Source: `src/features/execution/composeAuthorizedApiRuntime.ts:21:1`
 
 Compose declared API operations with host-approved handlers and deny-by-default authorization.
+
+Operations that declare a database target are executed generically through the host-resolved
+`DbAdapter` for their trusted data source; they use the same authorization policy and scope.
 
 ### Signatures
 
@@ -226,7 +266,7 @@ Compose declared API operations with host-approved handlers and deny-by-default 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:95:1`
+Source: `src/types/api.ts:115:1`
 
 ### Members
 
@@ -234,6 +274,7 @@ Source: `src/types/api.ts:95:1`
 | --- | --- | --- | --- | --- |
 | authorizeAsync | property | `ApiAuthorizationPolicy` | yes |  |
 | context | property | `ApiCompositionContext` | yes |  |
+| database | property | `ApiDatabaseComposition` | no |  |
 | definition | property | `InternalRestApiDefinition` | yes |  |
 | resolveHandler | property | `ApiHandlerResolver` | yes |  |
 
@@ -241,7 +282,7 @@ Source: `src/types/api.ts:95:1`
 
 Kind: `function`
 Module: `src/features/execution/createApiRuntime.ts`
-Source: `src/features/execution/createApiRuntime.ts:13:1`
+Source: `src/features/execution/createApiRuntime.ts:14:1`
 
 Create the canonical executable API runtime for one portable internal REST definition.
 
@@ -290,24 +331,24 @@ Security tests: `createTrustedExternalApiBroker.test.ts#denies before resolving 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:182:1`
+Source: `src/types/api.ts:204:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | authorizeAsync | property | `(input: { readonly context: TrustedExternalApiBrokerContext; readonly request: TrustedExternalApiBrokerRequest; }) => boolean \| Promise<boolean>` | yes |  |
-| executeOperationAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; readonly input: unknown; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => TrustedExternalApiExecutionResult \| Promise<TrustedExternalApiExecutionResult>` | yes |  |
+| executeOperationAsync | property | `(input: { readonly executionContext: TExecutionContext; readonly input: unknown; readonly operation: TrustedExternalApiOperation; readonly credentials?: TrustedExternalApiCredentials; readonly signal?: AbortSignal; }) => Promise<TrustedExternalApiExecutionResult> \| TrustedExternalApiExecutionResult` | yes |  |
 | requestBudget | property | `PersistentExternalRequestBudgetPort` | no |  |
-| resolveCredentialsAsync | property | `(input: { readonly caller: TrustedExternalApiBrokerContext["caller"]; readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TrustedExternalApiOperation; readonly executionContext: TExecutionContext; }) => TrustedExternalApiCredentials \| undefined \| Promise<TrustedExternalApiCredentials \| undefined>` | yes |  |
-| resolveOperationAsync | property | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly request: TrustedExternalApiBrokerRequest; }) => TrustedExternalApiResolvedOperation<TExecutionContext> \| undefined \| Promise<TrustedExternalApiResolvedOperation<TExecutionContext> \| undefined>` | yes |  |
-| validateInputAsync | property | `(input: { readonly operation: TrustedExternalApiOperation; readonly input: unknown; }) => unknown` | yes |  |
+| resolveCredentialsAsync | property | `(input: { readonly caller: TrustedExternalApiBrokerContext["caller"]; readonly executionContext: TExecutionContext; readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext["scope"]; }) => Promise<TrustedExternalApiCredentials \| undefined> \| TrustedExternalApiCredentials \| undefined` | yes |  |
+| resolveOperationAsync | property | `(input: { readonly request: TrustedExternalApiBrokerRequest; readonly scope: TrustedExternalApiBrokerContext["scope"]; }) => Promise<TrustedExternalApiResolvedOperation<TExecutionContext> \| undefined> \| TrustedExternalApiResolvedOperation<TExecutionContext> \| undefined` | yes |  |
+| validateInputAsync | property | `(input: { readonly input: unknown; readonly operation: TrustedExternalApiOperation; }) => unknown` | yes |  |
 
 ## createWorkerTrustedApiHandler
 
 Kind: `function`
 Module: `src/features/execution/createWorkerTrustedApiHandler.ts`
-Source: `src/features/execution/createWorkerTrustedApiHandler.ts:7:1`
+Source: `src/features/execution/createWorkerTrustedApiHandler.ts:8:1`
 
 Create a Fetch-standard trusted API handler with mandatory durable request admission.
 
@@ -329,13 +370,13 @@ Source: `src/types/worker.ts:6:1`
 | --- | --- | --- | --- | --- |
 | authenticateCallerAsync | property | `(request: Request) => Promise<unknown>` | yes |  |
 | broker | property | `CreateTrustedExternalApiBrokerOptions<TExecutionContext>` | yes |  |
-| scope | property | `{ readonly appId: string; readonly projectId: string; readonly environment: string; }` | yes |  |
+| scope | property | `{ readonly appId: string; readonly environment: string; readonly projectId: string; }` | yes |  |
 
 ## PersistentExternalRequestBudgetPort
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:175:1`
+Source: `src/types/api.ts:197:1`
 
 Host-owned durable admission shared across callers, processes and runtime isolates.
 
@@ -343,13 +384,13 @@ Host-owned durable admission shared across callers, processes and runtime isolat
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| reserveAsync | method | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TrustedExternalApiOperation; }) => Promise<PersistentExternalRequestReservation \| undefined>` | yes |  |
+| reserveAsync | method | `(input: { readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext["scope"]; }) => Promise<PersistentExternalRequestReservation \| undefined>` | yes |  |
 
 ## PersistentExternalRequestReservation
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:169:1`
+Source: `src/types/api.ts:191:1`
 
 A durable reservation covers one execution; releasing it never refunds the attempt.
 
@@ -392,7 +433,7 @@ Resolve one portable internal REST definition into deterministic executable oper
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:161:1`
+Source: `src/types/api.ts:183:1`
 
 ### Members
 
@@ -404,7 +445,7 @@ Source: `src/types/api.ts:161:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:119:1`
+Source: `src/types/api.ts:141:1`
 
 Describe the authenticated host context that scopes one generated-app broker request.
 
@@ -413,13 +454,13 @@ Describe the authenticated host context that scopes one generated-app broker req
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | caller | property | `unknown` | yes |  |
-| scope | property | `{ readonly appId: string; readonly projectId: string; readonly environment: string; }` | yes |  |
+| scope | property | `{ readonly appId: string; readonly environment: string; readonly projectId: string; }` | yes |  |
 
 ## TrustedExternalApiBrokerRequest
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:129:1`
+Source: `src/types/api.ts:151:1`
 
 Describe the only client-controlled values accepted by the trusted external API broker.
 
@@ -436,7 +477,7 @@ Describe the only client-controlled values accepted by the trusted external API 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:151:1`
+Source: `src/types/api.ts:173:1`
 
 Describe server-only credentials resolved for a trusted external API operation.
 
@@ -450,7 +491,7 @@ Describe server-only credentials resolved for a trusted external API operation.
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:156:1`
+Source: `src/types/api.ts:178:1`
 
 Describe the caller-safe result returned after trusted operation execution.
 
@@ -465,7 +506,7 @@ Describe the caller-safe result returned after trusted operation execution.
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:137:1`
+Source: `src/types/api.ts:159:1`
 
 Describe an operation resolved exclusively from trusted server-side application state.
 
@@ -482,7 +523,7 @@ Describe an operation resolved exclusively from trusted server-side application 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:145:1`
+Source: `src/types/api.ts:167:1`
 
 Bind an exact trusted operation to opaque host state for one broker execution.
 
