@@ -1,47 +1,50 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 import type {
+  DatabaseDataSourceConfig,
   DataEndpointConfig,
   DataOperationConfig,
   DataOperationIntent,
   DataOperationMethod,
+  DataSourceRegistry,
   InternalApiOperationHandlerDeclaration,
   InternalRestApiDefinition,
 } from '@ankhorage/contracts/data';
+import type { DbAdapter } from '@ankhorage/contracts/db';
 
 export interface ApiOperationBinding {
   readonly definition: InternalRestApiDefinition;
   readonly endpoint: DataEndpointConfig;
+  readonly method: DataOperationMethod;
   readonly operation: DataOperationConfig;
   readonly operationId: string;
-  readonly method: DataOperationMethod;
   readonly path: string;
 }
 
 export interface ApiRequest {
-  readonly operationId: string;
-  readonly method: DataOperationMethod;
-  readonly params: Readonly<Record<string, string>>;
-  readonly query: Readonly<Record<string, string | readonly string[]>>;
   readonly headers: Readonly<Record<string, string>>;
+  readonly method: DataOperationMethod;
+  readonly operationId: string;
+  readonly params: Readonly<Record<string, string>>;
+  readonly query: Readonly<Record<string, readonly string[] | string>>;
   readonly body?: unknown;
 }
 
 export interface ApiHandlerResponse {
-  readonly status?: number;
-  readonly headers?: Readonly<Record<string, string>>;
   readonly body?: unknown;
+  readonly headers?: Readonly<Record<string, string>>;
+  readonly status?: number;
 }
 
 export interface ApiResponse {
-  readonly status: number;
   readonly headers: Readonly<Record<string, string>>;
+  readonly status: number;
   readonly body?: unknown;
 }
 
 export interface ApiHandlerContext {
   readonly binding: ApiOperationBinding;
-  readonly composition?: ApiCompositionContext;
   readonly capability?: Capability;
+  readonly composition?: ApiCompositionContext;
 }
 
 export type ApiHandler = (
@@ -58,22 +61,22 @@ export interface ApiCompositionContext {
 
 export interface ApiHandlerResolutionRequest {
   readonly binding: ApiOperationBinding;
-  readonly declaration: InternalApiOperationHandlerDeclaration;
   readonly context: ApiCompositionContext;
+  readonly declaration: InternalApiOperationHandlerDeclaration;
 }
 
 export interface ApiApprovedHandler {
-  readonly capability: Capability;
   readonly approval: ApiHandlerApproval;
+  readonly capability: Capability;
   readonly handler: ApiHandler;
 }
 
 /*** Bind one host-approved owner handler to its exact API operation and application scope. */
 export interface ApiHandlerApproval {
-  readonly operationId: string;
+  readonly capabilityId: Capability['id'];
   readonly intent: DataOperationIntent;
   readonly method: DataOperationMethod;
-  readonly capabilityId: Capability['id'];
+  readonly operationId: string;
   readonly owner: string;
   readonly scope: ApiCompositionContext;
 }
@@ -92,27 +95,46 @@ export type ApiAuthorizationPolicy = (
   request: ApiAuthorizationRequest,
 ) => boolean | Promise<boolean>;
 
-export interface ComposeAuthorizedApiRuntimeOptions {
-  readonly definition: InternalRestApiDefinition;
+/*** Describe the trusted data source and scope for which a host must supply a `DbAdapter`. */
+export interface ApiDatabaseAdapterRequest {
+  readonly binding: ApiOperationBinding;
   readonly context: ApiCompositionContext;
-  readonly resolveHandler: ApiHandlerResolver;
+  readonly dataSource: DatabaseDataSourceConfig;
+}
+
+export type ApiDatabaseAdapterResolver = (
+  request: ApiDatabaseAdapterRequest,
+) => DbAdapter | undefined;
+
+/*** Trusted server-side configuration that executes declared database operations. */
+export interface ApiDatabaseComposition {
+  readonly dataSources: DataSourceRegistry;
+  readonly resolveAdapter: ApiDatabaseAdapterResolver;
+}
+
+export interface ComposeAuthorizedApiRuntimeOptions {
   readonly authorizeAsync: ApiAuthorizationPolicy;
+  readonly context: ApiCompositionContext;
+  readonly definition: InternalRestApiDefinition;
+  readonly resolveHandler: ApiHandlerResolver;
+  /** Required when the definition declares database operations. */
+  readonly database?: ApiDatabaseComposition;
 }
 
 export interface ApiRuntime {
-  readonly definition: InternalRestApiDefinition;
   readonly bindings: readonly ApiOperationBinding[];
+  readonly definition: InternalRestApiDefinition;
   dispatchAsync(request: ApiRequest): Promise<ApiResponse>;
   getBinding(operationId: string): ApiOperationBinding | undefined;
 }
 
 export interface ApiTransportAdapter<TRequest, TResponse> {
-  toApiRequestAsync(request: TRequest, binding: ApiOperationBinding): Promise<ApiRequest>;
   fromApiResponseAsync(
     response: ApiResponse,
     request: TRequest,
     binding: ApiOperationBinding,
   ): Promise<TResponse>;
+  toApiRequestAsync(request: TRequest, binding: ApiOperationBinding): Promise<ApiRequest>;
 }
 
 /*** Describe the authenticated host context that scopes one generated-app broker request. */
@@ -120,8 +142,8 @@ export interface TrustedExternalApiBrokerContext {
   readonly caller: unknown;
   readonly scope: {
     readonly appId: string;
-    readonly projectId: string;
     readonly environment: string;
+    readonly projectId: string;
   };
 }
 
@@ -143,8 +165,8 @@ export interface TrustedExternalApiOperation {
 
 /*** Bind an exact trusted operation to opaque host state for one broker execution. */
 export interface TrustedExternalApiResolvedOperation<TExecutionContext = unknown> {
-  readonly operation: TrustedExternalApiOperation;
   readonly executionContext: TExecutionContext;
+  readonly operation: TrustedExternalApiOperation;
 }
 
 /*** Describe server-only credentials resolved for a trusted external API operation. */
@@ -174,8 +196,8 @@ export interface PersistentExternalRequestReservation {
 /*** Host-owned durable admission shared across callers, processes and runtime isolates. */
 export interface PersistentExternalRequestBudgetPort {
   reserveAsync(input: {
-    readonly scope: TrustedExternalApiBrokerContext['scope'];
     readonly operation: TrustedExternalApiOperation;
+    readonly scope: TrustedExternalApiBrokerContext['scope'];
   }): Promise<PersistentExternalRequestReservation | undefined>;
 }
 
@@ -185,29 +207,29 @@ export interface CreateTrustedExternalApiBrokerOptions<TExecutionContext = unkno
     readonly context: TrustedExternalApiBrokerContext;
     readonly request: TrustedExternalApiBrokerRequest;
   }) => boolean | Promise<boolean>;
-  readonly resolveOperationAsync: (input: {
-    readonly scope: TrustedExternalApiBrokerContext['scope'];
-    readonly request: TrustedExternalApiBrokerRequest;
-  }) =>
-    | TrustedExternalApiResolvedOperation<TExecutionContext>
-    | undefined
-    | Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined>;
-  readonly validateInputAsync: (input: {
-    readonly operation: TrustedExternalApiOperation;
-    readonly input: unknown;
-  }) => unknown;
-  readonly resolveCredentialsAsync: (input: {
-    readonly caller: TrustedExternalApiBrokerContext['caller'];
-    readonly scope: TrustedExternalApiBrokerContext['scope'];
-    readonly operation: TrustedExternalApiOperation;
-    readonly executionContext: TExecutionContext;
-  }) =>
-    TrustedExternalApiCredentials | undefined | Promise<TrustedExternalApiCredentials | undefined>;
   readonly executeOperationAsync: (input: {
-    readonly operation: TrustedExternalApiOperation;
     readonly executionContext: TExecutionContext;
     readonly input: unknown;
+    readonly operation: TrustedExternalApiOperation;
     readonly credentials?: TrustedExternalApiCredentials;
     readonly signal?: AbortSignal;
-  }) => TrustedExternalApiExecutionResult | Promise<TrustedExternalApiExecutionResult>;
+  }) => Promise<TrustedExternalApiExecutionResult> | TrustedExternalApiExecutionResult;
+  readonly resolveCredentialsAsync: (input: {
+    readonly caller: TrustedExternalApiBrokerContext['caller'];
+    readonly executionContext: TExecutionContext;
+    readonly operation: TrustedExternalApiOperation;
+    readonly scope: TrustedExternalApiBrokerContext['scope'];
+  }) =>
+    Promise<TrustedExternalApiCredentials | undefined> | TrustedExternalApiCredentials | undefined;
+  readonly resolveOperationAsync: (input: {
+    readonly request: TrustedExternalApiBrokerRequest;
+    readonly scope: TrustedExternalApiBrokerContext['scope'];
+  }) =>
+    | Promise<TrustedExternalApiResolvedOperation<TExecutionContext> | undefined>
+    | TrustedExternalApiResolvedOperation<TExecutionContext>
+    | undefined;
+  readonly validateInputAsync: (input: {
+    readonly input: unknown;
+    readonly operation: TrustedExternalApiOperation;
+  }) => unknown;
 }

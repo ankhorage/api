@@ -7,11 +7,16 @@ import type {
   ApiRuntime,
   ComposeAuthorizedApiRuntimeOptions,
 } from '../../types/api.js';
+import { resolveDatabaseApiHandler } from '../database/resolveDatabaseApiHandler.js';
+
 import { createApiRuntime } from './createApiRuntime.js';
 import { resolveApiOperationBindings } from './resolveApiOperationBindings.js';
 
 /***
  * Compose declared API operations with host-approved handlers and deny-by-default authorization.
+ *
+ * Operations that declare a database target are executed generically through the host-resolved
+ * `DbAdapter` for their trusted data source; they use the same authorization policy and scope.
  */
 export function composeAuthorizedApiRuntime(
   options: ComposeAuthorizedApiRuntimeOptions,
@@ -30,6 +35,13 @@ function resolveAuthorizedHandlers(
 
   return Object.fromEntries(
     resolveApiOperationBindings(options.definition).map((binding) => {
+      if (isDatabaseBinding(binding)) {
+        return [
+          binding.operationId,
+          createAuthorizedHandler(binding, options, resolveDatabaseApiHandler(binding, options)),
+        ];
+      }
+
       const declaration = declarations.get(binding.operationId);
       if (!declaration) {
         throw new Error(`No declared handler targets API operation ${binding.operationId}.`);
@@ -42,7 +54,15 @@ function resolveAuthorizedHandlers(
       });
       assertApprovedHandler(binding, declaration.capability, options.context, approvedHandler);
 
-      return [binding.operationId, createAuthorizedHandler(binding, approvedHandler, options)];
+      return [
+        binding.operationId,
+        createAuthorizedHandler(
+          binding,
+          options,
+          approvedHandler.handler,
+          approvedHandler.capability,
+        ),
+      ];
     }),
   );
 }
@@ -51,11 +71,19 @@ function resolveAuthorizedHandlers(
 function resolveHandlerDeclarations(
   definition: ComposeAuthorizedApiRuntimeOptions['definition'],
 ): ReadonlyMap<string, NonNullable<typeof definition.handlers>[string]> {
-  const bindings = resolveApiOperationBindings(definition);
-  const bindingIds = new Set(bindings.map((binding) => binding.operationId));
-  if (bindingIds.size !== bindings.length) {
+  const allBindings = resolveApiOperationBindings(definition);
+  if (new Set(allBindings.map((binding) => binding.operationId)).size !== allBindings.length) {
     throw new Error('API definition declares duplicate endpoint operation ids.');
   }
+  // Database operations are executed generically and never target an owner capability.
+  const databaseIds = new Set(
+    allBindings.filter(isDatabaseBinding).map((binding) => binding.operationId),
+  );
+  const bindingIds = new Set(
+    allBindings
+      .map((binding) => binding.operationId)
+      .filter((operationId) => !databaseIds.has(operationId)),
+  );
 
   const declarations = Object.entries(definition.handlers ?? {});
   const declaredOperationIds = new Set<string>();
@@ -64,6 +92,11 @@ function resolveHandlerDeclarations(
     if (registryOperationId !== declaration.operationId) {
       throw new Error(
         `Handler declaration key does not match its operation id: ${registryOperationId}.`,
+      );
+    }
+    if (databaseIds.has(declaration.operationId)) {
+      throw new Error(
+        `Database API operation ${declaration.operationId} must not declare a handler.`,
       );
     }
     if (!bindingIds.has(declaration.operationId)) {
@@ -143,20 +176,26 @@ function accessForIntent(
   }
 }
 
+/*** Identify operations that the generic database executor, not an owner handler, serves. */
+function isDatabaseBinding(binding: ApiOperationBinding): boolean {
+  return binding.operation.protocol === 'database' || binding.operation.database !== undefined;
+}
+
 /*** Deny a request unless the host authorization policy explicitly approves it. */
 function createAuthorizedHandler(
   binding: ApiOperationBinding,
-  approvedHandler: ApiApprovedHandler,
   options: ComposeAuthorizedApiRuntimeOptions,
+  handler: ApiHandler,
+  capability?: ApiApprovedHandler['capability'],
 ): ApiHandler {
   return async (request) => {
     const authorized = await isAuthorizedAsync(binding, request, options);
     if (!authorized) return forbiddenResponse(binding.operationId);
 
-    return approvedHandler.handler(request, {
+    return handler(request, {
       binding,
       composition: options.context,
-      capability: approvedHandler.capability,
+      ...(capability ? { capability } : {}),
     });
   };
 }
