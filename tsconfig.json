@@ -1,16 +1,16 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "exactOptionalPropertyTypes": true,
     "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "verbatimModuleSyntax": true,
-    "skipLibCheck": true,
     "noEmit": true,
-    "types": ["bun", "node"]
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "types": ["bun", "node"],
+    "verbatimModuleSyntax": true
   },
   "include": ["src/**/*.ts"]
 }

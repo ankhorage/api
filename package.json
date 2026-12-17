@@ -1,39 +1,35 @@
 {
   "name": "@ankhorage/api",
   "version": "0.9.0",
-  "type": "module",
   "description": "Framework-neutral executable API runtime and transport contract for Ankhorage.",
-  "ankh": {
-    "category": "api",
-    "provider": null,
-    "capabilities": []
-  },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/api.git"
-  },
-  "homepage": "https://github.com/ankhorage/api#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/api/issues"
-  },
   "keywords": [
+    "adapter",
     "ankhorage",
     "api",
     "api-runtime",
-    "adapter",
     "ports-and-adapters",
     "rest",
     "transport",
     "typescript"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/api#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/api/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE",
-    "CHANGELOG.md"
-  ],
   "exports": {
     ".": {
       "types": "./dist/api.d.ts",
@@ -45,26 +41,31 @@
       "import": "./dist/capabilities/index.js"
     }
   },
-  "publishConfig": {
-    "access": "public"
-  },
-  "engines": {
-    "node": ">=24"
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "ankh": {
+    "category": "api",
+    "provider": null,
+    "capabilities": []
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "docs": "paradox",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
     "lint": "ankhorage-eslint . --max-warnings=0",
     "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
     "test": "bun test src",
     "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip",
-    "docs": "paradox"
+    "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
@@ -77,6 +78,5 @@
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.4",
     "typescript": "^6.0.3"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

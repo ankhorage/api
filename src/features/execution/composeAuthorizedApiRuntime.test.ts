@@ -1,9 +1,11 @@
+import { expect, test } from 'bun:test';
+
 import type { Capability } from '@ankhorage/contracts/capability';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 import { CAPABILITIES } from '@ankhorage/projects/capabilities';
-import { expect, test } from 'bun:test';
 
 import type { ApiApprovedHandler, ApiOperationBinding, ApiRuntime } from '../../types/api.js';
+
 import { composeAuthorizedApiRuntime } from './composeAuthorizedApiRuntime.js';
 
 const DEFINITION = {

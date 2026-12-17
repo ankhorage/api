@@ -1,5 +1,6 @@
-import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 import { describe, expect, test } from 'bun:test';
+
+import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 
 import { projectApiCapabilities } from './projectApiCapabilities.js';
 
@@ -86,8 +87,8 @@ function testProjection(): void {
               type: 'object',
               properties: {
                 locale: {
-                  type: 'string',
                   description: 'Locale used for the created product.',
+                  type: 'string',
                 },
               },
               required: ['locale'],
@@ -149,8 +150,8 @@ function testParameterOnlyInput(): void {
       type: 'object',
       properties: {
         locale: {
-          type: 'string',
           description: 'Locale used for the created product.',
+          type: 'string',
         },
       },
       required: ['locale'],

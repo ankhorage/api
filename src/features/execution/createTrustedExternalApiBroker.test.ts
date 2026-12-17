@@ -7,11 +7,12 @@ import type {
   TrustedExternalApiOperation,
   TrustedExternalApiResolvedOperation,
 } from '../../types/api.js';
+
 import { createTrustedExternalApiBroker } from './createTrustedExternalApiBroker.js';
 
 const CONTEXT: TrustedExternalApiBrokerContext = {
   caller: { subject: 'caller-a' },
-  scope: { appId: 'app-a', projectId: 'project-a', environment: 'production' },
+  scope: { appId: 'app-a', environment: 'production', projectId: 'project-a' },
 };
 
 const REQUEST: TrustedExternalApiBrokerRequest = {

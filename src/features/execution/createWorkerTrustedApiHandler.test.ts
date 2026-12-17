@@ -4,7 +4,7 @@ import { createWorkerTrustedApiHandler } from '../../api.js';
 import type { CreateWorkerTrustedApiHandlerOptions } from '../../types/worker.js';
 
 const url = 'https://app.invalid/api/runtime/external/registry/companies/search';
-const scope = { appId: 'app', projectId: 'project', environment: 'local' };
+const scope = { appId: 'app', environment: 'local', projectId: 'project' };
 
 test('requires a persistent budget before external execution', async () => {
   const { requestBudget: _requestBudget, ...broker } = options().broker;
@@ -91,9 +91,9 @@ function options(): CreateWorkerTrustedApiHandlerOptions {
       resolveOperationAsync: () => ({
         operation: {
           apiId: 'registry',
+          credentialsRequired: true,
           endpointId: 'companies',
           operationId: 'search',
-          credentialsRequired: true,
         },
         executionContext: undefined,
       }),

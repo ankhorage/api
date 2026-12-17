@@ -1,8 +1,10 @@
-import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
-import { CAPABILITIES } from '@ankhorage/projects/capabilities';
 import { expect, test } from 'bun:test';
 
+import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
+import { CAPABILITIES } from '@ankhorage/projects/capabilities';
+
 import type { ApiApprovedHandler, ApiHandler } from '../../types/api.js';
+
 import { composeAuthorizedApiRuntime } from './composeAuthorizedApiRuntime.js';
 import { createApiRuntime } from './createApiRuntime.js';
 import { resolveApiOperationBindings } from './resolveApiOperationBindings.js';
