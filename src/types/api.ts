@@ -1,12 +1,15 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 import type {
+  DatabaseDataSourceConfig,
   DataEndpointConfig,
   DataOperationConfig,
   DataOperationIntent,
   DataOperationMethod,
+  DataSourceRegistry,
   InternalApiOperationHandlerDeclaration,
   InternalRestApiDefinition,
 } from '@ankhorage/contracts/data';
+import type { DbAdapter } from '@ankhorage/contracts/db';
 
 export interface ApiOperationBinding {
   readonly definition: InternalRestApiDefinition;
@@ -92,11 +95,30 @@ export type ApiAuthorizationPolicy = (
   request: ApiAuthorizationRequest,
 ) => boolean | Promise<boolean>;
 
+/*** Describe the trusted data source and scope for which a host must supply a `DbAdapter`. */
+export interface ApiDatabaseAdapterRequest {
+  readonly binding: ApiOperationBinding;
+  readonly context: ApiCompositionContext;
+  readonly dataSource: DatabaseDataSourceConfig;
+}
+
+export type ApiDatabaseAdapterResolver = (
+  request: ApiDatabaseAdapterRequest,
+) => DbAdapter | undefined;
+
+/*** Trusted server-side configuration that executes declared database operations. */
+export interface ApiDatabaseComposition {
+  readonly dataSources: DataSourceRegistry;
+  readonly resolveAdapter: ApiDatabaseAdapterResolver;
+}
+
 export interface ComposeAuthorizedApiRuntimeOptions {
   readonly definition: InternalRestApiDefinition;
   readonly context: ApiCompositionContext;
   readonly resolveHandler: ApiHandlerResolver;
   readonly authorizeAsync: ApiAuthorizationPolicy;
+  /** Required when the definition declares database operations. */
+  readonly database?: ApiDatabaseComposition;
 }
 
 export interface ApiRuntime {
