@@ -112,6 +112,39 @@ export interface ApiDatabaseComposition {
   readonly resolveAdapter: ApiDatabaseAdapterResolver;
 }
 
+/*** Name the read capabilities whose previous results are no longer authoritative. No data. */
+export interface ApiInvalidation {
+  readonly capabilities: readonly string[];
+}
+
+/*** Host-owned invalidation source that is already scoped to one subscriber. */
+export interface ApiInvalidationSource {
+  /*** Register a listener and return the function that removes it. */
+  readonly subscribe: (listener: (invalidation: ApiInvalidation) => void) => () => void;
+}
+
+/***
+ * Resolve the source for one subscribe request, whose `operationId` names the subscription.
+ * Resolving `undefined` denies the subscription.
+ */
+export type ApiSubscriptionHandler = (
+  request: ApiRequest,
+) => Promise<ApiInvalidationSource | undefined>;
+
+export type ApiSubscriptionRegistry = Readonly<Record<string, ApiSubscriptionHandler>>;
+
+export interface ApiSubscribeInput {
+  readonly request: ApiRequest;
+  /** Aborted by a transport when its client disconnects. */
+  readonly signal?: AbortSignal;
+  readonly listener: (invalidation: ApiInvalidation) => void;
+}
+
+/*** An accepted subscription is disposable; a rejected one carries the normalized response. */
+export type ApiSubscriptionResult =
+  | { readonly response: ApiResponse; readonly status: 'rejected' }
+  | { readonly status: 'subscribed'; readonly dispose: () => void };
+
 export interface ComposeAuthorizedApiRuntimeOptions {
   readonly authorizeAsync: ApiAuthorizationPolicy;
   readonly context: ApiCompositionContext;
@@ -119,6 +152,8 @@ export interface ComposeAuthorizedApiRuntimeOptions {
   readonly resolveHandler: ApiHandlerResolver;
   /** Required when the definition declares database operations. */
   readonly database?: ApiDatabaseComposition;
+  /** Trusted invalidation sources by subscription id. Nothing else can be subscribed to. */
+  readonly subscriptions?: ApiSubscriptionRegistry;
 }
 
 export interface ApiRuntime {
@@ -126,6 +161,7 @@ export interface ApiRuntime {
   readonly definition: InternalRestApiDefinition;
   dispatchAsync(request: ApiRequest): Promise<ApiResponse>;
   getBinding(operationId: string): ApiOperationBinding | undefined;
+  subscribeAsync(input: ApiSubscribeInput): Promise<ApiSubscriptionResult>;
 }
 
 export interface ApiTransportAdapter<TRequest, TResponse> {
