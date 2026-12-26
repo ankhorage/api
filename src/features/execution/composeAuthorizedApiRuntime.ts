@@ -8,6 +8,7 @@ import type {
   ComposeAuthorizedApiRuntimeOptions,
 } from '../../types/api.js';
 import { resolveDatabaseApiHandler } from '../database/resolveDatabaseApiHandler.js';
+import { createAuthorizedApiSubscriptions } from '../subscriptions/createAuthorizedApiSubscriptions.js';
 
 import { createApiRuntime } from './createApiRuntime.js';
 import { resolveApiOperationBindings } from './resolveApiOperationBindings.js';
@@ -17,6 +18,9 @@ import { resolveApiOperationBindings } from './resolveApiOperationBindings.js';
  *
  * Operations that declare a database target are executed generically through the host-resolved
  * `DbAdapter` for their trusted data source; they use the same authorization policy and scope.
+ *
+ * Registered subscriptions may only name declared read capabilities that the same policy permits
+ * the subscriber to read, checked when subscribing and again for every delivery.
  */
 export function composeAuthorizedApiRuntime(
   options: ComposeAuthorizedApiRuntimeOptions,
@@ -24,7 +28,16 @@ export function composeAuthorizedApiRuntime(
   assertCompositionContext(options.context);
   const handlers = resolveAuthorizedHandlers(options);
 
-  return createApiRuntime({ definition: options.definition, handlers });
+  const subscriptions = createAuthorizedApiSubscriptions({
+    subscriptions: options.subscriptions ?? {},
+    readBindings: resolveApiOperationBindings(options.definition).filter(
+      (binding) => binding.operation.intent === 'read' && !isDatabaseBinding(binding),
+    ),
+    declarations: options.definition.handlers ?? {},
+    isAuthorizedAsync: async (binding, request) => isAuthorizedAsync(binding, request, options),
+  });
+
+  return createApiRuntime({ definition: options.definition, handlers, subscriptions });
 }
 
 /*** Resolve every declared operation before exposing the API runtime. */

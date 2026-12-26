@@ -6,7 +6,9 @@ import type {
   ApiRequest,
   ApiResponse,
   ApiRuntime,
+  ApiSubscriptionRegistry,
 } from '../../types/api.js';
+import { openApiSubscriptionAsync } from '../subscriptions/openApiSubscriptionAsync.js';
 
 import { resolveApiOperationBindings } from './resolveApiOperationBindings.js';
 
@@ -14,6 +16,7 @@ import { resolveApiOperationBindings } from './resolveApiOperationBindings.js';
 export function createApiRuntime(input: {
   readonly definition: InternalRestApiDefinition;
   readonly handlers: ApiHandlerRegistry;
+  readonly subscriptions?: ApiSubscriptionRegistry;
 }): ApiRuntime {
   const bindings = resolveApiOperationBindings(input.definition);
   const bindingsByOperation = new Map(bindings.map((binding) => [binding.operationId, binding]));
@@ -24,6 +27,8 @@ export function createApiRuntime(input: {
     getBinding: (operationId) => bindingsByOperation.get(operationId),
     dispatchAsync: async (request) =>
       dispatchApiRequestAsync(request, bindingsByOperation, input.handlers),
+    subscribeAsync: async (subscribeInput) =>
+      openApiSubscriptionAsync(subscribeInput, input.subscriptions ?? {}),
   };
 }
 
