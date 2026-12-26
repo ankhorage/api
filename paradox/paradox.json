@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.10.0",
+      "value": "v0.11.0",
       "color": "cb3837"
     },
     {
@@ -180,6 +180,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/database/coerceDatabaseFieldValue.ts",
+        "src/features/database/materializeGeneratedDatabaseValues.ts",
         "src/features/database/parseDatabaseSelectQuery.ts",
         "src/features/database/validateDatabaseValues.ts",
         "src/types/api.ts",
@@ -214,6 +215,26 @@
       "dependencies": [],
       "exports": [
         "matchesDataSchema"
+      ]
+    },
+    {
+      "path": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "src/features/database/validateDatabaseValues.ts",
+        "src/types/database.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/database/materializeGeneratedDatabaseValues.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/database.ts"
+      ],
+      "exports": [
+        "materializeGeneratedDatabaseValues"
       ]
     },
     {
@@ -2146,7 +2167,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -2157,7 +2178,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -2168,7 +2189,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
@@ -2179,7 +2200,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 79,
+        "line": 83,
         "column": 1
       }
     },
@@ -2190,7 +2211,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 98,
+        "line": 102,
         "column": 1
       }
     },
@@ -2201,7 +2222,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 137,
+        "line": 141,
         "column": 1
       }
     },
@@ -2212,7 +2233,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 142,
+        "line": 146,
         "column": 1
       }
     },
@@ -2223,7 +2244,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 157,
+        "line": 161,
         "column": 1
       }
     },
@@ -2234,7 +2255,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 169,
+        "line": 173,
         "column": 1
       }
     },
@@ -2245,7 +2266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 185,
+        "line": 189,
         "column": 1
       }
     },
@@ -2256,7 +2277,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 191,
+        "line": 195,
         "column": 1
       }
     },
@@ -2267,7 +2288,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/createDatabaseOperationHandler.ts",
-        "line": 196,
+        "line": 200,
         "column": 1
       }
     },
@@ -2477,6 +2498,83 @@
       "sourceLocation": {
         "filePath": "src/features/database/matchesDataSchema.ts",
         "line": 148,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectGeneratedRecord",
+      "description": "Check generated server fields and the unchanged scientific measurement timestamp.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Identify one materialized database record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecordList",
+      "description": "Identify a materialized bulk database insert.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeGeneratedDatabaseValues",
+      "description": "Add declared server-owned UUIDs and UTC receipt times to authorized insert values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecordList",
+      "description": "Distinguish a validated bulk insert from one validated record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeRecord",
+      "description": "Materialize the generated fields for one already validated record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "generatedOnInsertValue",
+      "description": "Generate the one server value described by a declared insert-generation contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "line": 29,
         "column": 1
       }
     },
@@ -2740,7 +2838,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/validateDatabaseValues.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       }
     },
@@ -2751,7 +2849,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/validateDatabaseValues.ts",
-        "line": 100,
+        "line": 104,
         "column": 1
       }
     },
@@ -2762,7 +2860,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/validateDatabaseValues.ts",
-        "line": 118,
+        "line": 122,
         "column": 1
       }
     },
@@ -2773,7 +2871,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/database/validateDatabaseValues.ts",
-        "line": 123,
+        "line": 127,
         "column": 1
       }
     },
@@ -3647,6 +3745,11 @@
       },
       {
         "fromPath": "src/features/database/createDatabaseOperationHandler.ts",
+        "toPath": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromPath": "src/features/database/createDatabaseOperationHandler.ts",
         "toPath": "src/features/database/parseDatabaseSelectQuery.ts",
         "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
       },
@@ -3679,6 +3782,26 @@
         "fromPath": "src/features/database/executeDatabaseOperations.test.ts",
         "toPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
         "sourcePath": "src/features/database/executeDatabaseOperations.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toPath": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toPath": "src/features/database/validateDatabaseValues.ts",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromPath": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "toPath": "src/types/database.ts",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.ts"
       },
       {
         "fromPath": "src/features/database/parseDatabaseSelectQuery.ts",
@@ -3955,6 +4078,12 @@
         "fromSymbol": "executeAsync",
         "toSymbol": "validateDatabaseValues",
         "callExpression": "validateDatabaseValues",
+        "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "materializeGeneratedDatabaseValues",
+        "callExpression": "materializeGeneratedDatabaseValues",
         "sourcePath": "src/features/database/createDatabaseOperationHandler.ts"
       },
       {
@@ -4304,6 +4433,78 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/database/matchesDataSchema.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toSymbol": "validateDatabaseValues",
+        "callExpression": "validateDatabaseValues",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toSymbol": "expectGeneratedRecord",
+        "callExpression": "expectGeneratedRecord",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toSymbol": "materializeGeneratedDatabaseValues",
+        "callExpression": "materializeGeneratedDatabaseValues",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.test.ts",
+        "toSymbol": "isRecordList",
+        "callExpression": "isRecordList",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "expectGeneratedRecord",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "expectGeneratedRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.test.ts"
+      },
+      {
+        "fromSymbol": "materializeGeneratedDatabaseValues",
+        "toSymbol": "isRecordList",
+        "callExpression": "isRecordList",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "toSymbol": "materializeRecord",
+        "callExpression": "materializeRecord",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "materializeGeneratedDatabaseValues",
+        "toSymbol": "materializeRecord",
+        "callExpression": "materializeRecord",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.ts"
+      },
+      {
+        "fromSymbol": "src/features/database/materializeGeneratedDatabaseValues.ts",
+        "toSymbol": "generatedOnInsertValue",
+        "callExpression": "generatedOnInsertValue",
+        "sourcePath": "src/features/database/materializeGeneratedDatabaseValues.ts"
       },
       {
         "fromSymbol": "parseDatabaseSelectQuery",

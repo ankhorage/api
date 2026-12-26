@@ -157,6 +157,16 @@
       <small>10 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/materializeGeneratedDatabaseValues.test.ts">
+      src/features/database/materializeGeneratedDatabaseValues.test.ts
+      <small>3 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/database/materializeGeneratedDatabaseValues.ts">
+      src/features/database/materializeGeneratedDatabaseValues.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/database/parseDatabaseSelectQuery.ts">
       src/features/database/parseDatabaseSelectQuery.ts
       <small>12 functions</small>
@@ -258,7 +268,7 @@
       <div class="summary">
         <div><strong>39</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>32</strong><span class="muted">modules</span></div>
+        <div><strong>34</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -335,10 +345,10 @@ responses at the transport edge while this runtime owns operation lookup and dis
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/database.ts</code></p>
     <p><strong>Exports:</strong> <code>collectDatabaseInputResults</code></p>
-  </article><article class="item" data-search="src/features/database/createDatabaseOperationHandler.ts src/features/database/coerceDatabaseFieldValue.ts src/features/database/parseDatabaseSelectQuery.ts src/features/database/validateDatabaseValues.ts src/types/api.ts src/types/database.ts createDatabaseOperationHandler">
+  </article><article class="item" data-search="src/features/database/createDatabaseOperationHandler.ts src/features/database/coerceDatabaseFieldValue.ts src/features/database/materializeGeneratedDatabaseValues.ts src/features/database/parseDatabaseSelectQuery.ts src/features/database/validateDatabaseValues.ts src/types/api.ts src/types/database.ts createDatabaseOperationHandler">
     <h3>src/features/database/createDatabaseOperationHandler.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/database/coerceDatabaseFieldValue.ts</code>, <code>src/features/database/parseDatabaseSelectQuery.ts</code>, <code>src/features/database/validateDatabaseValues.ts</code>, <code>src/types/api.ts</code>, <code>src/types/database.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/database/coerceDatabaseFieldValue.ts</code>, <code>src/features/database/materializeGeneratedDatabaseValues.ts</code>, <code>src/features/database/parseDatabaseSelectQuery.ts</code>, <code>src/features/database/validateDatabaseValues.ts</code>, <code>src/types/api.ts</code>, <code>src/types/database.ts</code></p>
     <p><strong>Exports:</strong> <code>createDatabaseOperationHandler</code></p>
   </article><article class="item" data-search="src/features/database/declaredRequestSchema.test.ts src/features/database/matchesDataSchema.ts src/features/execution/composeAuthorizedApiRuntime.ts src/types/api.ts">
     <h3>src/features/database/declaredRequestSchema.test.ts</h3>
@@ -355,6 +365,16 @@ responses at the transport edge while this runtime owns operation lookup and dis
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>matchesDataSchema</code></p>
+  </article><article class="item" data-search="src/features/database/materializeGeneratedDatabaseValues.test.ts src/features/database/materializeGeneratedDatabaseValues.ts src/features/database/validateDatabaseValues.ts src/types/database.ts">
+    <h3>src/features/database/materializeGeneratedDatabaseValues.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/database/materializeGeneratedDatabaseValues.ts</code>, <code>src/features/database/validateDatabaseValues.ts</code>, <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/database/materializeGeneratedDatabaseValues.ts src/types/database.ts materializeGeneratedDatabaseValues">
+    <h3>src/features/database/materializeGeneratedDatabaseValues.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/database.ts</code></p>
+    <p><strong>Exports:</strong> <code>materializeGeneratedDatabaseValues</code></p>
   </article><article class="item" data-search="src/features/database/parseDatabaseSelectQuery.ts src/features/database/coerceDatabaseFieldValue.ts src/features/database/collectDatabaseInputResults.ts src/types/api.ts src/types/database.ts parseDatabaseSelectQuery">
     <h3>src/features/database/parseDatabaseSelectQuery.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1675,6 +1695,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_database_createDatabaseOperationHandler_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
@@ -1690,6 +1711,14 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
   module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_materializeGeneratedDatabaseValues_test_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_types_database_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_database_parseDatabaseSelectQuery_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
@@ -1803,6 +1832,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_createDatabaseOperationHandler_ts[&quot;src/features/database/createDatabaseOperationHandler.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_database_createDatabaseOperationHandler_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
@@ -1818,6 +1848,14 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
   module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_database_matchesDataSchema_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.test.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_materializeGeneratedDatabaseValues_test_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_types_database_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.ts&quot;]
+  package__ankhorage_api -.-&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
   package__ankhorage_api -.-&gt; module_src_features_database_parseDatabaseSelectQuery_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
@@ -1922,6 +1960,8 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
   module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
   module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.test.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.ts&quot;]
   module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
@@ -1949,6 +1989,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_types_database_ts
   module_src_features_database_collectDatabaseInputResults_ts --&gt; module_src_types_database_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
@@ -1958,6 +1999,10 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_types_api_ts
   module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_types_database_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_api_ts
@@ -2016,6 +2061,8 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
   module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
   module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.test.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.ts&quot;]
   module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
@@ -2043,6 +2090,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_coerceDatabaseFieldValue_ts --&gt; module_src_types_database_ts
   module_src_features_database_collectDatabaseInputResults_ts --&gt; module_src_types_database_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
+  module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_parseDatabaseSelectQuery_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_features_database_validateDatabaseValues_ts
   module_src_features_database_createDatabaseOperationHandler_ts --&gt; module_src_types_api_ts
@@ -2052,6 +2100,10 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_declaredRequestSchema_test_ts --&gt; module_src_types_api_ts
   module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_database_executeDatabaseOperations_test_ts --&gt; module_src_types_api_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_materializeGeneratedDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_features_database_validateDatabaseValues_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts --&gt; module_src_types_database_ts
+  module_src_features_database_materializeGeneratedDatabaseValues_ts --&gt; module_src_types_database_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_coerceDatabaseFieldValue_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_features_database_collectDatabaseInputResults_ts
   module_src_features_database_parseDatabaseSelectQuery_ts --&gt; module_src_types_api_ts
@@ -2112,6 +2164,8 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
   module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
   module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.test.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.ts&quot;]
   module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
@@ -2275,6 +2329,8 @@ credentials, authorization, validation, and caller-safe result projection.</p>
   module_src_features_database_declaredRequestSchema_test_ts[&quot;src/features/database/declaredRequestSchema.test.ts&quot;]
   module_src_features_database_executeDatabaseOperations_test_ts[&quot;src/features/database/executeDatabaseOperations.test.ts&quot;]
   module_src_features_database_matchesDataSchema_ts[&quot;src/features/database/matchesDataSchema.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_test_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.test.ts&quot;]
+  module_src_features_database_materializeGeneratedDatabaseValues_ts[&quot;src/features/database/materializeGeneratedDatabaseValues.ts&quot;]
   module_src_features_database_parseDatabaseSelectQuery_ts[&quot;src/features/database/parseDatabaseSelectQuery.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_test_ts[&quot;src/features/database/resolveDatabaseApiHandler.test.ts&quot;]
   module_src_features_database_resolveDatabaseApiHandler_ts[&quot;src/features/database/resolveDatabaseApiHandler.ts&quot;]
@@ -2558,7 +2614,7 @@ credentials, authorization, validation, and caller-safe result projection.</p>
       <h2>src/features/database/createDatabaseOperationHandler.ts</h2>
       <article class="item" data-search="createDatabaseOperationHandler src/features/database/createDatabaseOperationHandler.ts Create the generic handler that executes one declared database operation through `DbAdapter`.&#10;&#10;The adapter method is chosen from the declared intent and the allowed operations. Responses&#10;reflect the adapter result only: failures are never reported as success, and affected-row&#10;semantics are claimed only when the adapter declares the optional `returning` capability.">
     <h3>createDatabaseOperationHandler</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:23:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:24:1</code></p>
     <p>Create the generic handler that executes one declared database operation through `DbAdapter`.
 
 The adapter method is chosen from the declared intent and the allowed operations. Responses
@@ -2567,57 +2623,57 @@ semantics are claimed only when the adapter declares the optional `returning` ca
     
   </article><article class="item" data-search="selectOperation src/features/database/createDatabaseOperationHandler.ts Choose the adapter operation for a request from its intent and allowed operations.">
     <h3>selectOperation</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:37:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:38:1</code></p>
     <p>Choose the adapter operation for a request from its intent and allowed operations.</p>
     
   </article><article class="item" data-search="executeAsync src/features/database/createDatabaseOperationHandler.ts Validate the request for one operation and run it against the adapter.">
     <h3>executeAsync</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:58:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:59:1</code></p>
     <p>Validate the request for one operation and run it against the adapter.</p>
     
   </article><article class="item" data-search="selectAsync src/features/database/createDatabaseOperationHandler.ts Run a filtered, sorted and paged select with the declared columns only.">
     <h3>selectAsync</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:79:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:83:1</code></p>
     <p>Run a filtered, sorted and paged select with the declared columns only.</p>
     
   </article><article class="item" data-search="executeByIdAsync src/features/database/createDatabaseOperationHandler.ts Run findById, update or delete for the record addressed by the route id.">
     <h3>executeByIdAsync</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:98:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:102:1</code></p>
     <p>Run findById, update or delete for the record addressed by the route id.</p>
     
   </article><article class="item" data-search="rejected src/features/database/createDatabaseOperationHandler.ts Create the caller-safe response for rejected input.">
     <h3>rejected</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:137:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:141:1</code></p>
     <p>Create the caller-safe response for rejected input.</p>
     
   </article><article class="item" data-search="resolveId src/features/database/createDatabaseOperationHandler.ts Resolve the record identifier from the route parameter using the declared id field type.">
     <h3>resolveId</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:142:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:146:1</code></p>
     <p>Resolve the record identifier from the route parameter using the declared id field type.</p>
     
   </article><article class="item" data-search="rowsResponse src/features/database/createDatabaseOperationHandler.ts Report a list result; insert may legitimately return no rows when `returning` is unsupported.">
     <h3>rowsResponse</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:157:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:161:1</code></p>
     <p>Report a list result; insert may legitimately return no rows when `returning` is unsupported.</p>
     
   </article><article class="item" data-search="affectedResponse src/features/database/createDatabaseOperationHandler.ts Report an id-targeted update or delete without claiming rows the adapter did not report.">
     <h3>affectedResponse</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:169:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:173:1</code></p>
     <p>Report an id-targeted update or delete without claiming rows the adapter did not report.</p>
     
   </article><article class="item" data-search="project src/features/database/createDatabaseOperationHandler.ts Restrict a returned row to the declared collection fields.">
     <h3>project</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:185:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:189:1</code></p>
     <p>Restrict a returned row to the declared collection fields.</p>
     
   </article><article class="item" data-search="failureResponse src/features/database/createDatabaseOperationHandler.ts Hide adapter error details from callers while preserving an honest failure status.">
     <h3>failureResponse</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:191:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:195:1</code></p>
     <p>Hide adapter error details from callers while preserving an honest failure status.</p>
     
   </article><article class="item" data-search="errorResponse src/features/database/createDatabaseOperationHandler.ts Create one deterministic error response.">
     <h3>errorResponse</h3>
-    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:196:1</code></p>
+    <p class="muted"><code>src/features/database/createDatabaseOperationHandler.ts:200:1</code></p>
     <p>Create one deterministic error response.</p>
     
   </article>
@@ -2733,6 +2789,51 @@ references fail closed. Annotation-only keywords such as `format` are not enforc
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/database/matchesDataSchema.ts:148:1</code></p>
     <p>Accept only non-array JSON objects.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-materializegenerateddatabasevalues-test-ts" class="view" data-view="src/features/database/materializeGeneratedDatabaseValues.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/materializeGeneratedDatabaseValues.test.ts</h2>
+      <article class="item" data-search="expectGeneratedRecord src/features/database/materializeGeneratedDatabaseValues.test.ts Check generated server fields and the unchanged scientific measurement timestamp.">
+    <h3>expectGeneratedRecord</h3>
+    <p class="muted"><code>src/features/database/materializeGeneratedDatabaseValues.test.ts:69:1</code></p>
+    <p>Check generated server fields and the unchanged scientific measurement timestamp.</p>
+    
+  </article><article class="item" data-search="isRecord src/features/database/materializeGeneratedDatabaseValues.test.ts Identify one materialized database record.">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/features/database/materializeGeneratedDatabaseValues.test.ts:80:1</code></p>
+    <p>Identify one materialized database record.</p>
+    
+  </article><article class="item" data-search="isRecordList src/features/database/materializeGeneratedDatabaseValues.test.ts Identify a materialized bulk database insert.">
+    <h3>isRecordList</h3>
+    <p class="muted"><code>src/features/database/materializeGeneratedDatabaseValues.test.ts:85:1</code></p>
+    <p>Identify a materialized bulk database insert.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-database-materializegenerateddatabasevalues-ts" class="view" data-view="src/features/database/materializeGeneratedDatabaseValues.ts" hidden>
+    <section class="panel">
+      <h2>src/features/database/materializeGeneratedDatabaseValues.ts</h2>
+      <article class="item" data-search="materializeGeneratedDatabaseValues src/features/database/materializeGeneratedDatabaseValues.ts Add declared server-owned UUIDs and UTC receipt times to authorized insert values.">
+    <h3>materializeGeneratedDatabaseValues</h3>
+    <p class="muted"><code>src/features/database/materializeGeneratedDatabaseValues.ts:6:1</code></p>
+    <p>Add declared server-owned UUIDs and UTC receipt times to authorized insert values.</p>
+    
+  </article><article class="item" data-search="isRecordList src/features/database/materializeGeneratedDatabaseValues.ts Distinguish a validated bulk insert from one validated record.">
+    <h3>isRecordList</h3>
+    <p class="muted"><code>src/features/database/materializeGeneratedDatabaseValues.ts:16:1</code></p>
+    <p>Distinguish a validated bulk insert from one validated record.</p>
+    
+  </article><article class="item" data-search="materializeRecord src/features/database/materializeGeneratedDatabaseValues.ts Materialize the generated fields for one already validated record.">
+    <h3>materializeRecord</h3>
+    <p class="muted"><code>src/features/database/materializeGeneratedDatabaseValues.ts:21:1</code></p>
+    <p>Materialize the generated fields for one already validated record.</p>
+    
+  </article><article class="item" data-search="generatedOnInsertValue src/features/database/materializeGeneratedDatabaseValues.ts Generate the one server value described by a declared insert-generation contract.">
+    <h3>generatedOnInsertValue</h3>
+    <p class="muted"><code>src/features/database/materializeGeneratedDatabaseValues.ts:29:1</code></p>
+    <p>Generate the one server value described by a declared insert-generation contract.</p>
     
   </article>
     </section>
@@ -2892,22 +2993,22 @@ request schema must hold in addition to the collection field declarations.</p>
     
   </article><article class="item" data-search="validateEntry src/features/database/validateDatabaseValues.ts Validate one name/value pair and return it unchanged when it satisfies its declaration.">
     <h3>validateEntry</h3>
-    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:78:1</code></p>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:79:1</code></p>
     <p>Validate one name/value pair and return it unchanged when it satisfies its declaration.</p>
     
   </article><article class="item" data-search="matchesFieldType src/features/database/validateDatabaseValues.ts Check one JSON value against the declared field type.">
     <h3>matchesFieldType</h3>
-    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:100:1</code></p>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:104:1</code></p>
     <p>Check one JSON value against the declared field type.</p>
     
   </article><article class="item" data-search="isPlainObject src/features/database/validateDatabaseValues.ts Accept only non-array JSON objects.">
     <h3>isPlainObject</h3>
-    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:118:1</code></p>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:122:1</code></p>
     <p>Accept only non-array JSON objects.</p>
     
   </article><article class="item" data-search="invalid src/features/database/validateDatabaseValues.ts Create one deterministic validation failure.">
     <h3>invalid</h3>
-    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:123:1</code></p>
+    <p class="muted"><code>src/features/database/validateDatabaseValues.ts:127:1</code></p>
     <p>Create one deterministic validation failure.</p>
     
   </article>

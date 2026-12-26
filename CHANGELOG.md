@@ -1,5 +1,11 @@
 # @ankhorage/api
 
+## 0.11.0
+
+### Minor Changes
+
+- 09960af: Materialize declared server-generated database insert fields after authorization.
+
 ## 0.10.0
 
 ### Minor Changes
