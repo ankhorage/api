@@ -78,6 +78,7 @@ graph TD
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_database_resolveDatabaseApiHandler_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_execution_resolveApiOperationBindings_ts
+  module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_types_api_ts
   module_src_features_execution_createApiRuntime_test_ts["src/features/execution/createApiRuntime.test.ts"]
   package__ankhorage_api -.-> module_src_features_execution_createApiRuntime_test_ts
@@ -88,6 +89,7 @@ graph TD
   module_src_features_execution_createApiRuntime_ts["src/features/execution/createApiRuntime.ts"]
   package__ankhorage_api -.-> module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_createApiRuntime_ts --> module_src_features_execution_resolveApiOperationBindings_ts
+  module_src_features_execution_createApiRuntime_ts --> module_src_features_subscriptions_openApiSubscriptionAsync_ts
   module_src_features_execution_createApiRuntime_ts --> module_src_types_api_ts
   module_src_features_execution_createApiTransportHandler_test_ts["src/features/execution/createApiTransportHandler.test.ts"]
   package__ankhorage_api -.-> module_src_features_execution_createApiTransportHandler_test_ts
@@ -125,6 +127,17 @@ graph TD
   module_src_features_execution_resolveApiOperationBindings_ts["src/features/execution/resolveApiOperationBindings.ts"]
   package__ankhorage_api -.-> module_src_features_execution_resolveApiOperationBindings_ts
   module_src_features_execution_resolveApiOperationBindings_ts --> module_src_types_api_ts
+  module_src_features_subscriptions_apiSubscriptions_test_ts["src/features/subscriptions/apiSubscriptions.test.ts"]
+  package__ankhorage_api -.-> module_src_features_subscriptions_apiSubscriptions_test_ts
+  module_src_features_subscriptions_apiSubscriptions_test_ts --> module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_subscriptions_apiSubscriptions_test_ts --> module_src_features_execution_createApiRuntime_ts
+  module_src_features_subscriptions_apiSubscriptions_test_ts --> module_src_types_api_ts
+  module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts["src/features/subscriptions/createAuthorizedApiSubscriptions.ts"]
+  package__ankhorage_api -.-> module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts
+  module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts --> module_src_types_api_ts
+  module_src_features_subscriptions_openApiSubscriptionAsync_ts["src/features/subscriptions/openApiSubscriptionAsync.ts"]
+  package__ankhorage_api -.-> module_src_features_subscriptions_openApiSubscriptionAsync_ts
+  module_src_features_subscriptions_openApiSubscriptionAsync_ts --> module_src_types_api_ts
   module_src_types_api_ts["src/types/api.ts"]
   package__ankhorage_api -.-> module_src_types_api_ts
   module_src_types_database_ts["src/types/database.ts"]

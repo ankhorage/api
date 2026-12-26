@@ -30,6 +30,9 @@ graph LR
   module_src_features_execution_projectApiCapabilities_ts["src/features/execution/projectApiCapabilities.ts"]
   module_src_features_execution_readWorkerBrokerRequestAsync_ts["src/features/execution/readWorkerBrokerRequestAsync.ts"]
   module_src_features_execution_resolveApiOperationBindings_ts["src/features/execution/resolveApiOperationBindings.ts"]
+  module_src_features_subscriptions_apiSubscriptions_test_ts["src/features/subscriptions/apiSubscriptions.test.ts"]
+  module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts["src/features/subscriptions/createAuthorizedApiSubscriptions.ts"]
+  module_src_features_subscriptions_openApiSubscriptionAsync_ts["src/features/subscriptions/openApiSubscriptionAsync.ts"]
   module_src_types_api_ts["src/types/api.ts"]
   module_src_types_database_ts["src/types/database.ts"]
   module_src_types_worker_ts["src/types/worker.ts"]
@@ -72,12 +75,14 @@ graph LR
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_database_resolveDatabaseApiHandler_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_execution_resolveApiOperationBindings_ts
+  module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts
   module_src_features_execution_composeAuthorizedApiRuntime_ts --> module_src_types_api_ts
   module_src_features_execution_createApiRuntime_test_ts --> module_src_features_execution_composeAuthorizedApiRuntime_ts
   module_src_features_execution_createApiRuntime_test_ts --> module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_createApiRuntime_test_ts --> module_src_features_execution_resolveApiOperationBindings_ts
   module_src_features_execution_createApiRuntime_test_ts --> module_src_types_api_ts
   module_src_features_execution_createApiRuntime_ts --> module_src_features_execution_resolveApiOperationBindings_ts
+  module_src_features_execution_createApiRuntime_ts --> module_src_features_subscriptions_openApiSubscriptionAsync_ts
   module_src_features_execution_createApiRuntime_ts --> module_src_types_api_ts
   module_src_features_execution_createApiTransportHandler_test_ts --> module_src_features_execution_createApiRuntime_ts
   module_src_features_execution_createApiTransportHandler_test_ts --> module_src_features_execution_createApiTransportHandler_ts
@@ -95,4 +100,9 @@ graph LR
   module_src_features_execution_projectApiCapabilities_test_ts --> module_src_features_execution_projectApiCapabilities_ts
   module_src_features_execution_readWorkerBrokerRequestAsync_ts --> module_src_types_api_ts
   module_src_features_execution_resolveApiOperationBindings_ts --> module_src_types_api_ts
+  module_src_features_subscriptions_apiSubscriptions_test_ts --> module_src_features_execution_composeAuthorizedApiRuntime_ts
+  module_src_features_subscriptions_apiSubscriptions_test_ts --> module_src_features_execution_createApiRuntime_ts
+  module_src_features_subscriptions_apiSubscriptions_test_ts --> module_src_types_api_ts
+  module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts --> module_src_types_api_ts
+  module_src_features_subscriptions_openApiSubscriptionAsync_ts --> module_src_types_api_ts
   module_src_types_worker_ts --> module_src_types_api_ts

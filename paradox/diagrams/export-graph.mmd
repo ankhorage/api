@@ -30,6 +30,9 @@ graph LR
   module_src_features_execution_projectApiCapabilities_ts["src/features/execution/projectApiCapabilities.ts"]
   module_src_features_execution_readWorkerBrokerRequestAsync_ts["src/features/execution/readWorkerBrokerRequestAsync.ts"]
   module_src_features_execution_resolveApiOperationBindings_ts["src/features/execution/resolveApiOperationBindings.ts"]
+  module_src_features_subscriptions_apiSubscriptions_test_ts["src/features/subscriptions/apiSubscriptions.test.ts"]
+  module_src_features_subscriptions_createAuthorizedApiSubscriptions_ts["src/features/subscriptions/createAuthorizedApiSubscriptions.ts"]
+  module_src_features_subscriptions_openApiSubscriptionAsync_ts["src/features/subscriptions/openApiSubscriptionAsync.ts"]
   module_src_types_api_ts["src/types/api.ts"]
   module_src_types_database_ts["src/types/database.ts"]
   module_src_types_worker_ts["src/types/worker.ts"]
@@ -74,6 +77,11 @@ graph LR
   module_src_types_api_ts --> export_ApiHandlerResolver
   export_ApiHandlerResponse["ApiHandlerResponse"]
   module_src_types_api_ts --> export_ApiHandlerResponse
+  export_ApiInvalidation["ApiInvalidation"]
+  module_src_types_api_ts --> export_ApiInvalidation
+  export_ApiInvalidationSource["ApiInvalidationSource"]
+  module_src_types_api_ts --> export_ApiInvalidationSource
+  export_ApiInvalidationSource -.-> export_ApiInvalidation
   export_ApiOperationBinding["ApiOperationBinding"]
   module_src_types_api_ts --> export_ApiOperationBinding
   export_ApiRequest["ApiRequest"]
@@ -85,6 +93,18 @@ graph LR
   export_ApiRuntime -.-> export_ApiOperationBinding
   export_ApiRuntime -.-> export_ApiRequest
   export_ApiRuntime -.-> export_ApiResponse
+  export_ApiRuntime -.-> export_ApiSubscribeInput
+  export_ApiRuntime -.-> export_ApiSubscriptionResult
+  export_ApiSubscribeInput["ApiSubscribeInput"]
+  module_src_types_api_ts --> export_ApiSubscribeInput
+  export_ApiSubscribeInput -.-> export_ApiInvalidation
+  export_ApiSubscribeInput -.-> export_ApiRequest
+  export_ApiSubscriptionHandler["ApiSubscriptionHandler"]
+  module_src_types_api_ts --> export_ApiSubscriptionHandler
+  export_ApiSubscriptionRegistry["ApiSubscriptionRegistry"]
+  module_src_types_api_ts --> export_ApiSubscriptionRegistry
+  export_ApiSubscriptionResult["ApiSubscriptionResult"]
+  module_src_types_api_ts --> export_ApiSubscriptionResult
   export_ApiTransportAdapter["ApiTransportAdapter"]
   module_src_types_api_ts --> export_ApiTransportAdapter
   export_ApiTransportAdapter -.-> export_ApiOperationBinding
@@ -102,10 +122,12 @@ graph LR
   export_ComposeAuthorizedApiRuntimeOptions -.-> export_ApiCompositionContext
   export_ComposeAuthorizedApiRuntimeOptions -.-> export_ApiDatabaseComposition
   export_ComposeAuthorizedApiRuntimeOptions -.-> export_ApiHandlerResolver
+  export_ComposeAuthorizedApiRuntimeOptions -.-> export_ApiSubscriptionHandler
   export_createApiRuntime["createApiRuntime"]
   module_src_features_execution_createApiRuntime_ts --> export_createApiRuntime
   export_createApiRuntime -.-> export_ApiHandlerRegistry
   export_createApiRuntime -.-> export_ApiRuntime
+  export_createApiRuntime -.-> export_ApiSubscriptionRegistry
   export_createApiTransportHandler["createApiTransportHandler"]
   module_src_features_execution_createApiTransportHandler_ts --> export_createApiTransportHandler
   export_createApiTransportHandler -.-> export_ApiOperationBinding

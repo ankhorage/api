@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.11.0",
+      "value": "v0.12.0",
       "color": "cb3837"
     },
     {
@@ -111,10 +111,16 @@
         "ApiHandlerResolutionRequest",
         "ApiHandlerResolver",
         "ApiHandlerResponse",
+        "ApiInvalidation",
+        "ApiInvalidationSource",
         "ApiOperationBinding",
         "ApiRequest",
         "ApiResponse",
         "ApiRuntime",
+        "ApiSubscribeInput",
+        "ApiSubscriptionHandler",
+        "ApiSubscriptionRegistry",
+        "ApiSubscriptionResult",
         "ApiTransportAdapter",
         "CAPABILITIES",
         "composeAuthorizedApiRuntime",
@@ -311,6 +317,7 @@
         "src/features/database/resolveDatabaseApiHandler.ts",
         "src/features/execution/createApiRuntime.ts",
         "src/features/execution/resolveApiOperationBindings.ts",
+        "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
         "src/types/api.ts"
       ],
       "exports": [
@@ -333,6 +340,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/execution/resolveApiOperationBindings.ts",
+        "src/features/subscriptions/openApiSubscriptionAsync.ts",
         "src/types/api.ts"
       ],
       "exports": [
@@ -437,6 +445,36 @@
       ]
     },
     {
+      "path": "src/features/subscriptions/apiSubscriptions.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "src/features/execution/createApiRuntime.ts",
+        "src/types/api.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/api.ts"
+      ],
+      "exports": [
+        "createAuthorizedApiSubscriptions"
+      ]
+    },
+    {
+      "path": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/api.ts"
+      ],
+      "exports": [
+        "openApiSubscriptionAsync"
+      ]
+    },
+    {
       "path": "src/types/api.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -455,10 +493,16 @@
         "ApiHandlerResolutionRequest",
         "ApiHandlerResolver",
         "ApiHandlerResponse",
+        "ApiInvalidation",
+        "ApiInvalidationSource",
         "ApiOperationBinding",
         "ApiRequest",
         "ApiResponse",
         "ApiRuntime",
+        "ApiSubscribeInput",
+        "ApiSubscriptionHandler",
+        "ApiSubscriptionRegistry",
+        "ApiSubscriptionResult",
         "ApiTransportAdapter",
         "ComposeAuthorizedApiRuntimeOptions",
         "CreateTrustedExternalApiBrokerOptions",
@@ -1029,6 +1073,68 @@
       "structuredRows": []
     },
     {
+      "name": "ApiInvalidation",
+      "title": null,
+      "description": "Name the read capabilities whose previous results are no longer authoritative. No data.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 116,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "capabilities",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApiInvalidationSource",
+      "title": null,
+      "description": "Host-owned invalidation source that is already scoped to one subscriber.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 121,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [
+        "ApiInvalidation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "subscribe",
+          "kind": "property",
+          "type": "(listener: (invalidation: ApiInvalidation) => void) => () => void",
+          "required": true,
+          "description": "Register a listener and return the function that removes it."
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ApiOperationBinding",
       "title": null,
       "description": null,
@@ -1213,7 +1319,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 124,
+        "line": 159,
         "column": 1
       },
       "exportPaths": [
@@ -1222,7 +1328,9 @@
       "relatedSymbols": [
         "ApiOperationBinding",
         "ApiRequest",
-        "ApiResponse"
+        "ApiResponse",
+        "ApiSubscribeInput",
+        "ApiSubscriptionResult"
       ],
       "signatures": [],
       "members": [
@@ -1253,8 +1361,128 @@
           "type": "(operationId: string) => ApiOperationBinding | undefined",
           "required": true,
           "description": null
+        },
+        {
+          "name": "subscribeAsync",
+          "kind": "method",
+          "type": "(input: ApiSubscribeInput) => Promise<ApiSubscriptionResult>",
+          "required": true,
+          "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApiSubscribeInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 136,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [
+        "ApiInvalidation",
+        "ApiRequest"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "listener",
+          "kind": "property",
+          "type": "(invalidation: ApiInvalidation) => void",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "request",
+          "kind": "property",
+          "type": "ApiRequest",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "signal",
+          "kind": "property",
+          "type": "AbortSignal",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApiSubscriptionHandler",
+      "title": null,
+      "description": "Resolve the source for one subscribe request, whose `operationId` names the subscription.\nResolving `undefined` denies the subscription.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 130,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ApiSubscriptionRegistry",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 134,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ApiSubscriptionResult",
+      "title": null,
+      "description": "An accepted subscription is disposable; a rejected one carries the normalized response.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/api.ts",
+      "sourceLocation": {
+        "filePath": "src/types/api.ts",
+        "line": 144,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/api.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -1268,7 +1496,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 131,
+        "line": 167,
         "column": 1
       },
       "exportPaths": [
@@ -1323,7 +1551,7 @@
     {
       "name": "composeAuthorizedApiRuntime",
       "title": null,
-      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
+      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.\n\nRegistered subscriptions may only name declared read capabilities that the same policy permits\nthe subscriber to read, checked when subscribing and again for every delivery.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -1331,7 +1559,7 @@
       "modulePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 21,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -1370,7 +1598,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 115,
+        "line": 148,
         "column": 1
       },
       "exportPaths": [
@@ -1380,7 +1608,8 @@
         "ApiAuthorizationPolicy",
         "ApiCompositionContext",
         "ApiDatabaseComposition",
-        "ApiHandlerResolver"
+        "ApiHandlerResolver",
+        "ApiSubscriptionHandler"
       ],
       "signatures": [],
       "members": [
@@ -1418,6 +1647,13 @@
           "type": "ApiHandlerResolver",
           "required": true,
           "description": null
+        },
+        {
+          "name": "subscriptions",
+          "kind": "property",
+          "type": "Readonly<Record<string, ApiSubscriptionHandler>>",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -1433,7 +1669,7 @@
       "modulePath": "src/features/execution/createApiRuntime.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 14,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -1441,15 +1677,16 @@
       ],
       "relatedSymbols": [
         "ApiHandlerRegistry",
-        "ApiRuntime"
+        "ApiRuntime",
+        "ApiSubscriptionRegistry"
       ],
       "signatures": [
         {
-          "label": "(input: { readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; }) => ApiRuntime",
+          "label": "(input: { readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; readonly subscriptions?: ApiSubscriptionRegistry; }) => ApiRuntime",
           "parameters": [
             {
               "name": "input",
-              "type": "{ readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; }",
+              "type": "{ readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; readonly subscriptions?: ApiSubscriptionRegistry; }",
               "required": true,
               "description": null
             }
@@ -1565,7 +1802,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 204,
+        "line": 240,
         "column": 1
       },
       "exportPaths": [
@@ -1722,7 +1959,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 197,
+        "line": 233,
         "column": 1
       },
       "exportPaths": [
@@ -1756,7 +1993,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 191,
+        "line": 227,
         "column": 1
       },
       "exportPaths": [
@@ -1867,7 +2104,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 183,
+        "line": 219,
         "column": 1
       },
       "exportPaths": [
@@ -1901,7 +2138,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 141,
+        "line": 177,
         "column": 1
       },
       "exportPaths": [
@@ -1938,7 +2175,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 151,
+        "line": 187,
         "column": 1
       },
       "exportPaths": [
@@ -1989,7 +2226,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 173,
+        "line": 209,
         "column": 1
       },
       "exportPaths": [
@@ -2019,7 +2256,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 178,
+        "line": 214,
         "column": 1
       },
       "exportPaths": [
@@ -2056,7 +2293,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 159,
+        "line": 195,
         "column": 1
       },
       "exportPaths": [
@@ -2107,7 +2344,7 @@
       "modulePath": "src/types/api.ts",
       "sourceLocation": {
         "filePath": "src/types/api.ts",
-        "line": 167,
+        "line": 203,
         "column": 1
       },
       "exportPaths": [
@@ -2910,12 +3147,12 @@
     },
     {
       "name": "composeAuthorizedApiRuntime",
-      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
+      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.\n\nRegistered subscriptions may only name declared read capabilities that the same policy permits\nthe subscriber to read, checked when subscribing and again for every delivery.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 21,
+        "line": 25,
         "column": 1
       }
     },
@@ -2926,7 +3163,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 31,
+        "line": 44,
         "column": 1
       }
     },
@@ -2937,7 +3174,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 71,
+        "line": 84,
         "column": 1
       }
     },
@@ -2948,7 +3185,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 127,
+        "line": 140,
         "column": 1
       }
     },
@@ -2959,7 +3196,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 164,
+        "line": 177,
         "column": 1
       }
     },
@@ -2970,7 +3207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 180,
+        "line": 193,
         "column": 1
       }
     },
@@ -2981,7 +3218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 185,
+        "line": 198,
         "column": 1
       }
     },
@@ -2992,7 +3229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 204,
+        "line": 217,
         "column": 1
       }
     },
@@ -3003,7 +3240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 221,
+        "line": 234,
         "column": 1
       }
     },
@@ -3014,7 +3251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "line": 228,
+        "line": 241,
         "column": 1
       }
     },
@@ -3080,7 +3317,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 14,
+        "line": 16,
         "column": 1
       }
     },
@@ -3091,7 +3328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 31,
+        "line": 36,
         "column": 1
       }
     },
@@ -3102,7 +3339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 57,
+        "line": 62,
         "column": 1
       }
     },
@@ -3113,7 +3350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/createApiRuntime.ts",
-        "line": 66,
+        "line": 71,
         "column": 1
       }
     },
@@ -3591,6 +3828,149 @@
         "line": 45,
         "column": 1
       }
+    },
+    {
+      "name": "composeWith",
+      "description": "Compose the catalog-backed definition with one host source and mutable read grants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "line": 137,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSource",
+      "description": "Model a trusted host source and observe its listeners.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "line": 167,
+        "column": 1
+      }
+    },
+    {
+      "name": "registered",
+      "description": "Keep every registration distinct even when listeners are equal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "line": 177,
+        "column": 17
+      }
+    },
+    {
+      "name": "readCode",
+      "description": "Read the status and code of one rejected subscription.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "line": 197,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAuthorizedApiSubscriptions",
+      "description": "Wrap host subscriptions so they only reveal read capabilities the subscriber may read.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAuthorizedSubscription",
+      "description": "Deny the subscriber before resolving the host source unless it may read something.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "filterSource",
+      "description": "Re-authorize each delivery and forward only permitted capability names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "deliverAsync",
+      "description": "Forward a fresh object so that no other host field reaches the subscriber.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "line": 67,
+        "column": 13
+      }
+    },
+    {
+      "name": "selectPermittedAsync",
+      "description": "Keep the names whose declared read operation the existing authorization policy permits.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "openApiSubscriptionAsync",
+      "description": "Open one explicitly registered subscription and own its lifecycle.\n\nDisposal and transport disconnect remove the source listener exactly once, and nothing is\ndelivered afterwards.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "attachListener",
+      "description": "Attach the listener unless the transport already disconnected, and return its disposer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispose",
+      "description": "End this subscription; repeated calls have no effect.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+        "line": 38,
+        "column": 9
+      }
+    },
+    {
+      "name": "rejected",
+      "description": "Create one deterministic rejection that exposes no host diagnostics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+        "line": 67,
+        "column": 1
+      }
     }
   ],
   "sequenceScenarios": [
@@ -3599,7 +3979,7 @@
       "name": "composeAuthorizedApiRuntime",
       "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
       "symbolName": "composeAuthorizedApiRuntime",
-      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
+      "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.\n\nRegistered subscriptions may only name declared read capabilities that the same policy permits\nthe subscriber to read, checked when subscribing and again for every delivery.",
       "isReadme": false
     },
     {
@@ -3900,6 +4280,11 @@
       },
       {
         "fromPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "toPath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
         "toPath": "src/features/execution/createApiRuntime.ts",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
       },
@@ -3931,6 +4316,11 @@
       {
         "fromPath": "src/features/execution/createApiRuntime.ts",
         "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/execution/createApiRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/execution/createApiRuntime.ts",
+        "toPath": "src/features/subscriptions/openApiSubscriptionAsync.ts",
         "sourcePath": "src/features/execution/createApiRuntime.ts"
       },
       {
@@ -4017,6 +4407,31 @@
         "fromPath": "src/features/execution/resolveApiOperationBindings.ts",
         "toPath": "src/types/api.ts",
         "sourcePath": "src/features/execution/resolveApiOperationBindings.ts"
+      },
+      {
+        "fromPath": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromPath": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toPath": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromPath": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toPath": "src/features/execution/createApiRuntime.ts",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromPath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromPath": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+        "toPath": "src/types/api.ts",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
       }
     ],
     "calls": [
@@ -4820,6 +5235,30 @@
       },
       {
         "fromSymbol": "composeAuthorizedApiRuntime",
+        "toSymbol": "createAuthorizedApiSubscriptions",
+        "callExpression": "createAuthorizedApiSubscriptions",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "composeAuthorizedApiRuntime",
+        "toSymbol": "resolveApiOperationBindings",
+        "callExpression": "resolveApiOperationBindings",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
+        "toSymbol": "isDatabaseBinding",
+        "callExpression": "isDatabaseBinding",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "isAuthorizedAsync",
+        "toSymbol": "isAuthorizedAsync",
+        "callExpression": "isAuthorizedAsync",
+        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "composeAuthorizedApiRuntime",
         "toSymbol": "createApiRuntime",
         "callExpression": "createApiRuntime",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
@@ -4834,12 +5273,6 @@
         "fromSymbol": "resolveAuthorizedHandlers",
         "toSymbol": "resolveApiOperationBindings",
         "callExpression": "resolveApiOperationBindings",
-        "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
-      },
-      {
-        "fromSymbol": "src/features/execution/composeAuthorizedApiRuntime.ts",
-        "toSymbol": "isDatabaseBinding",
-        "callExpression": "isDatabaseBinding",
         "sourcePath": "src/features/execution/composeAuthorizedApiRuntime.ts"
       },
       {
@@ -4972,6 +5405,12 @@
         "fromSymbol": "dispatchAsync",
         "toSymbol": "dispatchApiRequestAsync",
         "callExpression": "dispatchApiRequestAsync",
+        "sourcePath": "src/features/execution/createApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "subscribeAsync",
+        "toSymbol": "openApiSubscriptionAsync",
+        "callExpression": "openApiSubscriptionAsync",
         "sourcePath": "src/features/execution/createApiRuntime.ts"
       },
       {
@@ -5501,6 +5940,204 @@
         "toSymbol": "joinRoutePath",
         "callExpression": "joinRoutePath",
         "sourcePath": "src/features/execution/resolveApiOperationBindings.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "createApiRuntime",
+        "callExpression": "createApiRuntime",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "subscribeAsync",
+        "callExpression": "runtime.subscribeAsync",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "createSource",
+        "callExpression": "createSource",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "composeWith",
+        "callExpression": "composeWith",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "emitAsync",
+        "callExpression": "host.emitAsync",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "readCode",
+        "callExpression": "readCode",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "resolved",
+        "callExpression": "host.resolved",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "size",
+        "callExpression": "host.size",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "dispose",
+        "callExpression": "disposed.dispose",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "removed",
+        "callExpression": "host.removed",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "runtime.dispatchAsync",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "composeWith",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "registered",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/apiSubscriptions.test.ts",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/subscriptions/apiSubscriptions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "toSymbol": "createAuthorizedSubscription",
+        "callExpression": "createAuthorizedSubscription",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "toSymbol": "selectPermittedAsync",
+        "callExpression": "selectPermittedAsync",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "toSymbol": "handler",
+        "callExpression": "handler",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "toSymbol": "filterSource",
+        "callExpression": "filterSource",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "deliverAsync",
+        "toSymbol": "selectPermittedAsync",
+        "callExpression": "selectPermittedAsync",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "deliverAsync",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "subscribe",
+        "callExpression": "source.subscribe",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "toSymbol": "deliverAsync",
+        "callExpression": "deliverAsync",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts",
+        "toSymbol": "isAuthorizedAsync",
+        "callExpression": "policy.isAuthorizedAsync",
+        "sourcePath": "src/features/subscriptions/createAuthorizedApiSubscriptions.ts"
+      },
+      {
+        "fromSymbol": "openApiSubscriptionAsync",
+        "toSymbol": "rejected",
+        "callExpression": "rejected",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "openApiSubscriptionAsync",
+        "toSymbol": "handler",
+        "callExpression": "handler",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "openApiSubscriptionAsync",
+        "toSymbol": "attachListener",
+        "callExpression": "attachListener",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "attachListener",
+        "toSymbol": "subscribe",
+        "callExpression": "source.subscribe",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/subscriptions/openApiSubscriptionAsync.ts",
+        "toSymbol": "unsubscribe",
+        "callExpression": "unsubscribe",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
+      },
+      {
+        "fromSymbol": "attachListener",
+        "toSymbol": "dispose",
+        "callExpression": "dispose",
+        "sourcePath": "src/features/subscriptions/openApiSubscriptionAsync.ts"
       }
     ],
     "typeReferences": [
@@ -5522,6 +6159,11 @@
       {
         "fromSymbol": "createApiRuntime",
         "toType": "ApiRuntime",
+        "sourcePath": "src/features/execution/createApiRuntime.ts"
+      },
+      {
+        "fromSymbol": "createApiRuntime",
+        "toType": "ApiSubscriptionRegistry",
         "sourcePath": "src/features/execution/createApiRuntime.ts"
       },
       {
@@ -5715,6 +6357,11 @@
         "sourcePath": "src/types/api.ts"
       },
       {
+        "fromSymbol": "ApiInvalidationSource",
+        "toType": "ApiInvalidation",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
         "fromSymbol": "ApiOperationBinding",
         "toType": "DataEndpointConfig",
         "sourcePath": "src/types/api.ts"
@@ -5766,7 +6413,32 @@
       },
       {
         "fromSymbol": "ApiRuntime",
+        "toType": "ApiSubscribeInput",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiRuntime",
+        "toType": "ApiSubscriptionResult",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiRuntime",
         "toType": "InternalRestApiDefinition",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiSubscribeInput",
+        "toType": "AbortSignal",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiSubscribeInput",
+        "toType": "ApiInvalidation",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ApiSubscribeInput",
+        "toType": "ApiRequest",
         "sourcePath": "src/types/api.ts"
       },
       {
@@ -5816,7 +6488,17 @@
       },
       {
         "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
+        "toType": "ApiSubscriptionHandler",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
         "toType": "InternalRestApiDefinition",
+        "sourcePath": "src/types/api.ts"
+      },
+      {
+        "fromSymbol": "ComposeAuthorizedApiRuntimeOptions",
+        "toType": "Readonly",
         "sourcePath": "src/types/api.ts"
       },
       {

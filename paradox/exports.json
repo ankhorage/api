@@ -533,6 +533,68 @@
     "structuredRows": []
   },
   {
+    "name": "ApiInvalidation",
+    "title": null,
+    "description": "Name the read capabilities whose previous results are no longer authoritative. No data.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 116,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "capabilities",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApiInvalidationSource",
+    "title": null,
+    "description": "Host-owned invalidation source that is already scoped to one subscriber.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 121,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [
+      "ApiInvalidation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "subscribe",
+        "kind": "property",
+        "type": "(listener: (invalidation: ApiInvalidation) => void) => () => void",
+        "required": true,
+        "description": "Register a listener and return the function that removes it."
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApiOperationBinding",
     "title": null,
     "description": null,
@@ -717,7 +779,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 124,
+      "line": 159,
       "column": 1
     },
     "exportPaths": [
@@ -726,7 +788,9 @@
     "relatedSymbols": [
       "ApiOperationBinding",
       "ApiRequest",
-      "ApiResponse"
+      "ApiResponse",
+      "ApiSubscribeInput",
+      "ApiSubscriptionResult"
     ],
     "signatures": [],
     "members": [
@@ -757,8 +821,128 @@
         "type": "(operationId: string) => ApiOperationBinding | undefined",
         "required": true,
         "description": null
+      },
+      {
+        "name": "subscribeAsync",
+        "kind": "method",
+        "type": "(input: ApiSubscribeInput) => Promise<ApiSubscriptionResult>",
+        "required": true,
+        "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApiSubscribeInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 136,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [
+      "ApiInvalidation",
+      "ApiRequest"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "listener",
+        "kind": "property",
+        "type": "(invalidation: ApiInvalidation) => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "request",
+        "kind": "property",
+        "type": "ApiRequest",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "signal",
+        "kind": "property",
+        "type": "AbortSignal",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApiSubscriptionHandler",
+    "title": null,
+    "description": "Resolve the source for one subscribe request, whose `operationId` names the subscription.\nResolving `undefined` denies the subscription.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 130,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApiSubscriptionRegistry",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 134,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApiSubscriptionResult",
+    "title": null,
+    "description": "An accepted subscription is disposable; a rejected one carries the normalized response.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/api.ts",
+    "sourceLocation": {
+      "filePath": "src/types/api.ts",
+      "line": 144,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/api.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -772,7 +956,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 131,
+      "line": 167,
       "column": 1
     },
     "exportPaths": [
@@ -827,7 +1011,7 @@
   {
     "name": "composeAuthorizedApiRuntime",
     "title": null,
-    "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.",
+    "description": "Compose declared API operations with host-approved handlers and deny-by-default authorization.\n\nOperations that declare a database target are executed generically through the host-resolved\n`DbAdapter` for their trusted data source; they use the same authorization policy and scope.\n\nRegistered subscriptions may only name declared read capabilities that the same policy permits\nthe subscriber to read, checked when subscribing and again for every delivery.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -835,7 +1019,7 @@
     "modulePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/composeAuthorizedApiRuntime.ts",
-      "line": 21,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -874,7 +1058,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 115,
+      "line": 148,
       "column": 1
     },
     "exportPaths": [
@@ -884,7 +1068,8 @@
       "ApiAuthorizationPolicy",
       "ApiCompositionContext",
       "ApiDatabaseComposition",
-      "ApiHandlerResolver"
+      "ApiHandlerResolver",
+      "ApiSubscriptionHandler"
     ],
     "signatures": [],
     "members": [
@@ -922,6 +1107,13 @@
         "type": "ApiHandlerResolver",
         "required": true,
         "description": null
+      },
+      {
+        "name": "subscriptions",
+        "kind": "property",
+        "type": "Readonly<Record<string, ApiSubscriptionHandler>>",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -937,7 +1129,7 @@
     "modulePath": "src/features/execution/createApiRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/createApiRuntime.ts",
-      "line": 14,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -945,15 +1137,16 @@
     ],
     "relatedSymbols": [
       "ApiHandlerRegistry",
-      "ApiRuntime"
+      "ApiRuntime",
+      "ApiSubscriptionRegistry"
     ],
     "signatures": [
       {
-        "label": "(input: { readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; }) => ApiRuntime",
+        "label": "(input: { readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; readonly subscriptions?: ApiSubscriptionRegistry; }) => ApiRuntime",
         "parameters": [
           {
             "name": "input",
-            "type": "{ readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; }",
+            "type": "{ readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; readonly subscriptions?: ApiSubscriptionRegistry; }",
             "required": true,
             "description": null
           }
@@ -1069,7 +1262,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 204,
+      "line": 240,
       "column": 1
     },
     "exportPaths": [
@@ -1226,7 +1419,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 197,
+      "line": 233,
       "column": 1
     },
     "exportPaths": [
@@ -1260,7 +1453,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 191,
+      "line": 227,
       "column": 1
     },
     "exportPaths": [
@@ -1371,7 +1564,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 183,
+      "line": 219,
       "column": 1
     },
     "exportPaths": [
@@ -1405,7 +1598,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 141,
+      "line": 177,
       "column": 1
     },
     "exportPaths": [
@@ -1442,7 +1635,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 151,
+      "line": 187,
       "column": 1
     },
     "exportPaths": [
@@ -1493,7 +1686,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 173,
+      "line": 209,
       "column": 1
     },
     "exportPaths": [
@@ -1523,7 +1716,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 178,
+      "line": 214,
       "column": 1
     },
     "exportPaths": [
@@ -1560,7 +1753,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 159,
+      "line": 195,
       "column": 1
     },
     "exportPaths": [
@@ -1611,7 +1804,7 @@
     "modulePath": "src/types/api.ts",
     "sourceLocation": {
       "filePath": "src/types/api.ts",
-      "line": 167,
+      "line": 203,
       "column": 1
     },
     "exportPaths": [

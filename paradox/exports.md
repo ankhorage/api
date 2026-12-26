@@ -163,6 +163,34 @@ Source: `src/types/api.ts:32:1`
 | headers | property | `Readonly<Record<string, string>>` | no |  |
 | status | property | `number` | no |  |
 
+## ApiInvalidation
+
+Kind: `type`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:116:1`
+
+Name the read capabilities whose previous results are no longer authoritative. No data.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| capabilities | property | `readonly string[]` | yes |  |
+
+## ApiInvalidationSource
+
+Kind: `type`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:121:1`
+
+Host-owned invalidation source that is already scoped to one subscriber.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| subscribe | property | `(listener: (invalidation: ApiInvalidation) => void) => () => void` | yes | Register a listener and return the function that removes it. |
+
 ## ApiOperationBinding
 
 Kind: `type`
@@ -215,7 +243,7 @@ Source: `src/types/api.ts:38:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:124:1`
+Source: `src/types/api.ts:159:1`
 
 ### Members
 
@@ -225,12 +253,50 @@ Source: `src/types/api.ts:124:1`
 | definition | property | `InternalRestApiDefinition` | yes |  |
 | dispatchAsync | method | `(request: ApiRequest) => Promise<ApiResponse>` | yes |  |
 | getBinding | method | `(operationId: string) => ApiOperationBinding \| undefined` | yes |  |
+| subscribeAsync | method | `(input: ApiSubscribeInput) => Promise<ApiSubscriptionResult>` | yes |  |
+
+## ApiSubscribeInput
+
+Kind: `type`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:136:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| listener | property | `(invalidation: ApiInvalidation) => void` | yes |  |
+| request | property | `ApiRequest` | yes |  |
+| signal | property | `AbortSignal` | no |  |
+
+## ApiSubscriptionHandler
+
+Kind: `unknown`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:130:1`
+
+Resolve the source for one subscribe request, whose `operationId` names the subscription.
+Resolving `undefined` denies the subscription.
+
+## ApiSubscriptionRegistry
+
+Kind: `unknown`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:134:1`
+
+## ApiSubscriptionResult
+
+Kind: `unknown`
+Module: `src/types/api.ts`
+Source: `src/types/api.ts:144:1`
+
+An accepted subscription is disposable; a rejected one carries the normalized response.
 
 ## ApiTransportAdapter
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:131:1`
+Source: `src/types/api.ts:167:1`
 
 ### Members
 
@@ -249,12 +315,15 @@ Source: `src/capabilities/index.ts:9:14`
 
 Kind: `function`
 Module: `src/features/execution/composeAuthorizedApiRuntime.ts`
-Source: `src/features/execution/composeAuthorizedApiRuntime.ts:21:1`
+Source: `src/features/execution/composeAuthorizedApiRuntime.ts:25:1`
 
 Compose declared API operations with host-approved handlers and deny-by-default authorization.
 
 Operations that declare a database target are executed generically through the host-resolved
 `DbAdapter` for their trusted data source; they use the same authorization policy and scope.
+
+Registered subscriptions may only name declared read capabilities that the same policy permits
+the subscriber to read, checked when subscribing and again for every delivery.
 
 ### Signatures
 
@@ -266,7 +335,7 @@ Operations that declare a database target are executed generically through the h
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:115:1`
+Source: `src/types/api.ts:148:1`
 
 ### Members
 
@@ -277,19 +346,20 @@ Source: `src/types/api.ts:115:1`
 | database | property | `ApiDatabaseComposition` | no |  |
 | definition | property | `InternalRestApiDefinition` | yes |  |
 | resolveHandler | property | `ApiHandlerResolver` | yes |  |
+| subscriptions | property | `Readonly<Record<string, ApiSubscriptionHandler>>` | no |  |
 
 ## createApiRuntime
 
 Kind: `function`
 Module: `src/features/execution/createApiRuntime.ts`
-Source: `src/features/execution/createApiRuntime.ts:14:1`
+Source: `src/features/execution/createApiRuntime.ts:16:1`
 
 Create the canonical executable API runtime for one portable internal REST definition.
 
 ### Signatures
 
-- `(input: { readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; }) => ApiRuntime`
-  - input: `{ readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; }`
+- `(input: { readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; readonly subscriptions?: ApiSubscriptionRegistry; }) => ApiRuntime`
+  - input: `{ readonly definition: InternalRestApiDefinition; readonly handlers: ApiHandlerRegistry; readonly subscriptions?: ApiSubscriptionRegistry; }`
   - returns: `ApiRuntime`
 
 ## createApiTransportHandler
@@ -331,7 +401,7 @@ Security tests: `createTrustedExternalApiBroker.test.ts#denies before resolving 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:204:1`
+Source: `src/types/api.ts:240:1`
 
 ### Members
 
@@ -376,7 +446,7 @@ Source: `src/types/worker.ts:6:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:197:1`
+Source: `src/types/api.ts:233:1`
 
 Host-owned durable admission shared across callers, processes and runtime isolates.
 
@@ -390,7 +460,7 @@ Host-owned durable admission shared across callers, processes and runtime isolat
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:191:1`
+Source: `src/types/api.ts:227:1`
 
 A durable reservation covers one execution; releasing it never refunds the attempt.
 
@@ -433,7 +503,7 @@ Resolve one portable internal REST definition into deterministic executable oper
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:183:1`
+Source: `src/types/api.ts:219:1`
 
 ### Members
 
@@ -445,7 +515,7 @@ Source: `src/types/api.ts:183:1`
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:141:1`
+Source: `src/types/api.ts:177:1`
 
 Describe the authenticated host context that scopes one generated-app broker request.
 
@@ -460,7 +530,7 @@ Describe the authenticated host context that scopes one generated-app broker req
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:151:1`
+Source: `src/types/api.ts:187:1`
 
 Describe the only client-controlled values accepted by the trusted external API broker.
 
@@ -477,7 +547,7 @@ Describe the only client-controlled values accepted by the trusted external API 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:173:1`
+Source: `src/types/api.ts:209:1`
 
 Describe server-only credentials resolved for a trusted external API operation.
 
@@ -491,7 +561,7 @@ Describe server-only credentials resolved for a trusted external API operation.
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:178:1`
+Source: `src/types/api.ts:214:1`
 
 Describe the caller-safe result returned after trusted operation execution.
 
@@ -506,7 +576,7 @@ Describe the caller-safe result returned after trusted operation execution.
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:159:1`
+Source: `src/types/api.ts:195:1`
 
 Describe an operation resolved exclusively from trusted server-side application state.
 
@@ -523,7 +593,7 @@ Describe an operation resolved exclusively from trusted server-side application 
 
 Kind: `type`
 Module: `src/types/api.ts`
-Source: `src/types/api.ts:167:1`
+Source: `src/types/api.ts:203:1`
 
 Bind an exact trusted operation to opaque host state for one broker execution.
 

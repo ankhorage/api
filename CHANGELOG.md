@@ -1,5 +1,14 @@
 # @ankhorage/api
 
+## 0.12.0
+
+### Minor Changes
+
+- d434c9f: Add authorized host-provided invalidation subscriptions: `ApiRuntime.subscribeAsync`, the
+  `subscriptions` registration option on `composeAuthorizedApiRuntime` and `createApiRuntime`, and the
+  `ApiInvalidation`, `ApiInvalidationSource`, `ApiSubscribeInput`, `ApiSubscriptionHandler`,
+  `ApiSubscriptionRegistry` and `ApiSubscriptionResult` types. Request/response dispatch is unchanged.
+
 ## 0.11.0
 
 ### Minor Changes
