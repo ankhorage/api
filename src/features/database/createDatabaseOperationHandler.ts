@@ -10,6 +10,7 @@ import type { ApiHandler, ApiHandlerResponse, ApiRequest } from '../../types/api
 import type { DatabaseInputResult, DatabaseOperationPlan } from '../../types/database.js';
 
 import { coerceDatabaseFieldValue } from './coerceDatabaseFieldValue.js';
+import { materializeGeneratedDatabaseValues } from './materializeGeneratedDatabaseValues.js';
 import { parseDatabaseSelectQuery } from './parseDatabaseSelectQuery.js';
 import { validateDatabaseValues } from './validateDatabaseValues.js';
 
@@ -68,7 +69,10 @@ async function executeAsync(
   if (operation === 'insert') {
     const values = validateDatabaseValues(plan, request.body, 'insert');
     if (!values.ok) return rejected(request, values.message);
-    const result = await adapter.insert({ ...plan.table, values: values.value });
+    const result = await adapter.insert({
+      ...plan.table,
+      values: materializeGeneratedDatabaseValues(plan, values.value),
+    });
     return rowsResponse(plan, request, result, 201);
   }
 

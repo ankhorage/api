@@ -67,6 +67,7 @@ function validateRecord(
       mode === 'insert' &&
       field.required === true &&
       field.defaultValue === undefined &&
+      field.generatedOnInsert === undefined &&
       (!Object.hasOwn(value, field.name) || value[field.name] === null),
   );
   if (missing) return invalid(`Field ${missing.name} is required.`);
@@ -83,6 +84,9 @@ function validateEntry(
 ): DatabaseInputResult<readonly [string, unknown]> {
   const field = plan.fields.find((candidate) => candidate.name === name);
   if (!field) return invalid(`Field ${name} is not declared for this collection.`);
+  if (field.generatedOnInsert !== undefined) {
+    return invalid(`Field ${name} is server-generated and cannot be supplied.`);
+  }
   if (mode === 'update' && name === plan.idField) {
     return invalid(`Field ${name} identifies the record and cannot be updated.`);
   }
